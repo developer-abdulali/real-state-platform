@@ -8,6 +8,7 @@ import movieApp from "../../Assets/Projects/movieApp.png";
 import todoApp from "../../Assets/Projects/todoApp.png";
 import panaverseDao from "../../Assets/Projects/panaverseDao.png";
 import weatherApp from "../../Assets/Projects/weatherApp.png";
+import dubaiMovers from "../../Assets/Projects/dubaiMoverPackers.png";
 import digitalCal from "../../Assets/Projects/digitalCal.png";
 import gradingCal from "../../Assets/Projects/gradingCal.png";
 
@@ -85,12 +86,21 @@ function Projects() {
 
           <Col md={4} className="project-card">
             <ProjectCard
+              imgPath={dubaiMovers}
+              isBlog={false}
+              title="Dubai Movers Packers"
+              ghLink="https://github.com/developer-abdulali/Dubai-Movers-Packers"
+              demoLink="https://dubai-movers-packers.vercel.app/"
+            />
+          </Col>
+
+          <Col md={4} className="project-card">
+            <ProjectCard
               imgPath={digitalCal}
               isBlog={false}
               title="Digital Calculator"
               ghLink="https://github.com/developer-abdulali/Digital-Calculator"
               demoLink="https://digital-calculator-psi.vercel.app/"
-    
             />
           </Col>
 
