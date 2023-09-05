@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { Container, Row, Col } from "react-bootstrap";
 import ProjectCard from "./ProjectCards";
 import Particle from "../Particle";
@@ -11,12 +11,26 @@ import weatherApp from "../../Assets/Projects/weatherApp.png";
 import dubaiMovers from "../../Assets/Projects/dubaiMoverPackers.png";
 import digitalCal from "../../Assets/Projects/digitalCal.png";
 import gradingCal from "../../Assets/Projects/gradingCal.png";
+import AOS from "aos";
+import "aos/dist/aos.css";
 
 function Projects() {
+  useEffect(() => {
+    AOS.init(); // Initialize AOS
+  }, []);
   return (
-    <Container fluid className="project-section">
+    <Container
+      fluid
+      className="project-section"
+      data-aos-duration="1000"
+      data-aos-delay="100"
+    >
       <Particle />
-      <Container>
+      <Container
+        data-aos="fade-up"
+        data-aos-duration="1000"
+        data-aos-delay="100"
+      >
         <h1 className="project-heading">
           My Recent <strong className="purple">Works </strong>
         </h1>

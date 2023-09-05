@@ -1,14 +1,26 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { Container, Row, Col } from "react-bootstrap";
 import homeLogo from "../../Assets/home-main.svg";
 import Particle from "../Particle";
 import Home2 from "./Home2";
 import Type from "./Type";
+import AOS from "aos";
+import "aos/dist/aos.css";
 
 function Home() {
+  useEffect(() => {
+    AOS.init(); // Initialize AOS
+  }, []);
   return (
     <section>
-      <Container fluid className="home-section" id="home">
+      <Container
+        fluid
+        className="home-section"
+        id="home"
+        data-aos="fade-up"
+        data-aos-duration="1000"
+        data-aos-delay="100"
+      >
         <Particle />
         <Container className="home-content">
           <Row>
@@ -28,7 +40,6 @@ function Home() {
               <div style={{ padding: 50, textAlign: "left" }}>
                 <Type />
               </div>
-            
             </Col>
 
             <Col md={5} style={{ paddingBottom: 20 }}>

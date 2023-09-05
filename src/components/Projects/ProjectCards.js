@@ -1,12 +1,22 @@
-import React from "react";
+import React, { useEffect } from "react";
 import Card from "react-bootstrap/Card";
 import Button from "react-bootstrap/Button";
 import { CgWebsite } from "react-icons/cg";
 import { BsGithub } from "react-icons/bs";
+import AOS from "aos";
+import "aos/dist/aos.css";
 
 function ProjectCards(props) {
+  useEffect(() => {
+    AOS.init(); // Initialize AOS
+  }, []);
   return (
-    <Card className="project-card-view">
+    <Card
+      className="project-card-view"
+      data-aos="fade-up"
+      data-aos-duration="1000"
+      data-aos-delay="100"
+    >
       <Card.Img variant="top" src={props.imgPath} alt="card-img" />
       <Card.Body>
         <Card.Title>{props.title}</Card.Title>

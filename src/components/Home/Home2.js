@@ -1,13 +1,25 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { Container, Row, Col } from "react-bootstrap";
 import myImg from "../../Assets/avatar.svg";
 import Tilt from "react-parallax-tilt";
 import { AiFillGithub, AiOutlineTwitter, AiFillFacebook } from "react-icons/ai";
 import { FaLinkedinIn } from "react-icons/fa";
+import AOS from "aos";
+import "aos/dist/aos.css";
 
 function Home2() {
+  useEffect(() => {
+    AOS.init(); // Initialize AOS
+  }, []);
   return (
-    <Container fluid className="home-about-section" id="about">
+    <Container
+      fluid
+      className="home-about-section"
+      id="about"
+      data-aos="fade-up"
+      data-aos-duration="1000"
+      data-aos-delay="100"
+    >
       <Container>
         <Row>
           <Col md={8} className="home-about-description">
@@ -21,7 +33,6 @@ function Home2() {
               <br />I am fluent in classics like
               <i>
                 <b className="purple">
-                  {" "}
                   HTML, Tailwind CSS, Javascript, React js and Next js{" "}
                 </b>
               </i>
@@ -31,9 +42,6 @@ function Home2() {
               <i>
                 <b className="purple">Web Technologies and Products </b> and
                 also I will learn Mobile App Development.
-                {/* <b className="purple">
-                  Blockchain. 
-                </b> */}
               </i>
             </p>
           </Col>
@@ -43,7 +51,7 @@ function Home2() {
             </Tilt>
           </Col>
         </Row>
-        <Row>
+        <Row data-aos="fade-up" data-aos-duration="1000" data-aos-delay="100">
           <Col md={12} className="home-about-social">
             <h1>FIND ME ON</h1>
             <p>

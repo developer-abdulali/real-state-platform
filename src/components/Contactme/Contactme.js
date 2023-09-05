@@ -1,7 +1,12 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Form, Button, Container, Row, Col } from "react-bootstrap";
+import AOS from "aos";
+import "aos/dist/aos.css";
 
 const Contactme = () => {
+  useEffect(() => {
+    AOS.init();
+  }, []);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [subject, setSubject] = useState("");
@@ -37,7 +42,10 @@ const Contactme = () => {
   };
 
   return (
-    <Container className="py-5">
+
+    <Container className="py-5" data-aos="fade-up"
+    data-aos-duration="1000"
+    data-aos-delay="100">
       <Row className="justify-content-center">
         <Col xs={12} md={8} lg={6}>
           <h1 className="contactUs">Contact</h1>
