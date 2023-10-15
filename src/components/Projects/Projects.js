@@ -11,6 +11,7 @@ import weatherApp from "../../Assets/Projects/weatherApp.png";
 import dubaiMovers from "../../Assets/Projects/dubaiMoverPackers.png";
 import digitalCal from "../../Assets/Projects/digitalCal.png";
 import gradingCal from "../../Assets/Projects/gradingCal.png";
+import Spotcate from "../../Assets/Projects/spotcate.png";
 import AOS from "aos";
 import "aos/dist/aos.css";
 
@@ -38,6 +39,7 @@ function Projects() {
           Here are a few projects I've worked on recently.
         </p>
         <Row style={{ justifyContent: "center", paddingBottom: "10px" }}>
+          {/* Nike Shoes Store */}
           <Col md={4} className="project-card">
             <ProjectCard
               imgPath={nikeStore}
@@ -48,16 +50,29 @@ function Projects() {
             />
           </Col>
 
+          {/* Spotcate site */}
           <Col md={4} className="project-card">
             <ProjectCard
-              imgPath={charsCounter}
+              imgPath={Spotcate}
               isBlog={false}
-              title="Charactors Counter"
-              ghLink="https://github.com/developer-abdulali/Charactors-counter-app"
-              demoLink="https://charactors-counter-app.vercel.app/"
+              title="Spotcate"
+              ghLink="#"
+              demoLink="https://rental-website-psi.vercel.app/"
             />
           </Col>
 
+          {/* Dubai Movers Packers site */}
+          <Col md={4} className="project-card">
+            <ProjectCard
+              imgPath={dubaiMovers}
+              isBlog={false}
+              title="Dubai Movers Packers"
+              ghLink="https://github.com/developer-abdulali/Dubai-Movers-Packers"
+              demoLink="https://dubaimoverspackers.info/"
+            />
+          </Col>
+
+          {/* Movie App */}
           <Col md={4} className="project-card">
             <ProjectCard
               imgPath={movieApp}
@@ -68,6 +83,28 @@ function Projects() {
             />
           </Col>
 
+          {/* Panaverse App*/}
+          <Col md={4} className="project-card">
+            <ProjectCard
+              imgPath={panaverseDao}
+              isBlog={false}
+              title="Panaverse Dao"
+              ghLink="https://github.com/developer-abdulali/panaverse-dao"
+              demoLink="https://panaverse-dao.vercel.app/"
+            />
+          </Col>
+          {/* Charactors Counter */}
+          <Col md={4} className="project-card">
+            <ProjectCard
+              imgPath={charsCounter}
+              isBlog={false}
+              title="Charactors Counter"
+              ghLink="https://github.com/developer-abdulali/Charactors-counter-app"
+              demoLink="https://charactors-counter-app.vercel.app/"
+            />
+          </Col>
+
+          {/* Todo App*/}
           <Col md={4} className="project-card">
             <ProjectCard
               imgPath={todoApp}
@@ -78,16 +115,7 @@ function Projects() {
             />
           </Col>
 
-          <Col md={4} className="project-card">
-            <ProjectCard
-              imgPath={panaverseDao}
-              isBlog={false}
-              title="Panaverse Dao"
-              ghLink="https://github.com/developer-abdulali/panaverse-dao"
-              demoLink="https://panaverse-dao.vercel.app/"
-            />
-          </Col>
-
+          {/* Weather App*/}
           <Col md={4} className="project-card">
             <ProjectCard
               imgPath={weatherApp}
@@ -98,16 +126,7 @@ function Projects() {
             />
           </Col>
 
-          <Col md={4} className="project-card">
-            <ProjectCard
-              imgPath={dubaiMovers}
-              isBlog={false}
-              title="Dubai Movers Packers"
-              ghLink="https://github.com/developer-abdulali/Dubai-Movers-Packers"
-              demoLink="https://dubai-movers-packers.vercel.app/"
-            />
-          </Col>
-
+          {/* Digital Calculator App*/}
           <Col md={4} className="project-card">
             <ProjectCard
               imgPath={digitalCal}
@@ -118,6 +137,7 @@ function Projects() {
             />
           </Col>
 
+          {/* Grading Calculator App*/}
           <Col md={4} className="project-card">
             <ProjectCard
               imgPath={gradingCal}
