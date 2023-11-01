@@ -12,6 +12,7 @@ import dubaiMovers from "../../Assets/Projects/dubaiMoverPackers.png";
 import digitalCal from "../../Assets/Projects/digitalCal.png";
 import gradingCal from "../../Assets/Projects/gradingCal.png";
 import Spotcate from "../../Assets/Projects/spotcate.png";
+import PizzaHut from "../../Assets/Projects/pizza-hut.png";
 import AOS from "aos";
 import "aos/dist/aos.css";
 
@@ -47,6 +48,16 @@ function Projects() {
               title="Nike Shoes Store"
               ghLink="https://github.com/developer-abdulali/Nike-Store-App"
               demoLink="https://nike-store-app.vercel.app/"
+            />
+          </Col>
+
+          <Col md={4} className="project-card">
+            <ProjectCard
+              imgPath={PizzaHut}
+              isBlog={false}
+              title="Pizza Hut"
+              ghLink="https://github.com/developer-abdulali/Food-App"
+              demoLink="https://pizza-hut-xi.vercel.app/"
             />
           </Col>
 
