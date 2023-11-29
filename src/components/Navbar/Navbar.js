@@ -96,14 +96,14 @@ function NavBar() {
             </Nav.Item>
 
             <Nav.Item className="fork-btn">
-              <a
-                href="https://github.com/developer-abdulali/Modern-Portfolio"
+              <Link
+                to="https://github.com/developer-abdulali/Modern-Portfolio"
                 target="_blank"
                 className="fork-btn-inner"
               >
                 <CgGitFork style={{ fontSize: "1.2em" }} />
                 <AiFillStar style={{ fontSize: "1.1em" }} />
-              </a>
+              </Link>
             </Nav.Item>
           </Nav>
         </Navbar.Collapse>
