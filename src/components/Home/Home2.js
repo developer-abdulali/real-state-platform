@@ -2,8 +2,8 @@ import React, { useEffect } from "react";
 import { Container, Row, Col } from "react-bootstrap";
 import myImg from "../../Assets/avatar.svg";
 import Tilt from "react-parallax-tilt";
-import { AiFillGithub, AiOutlineTwitter, AiFillFacebook } from "react-icons/ai";
-import { FaLinkedinIn } from "react-icons/fa";
+import { AiFillGithub, AiOutlineTwitter } from "react-icons/ai";
+import { FaLinkedinIn, FaFacebook } from "react-icons/fa";
 import AOS from "aos";
 import "aos/dist/aos.css";
 
@@ -24,15 +24,15 @@ function Home2() {
         <Row>
           <Col md={8} className="home-about-description">
             <h1 style={{ fontSize: "2.6em" }}>
-              LET ME <span className="purple"> INTRODUCE </span> MYSELF
+              LET ME <span className="whiteText"> INTRODUCE </span> MYSELF
             </h1>
             <p className="home-about-body">
               I fell in love with programming and I have at least learnt
               something, I think… 🤷‍♂️
               <br />
               <br />I am fluent in classics like
-              <i>
-                <b className="purple">
+              <i className="i">
+                <b className="whiteText">
                   HTML, Tailwind CSS, Javascript, React js and Next js{" "}
                 </b>
               </i>
@@ -40,7 +40,7 @@ function Home2() {
               <br />
               My field of Interest's are building new &nbsp;
               <i>
-                <b className="purple">Web Technologies and Products </b> and
+                <b className="whiteText">Web Technologies and Products </b> and
                 also I will learn Mobile App Development.
               </i>
             </p>
@@ -55,7 +55,7 @@ function Home2() {
           <Col md={12} className="home-about-social">
             <h1>FIND ME ON</h1>
             <p>
-              Feel free to <span className="purple">connect </span>with me
+              Feel free to <span className="whiteText">connect </span>with me
             </p>
             <ul className="home-about-social-links">
               <li className="social-icons">
@@ -95,7 +95,7 @@ function Home2() {
                   rel="noreferrer"
                   className="icon-colour home-social-icons"
                 >
-                  <AiFillFacebook />
+                  <FaFacebook />
                 </a>
               </li>
             </ul>

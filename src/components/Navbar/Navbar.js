@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import Navbar from "react-bootstrap/Navbar";
 import Nav from "react-bootstrap/Nav";
 import Container from "react-bootstrap/Container";
-// import Button from "react-bootstrap/Button";
 import { Link } from "react-router-dom";
 import { CgGitFork } from "react-icons/cg";
 import {
@@ -11,7 +10,6 @@ import {
   AiOutlineFundProjectionScreen,
   AiOutlineUser,
 } from "react-icons/ai";
-
 import { RiContactsLine } from "react-icons/ri";
 
 function NavBar() {
@@ -33,17 +31,19 @@ function NavBar() {
       expanded={expand}
       fixed="top"
       expand="md"
-      className={navColour ? "sticky" : "navbar" }
+      className={navColour ? "sticky" : "navbar"}
     >
       <Container>
+        {/* logo start */}
         <Navbar.Brand href="/" className="d-flex">
           <span
             className="img-fluid logo"
-            style={{ color: "#CD5EF7", fontSize: "30px" }}
+            style={{ color: "#FFF", fontSize: "30px" }}
           >
             AA
           </span>
         </Navbar.Brand>
+        {/* logo end */}
         <Navbar.Toggle
           aria-controls="responsive-navbar-nav"
           onClick={() => {
@@ -62,6 +62,7 @@ function NavBar() {
               </Nav.Link>
             </Nav.Item>
 
+            <q></q>
             <Nav.Item>
               <Nav.Link
                 as={Link}

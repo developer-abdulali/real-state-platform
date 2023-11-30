@@ -11,15 +11,19 @@ html {
     rgba(12, 10, 22, 0.863)
   );
 
-  --imp-text-color: #c770f0;
+  --imp-text-color: #fff;
 }
 
-.purple {
+.whiteText {
   color: var(--imp-text-color) !important;
 }
 
 button:focus {
   box-shadow: none !important;
+}
+
+.i {
+  margin-left: 2px;
 }
 
 /* --------- */
@@ -111,7 +115,7 @@ button:focus {
 
 .navbar-toggler span {
   display: block !important;
-  background-color: #be50f4 !important;
+  background-color: #fff !important;
   height: 4px !important;
   width: 27px !important;
   margin-top: 5px !important;
@@ -200,15 +204,15 @@ button:focus {
   position: relative;
   z-index: 1;
 }
-
+/* border bottom on navbar on large screen */
 .navbar-nav .nav-item a::after {
   content: "";
   position: relative;
   display: block;
-  height: 5px;
+  height: 3px;
   width: 0;
   border-radius: 16px;
-  background: #c95bf5;
+  background: #fff;
   bottom: 1px;
   left: 0;
   z-index: -1;
@@ -295,12 +299,12 @@ button:focus {
 }
 
 .main-name {
-  color: #cd5ff8;
+  color: #fff;
 }
 
 .Typewriter__wrapper {
   font-size: 2.2em !important;
-  color: #be6adf !important;
+  color: #fff !important;
   font-weight: 600 !important;
 }
 .Typewriter__cursor {
@@ -606,6 +610,7 @@ button:focus {
   text-align: left !important;
   padding-left: 1px !important;
 }
+
 
 @media (max-width: 767px) {
   .about-img {
