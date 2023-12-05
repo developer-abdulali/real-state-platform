@@ -61,8 +61,6 @@ function NavBar() {
                 <AiOutlineHome style={{ marginBottom: "2px" }} /> Home
               </Nav.Link>
             </Nav.Item>
-
-            <q></q>
             <Nav.Item>
               <Nav.Link
                 as={Link}
