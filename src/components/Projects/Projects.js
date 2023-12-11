@@ -13,6 +13,7 @@ import digitalCal from "../../Assets/Projects/digitalCal.png";
 import gradingCal from "../../Assets/Projects/gradingCal.png";
 import Spotcate from "../../Assets/Projects/spotcate.png";
 import PizzaHut from "../../Assets/Projects/pizza-hut.png";
+import ChatApp from "../../Assets/Projects/chatApp.png";
 import AOS from "aos";
 import "aos/dist/aos.css";
 
@@ -50,7 +51,7 @@ function Projects() {
               demoLink="https://nike-store-app.vercel.app/"
             />
           </Col>
-
+          {/* Pizza Hut  */}
           <Col md={4} className="project-card">
             <ProjectCard
               imgPath={PizzaHut}
@@ -80,6 +81,17 @@ function Projects() {
               title="Dubai Movers Packers"
               ghLink="https://github.com/developer-abdulali/Dubai-Movers-Packers"
               demoLink="https://dubaimoverspackers.info/"
+            />
+          </Col>
+
+          {/*   */}
+          <Col md={4} className="project-card">
+            <ProjectCard
+              imgPath={ChatApp}
+              isBlog={false}
+              title="BlazeChatter Chat App"
+              ghLink="https://github.com/developer-abdulali/BlazeChatter-Chat-App"
+              demoLink="https://blaze-chatter.vercel.app/"
             />
           </Col>
 
