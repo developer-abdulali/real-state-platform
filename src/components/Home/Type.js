@@ -6,9 +6,10 @@ function Type() {
     <Typewriter
       options={{
         strings: [
+          "FullStack Developer",
+          "Software Developer",
           "React JS Developer",
           "Next JS Developer",
-          "Software Developer",
           "Frontend Web Developer",
           "Open Source Contributor",
           "Freelancer",
