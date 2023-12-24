@@ -41,7 +41,7 @@ function Projects() {
           Here are a few projects I've worked on recently.
         </p>
         <Row style={{ justifyContent: "center", paddingBottom: "10px" }}>
-          {/* Nike Shoes Store */}
+          {/* Nike Shoes Store web app */}
           <Col md={4} className="project-card">
             <ProjectCard
               imgPath={nikeStore}
@@ -51,7 +51,7 @@ function Projects() {
               demoLink="https://nike-store-app.vercel.app/"
             />
           </Col>
-          {/* Pizza Hut  */}
+          {/* Pizza Hut web app  */}
           <Col md={4} className="project-card">
             <ProjectCard
               imgPath={PizzaHut}
