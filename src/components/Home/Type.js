@@ -1,6 +1,6 @@
 import React from "react";
 import Typewriter from "typewriter-effect";
-
+// type function
 function Type() {
   return (
     <Typewriter
