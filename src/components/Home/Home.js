@@ -43,7 +43,7 @@ function Home() {
               </div>
               {/* Type div end */}
             </Col>
-
+            {/* hero section img div start */}
             <Col md={5} style={{ paddingBottom: 20 }}>
               <img
                 src={homeLogo}
@@ -52,6 +52,7 @@ function Home() {
                 style={{ maxHeight: "450px" }}
               />
             </Col>
+            {/* hero section img div end */}
           </Row>
         </Container>
       </Container>
