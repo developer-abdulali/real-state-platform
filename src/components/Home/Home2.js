@@ -53,7 +53,7 @@ function Home2() {
         </Row>
         <Row data-aos="fade-up" data-aos-duration="1000" data-aos-delay="100">
           <Col md={12} className="home-about-social">
-            <h1>FIND ME ON</h1>
+            <h2>FIND ME ON</h2>
             <p>
               Feel free to <span className="whiteText">connect </span>with me
             </p>

@@ -48,7 +48,7 @@ const Contactme = () => {
     data-aos-delay="100">
       <Row className="justify-content-center">
         <Col xs={12} md={8} lg={6}>
-          <h1 className="contactUs">Contact</h1>
+          <h2 className="contactUs">Contact</h2>
           {isSent ? (
             <div className="Contact">
               <p className="mb-3 text-white">Thank you for your message!</p>
