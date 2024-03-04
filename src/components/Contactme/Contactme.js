@@ -43,7 +43,7 @@ const Contactme = () => {
 
   return (
 
-    <Container className="py-5" data-aos="fade-up"
+    <Container className="py-2" data-aos="fade-up"
     data-aos-duration="1000"
     data-aos-delay="100">
       <Row className="justify-content-center">
@@ -56,7 +56,7 @@ const Contactme = () => {
           ) : (
             <Form onSubmit={handleSubmit}>
               <Form.Group controlId="name">
-                <Form.Label className="namelabel">Name </Form.Label>
+                <Form.Label className="namelabel">Name</Form.Label>
                 <Form.Control
                   type="text"
                   placeholder="Full Name"
