@@ -9,7 +9,8 @@ import "aos/dist/aos.css";
 
 function Home() {
   useEffect(() => {
-    AOS.init(); // Initialize AOS
+    document.title = "Abdul Ali | Portfolio";
+    AOS.init();
   }, []);
   return (
     <section>

@@ -22,7 +22,8 @@ function Projects() {
   const [displayedProjects, setDisplayedProjects] = useState(9);
 
   useEffect(() => {
-    AOS.init(); // Initialize AOS
+    document.title = "Abdul Ali | My Recent Works";
+    AOS.init();
   }, []);
 
   const showMoreProjects = () => {

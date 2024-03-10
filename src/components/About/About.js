@@ -10,6 +10,7 @@ import "aos/dist/aos.css";
 
 function About() {
   useEffect(() => {
+    document.title = "Abdul Ali | Who I am";
     AOS.init();
   }, []);
   return (
