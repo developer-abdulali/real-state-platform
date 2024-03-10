@@ -5,6 +5,7 @@ import "aos/dist/aos.css";
 
 const Contactme = () => {
   useEffect(() => {
+    document.title = "Abdul Ali | Contact";
     AOS.init();
   }, []);
   const [name, setName] = useState("");
