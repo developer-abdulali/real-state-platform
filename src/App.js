@@ -12,7 +12,7 @@ import {
   Routes,
   Navigate,
 } from "react-router-dom";
-import ScrollToTop from "./components/ScrollToTop";
+import ScrollToTop from "./components/ScrollToTop"
 import "bootstrap/dist/css/bootstrap.min.css";
 import Loading from "./components/Loading/Loading";
 

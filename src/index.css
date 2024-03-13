@@ -894,3 +894,30 @@ button:focus {
     font-size: 18px;
   }
 }
+.scroll-to-top {
+  position: fixed;
+  bottom: 40px;
+  right: 40px;
+  cursor: pointer;
+  background-color: #a24dd386;
+  color: #fff; /* Button text color */
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+  transition: opacity 0.3s;
+  z-index: 1;
+}
+
+.scroll-to-top:hover {
+  opacity: 0.8;
+  cursor: pointer;
+}
+
+.scroll-to-top div {
+  font-size: 20px;
+  cursor: pointer;
+}
