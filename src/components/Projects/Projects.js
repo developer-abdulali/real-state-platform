@@ -15,6 +15,7 @@ import gradingCal from "../../Assets/Projects/gradingCal.png";
 import Spotcate from "../../Assets/Projects/spotcate.png";
 import PizzaHut from "../../Assets/Projects/pizza-hut.png";
 import ChatApp from "../../Assets/Projects/chatApp.png";
+import Movix from "../../Assets/Projects/movix.png";
 import AOS from "aos";
 import "aos/dist/aos.css";
 
@@ -31,6 +32,12 @@ function Projects() {
   };
 
   const allProjects = [
+    {
+      imgPath: Movix,
+      title: "Movix",
+      ghLink: "#",
+      demoLink: "https://moviemovixapp.netlify.app/",
+    },
     // nike store
     {
       imgPath: nikeStore,
