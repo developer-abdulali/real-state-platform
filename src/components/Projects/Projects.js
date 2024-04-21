@@ -45,7 +45,7 @@ function Projects() {
       ghLink: "https://github.com/developer-abdulali/Nike-Store-App",
       demoLink: "https://nike-store-app.vercel.app/",
     },
-    // craftifySolution web app
+    // craftifySolution
     {
       imgPath: craftifySolution,
       title: "Craftify Solution",
