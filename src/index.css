@@ -70,6 +70,10 @@ button:focus {
   opacity: 0;
 }
 
+.nav-link.active {
+  border-bottom: 2px solid #fff; /* Example of a border to indicate active link */
+}
+
 #no-scroll {
   overflow: hidden;
   height: 100vh;

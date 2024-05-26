@@ -5,6 +5,7 @@ import About from "./components/About/About";
 import Projects from "./components/Projects/Projects";
 import Footer from "./components/Footer/Footer";
 import Contactme from "./components/Contactme/Contactme";
+import Resume from "./components/Resume/Resume";
 
 import {
   BrowserRouter as Router,
@@ -12,7 +13,7 @@ import {
   Routes,
   Navigate,
 } from "react-router-dom";
-import ScrollToTop from "./components/ScrollToTop"
+import ScrollToTop from "./components/ScrollToTop";
 import "bootstrap/dist/css/bootstrap.min.css";
 import Loading from "./components/Loading/Loading";
 
@@ -41,6 +42,7 @@ function App() {
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contactme />} />
             <Route path="*" element={<Navigate to="/" />} />
+            <Route path="/resume" element={<Resume />} />
           </Routes>
           <Footer />
         </div>
