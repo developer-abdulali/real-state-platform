@@ -52,6 +52,11 @@ button:focus {
   color: white;
 }
 
+.custom-spinner .spinner-border {
+  border-color: rgba(129, 72, 144, 0.561) !important;
+  border-right-color: transparent;
+}
+
 /* --------- */
 /* #preloader {
   position: fixed;
@@ -503,6 +508,7 @@ button:focus {
 .project-card-view:hover {
   transform: scale(1.02) !important;
   overflow: hidden !important;
+  cursor: pointer;
   box-shadow: 0 4px 4px 5px rgba(129, 72, 144, 0.561) !important;
 }
 

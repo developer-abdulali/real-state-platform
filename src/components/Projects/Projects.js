@@ -16,6 +16,7 @@ import Spotcate from "../../Assets/Projects/spotcate.png";
 import PizzaHut from "../../Assets/Projects/pizza-hut.png";
 import ChatApp from "../../Assets/Projects/chatApp.png";
 import Movix from "../../Assets/Projects/movix.png";
+import QRCodeGenerator from "../../Assets/Projects/qr-code-generator.png";
 import AOS from "aos";
 import "aos/dist/aos.css";
 
@@ -44,6 +45,13 @@ function Projects() {
       title: "Nike Shoes Store",
       ghLink: "https://github.com/developer-abdulali/Nike-Store-App",
       demoLink: "https://nike-store-app.vercel.app/",
+    },
+    // QR code generator
+    {
+      imgPath: QRCodeGenerator,
+      title: "QR Code Generator",
+      ghLink: "https://github.com/developer-abdulali/qr-code-generator",
+      demoLink: "https://qr-code-generator-lac.vercel.app/",
     },
     // craftifySolution
     {
