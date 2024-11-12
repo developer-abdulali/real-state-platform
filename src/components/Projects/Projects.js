@@ -17,6 +17,7 @@ import PizzaHut from "../../Assets/Projects/pizza-hut.png";
 import ChatApp from "../../Assets/Projects/chatApp.png";
 import Movix from "../../Assets/Projects/movix.png";
 import QRCodeGenerator from "../../Assets/Projects/qr-code-generator.png";
+import CodeSnap from "../../Assets/Projects/codeSnap.png";
 import AOS from "aos";
 import "aos/dist/aos.css";
 
@@ -45,6 +46,13 @@ function Projects() {
       title: "Nike Shoes Store",
       ghLink: "https://github.com/developer-abdulali/Nike-Store-App",
       demoLink: "https://nike-store-app.vercel.app/",
+    },
+    // code snap
+    {
+      imgPath: CodeSnap,
+      title: "CodeSnap (code to image)",
+      ghLink: "https://github.com/developer-abdulali/code-to-img-app",
+      demoLink: "https://snap-code-six.vercel.app/",
     },
     // QR code generator
     {
