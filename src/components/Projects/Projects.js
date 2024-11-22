@@ -37,7 +37,7 @@ function Projects() {
     {
       imgPath: Movix,
       title: "Movix",
-      ghLink: "#",
+      ghLink: "https://github.com/developer-abdulali/Movix",
       demoLink: "https://moviemovixapp.netlify.app/",
     },
     // nike store
@@ -62,18 +62,34 @@ function Projects() {
       demoLink: "https://qr-code-generator-lac.vercel.app/",
     },
     // craftifySolution
-    {
-      imgPath: craftifySolution,
-      title: "Craftify Solution",
-      ghLink: "#",
-      demoLink: "https://craftify-solutions.vercel.app/",
-    },
+    // {
+    //   imgPath: craftifySolution,
+    //   title: "Craftify Solution",
+    //   ghLink: "#",
+    //   demoLink: "https://craftify-solutions.vercel.app/",
+    // },
     // spotcate
+    // {
+    //   imgPath: Spotcate,
+    //   title: "Spotcate",
+    //   ghLink: "#",
+    //   demoLink: "https://rental-website-psi.vercel.app/",
+    // },
+
+    // dubai movers packers
     {
-      imgPath: Spotcate,
-      title: "Spotcate",
+      imgPath: dubaiMovers,
+      title: "Dubai Movers Packers",
       ghLink: "#",
-      demoLink: "https://rental-website-psi.vercel.app/",
+      demoLink: "https://dubai-movers-packers.vercel.app/",
+    },
+
+    // panaverse dao
+    {
+      imgPath: panaverseDao,
+      title: "Panaverse Dao",
+      ghLink: "https://github.com/developer-abdulali/panaverse-dao",
+      demoLink: "https://panaverse-dao.vercel.app/",
     },
     // pizza hut
     {
@@ -82,13 +98,7 @@ function Projects() {
       ghLink: "https://github.com/developer-abdulali/Food-App",
       demoLink: "https://pizza-hut-xi.vercel.app/",
     },
-    // dubai movers packers
-    {
-      imgPath: dubaiMovers,
-      title: "Dubai Movers Packers",
-      ghLink: "https://github.com/developer-abdulali/Dubai-Movers-Packers",
-      demoLink: "https://dubaimoverspackers.info/",
-    },
+
     // chat app
     {
       imgPath: ChatApp,
@@ -103,13 +113,7 @@ function Projects() {
       ghLink: "https://github.com/developer-abdulali/Movie-Ap",
       demoLink: "https://movie-app-ab-ali.vercel.app/",
     },
-    // panaverse dao
-    {
-      imgPath: panaverseDao,
-      title: "Panaverse Dao",
-      ghLink: "https://github.com/developer-abdulali/panaverse-dao",
-      demoLink: "https://panaverse-dao.vercel.app/",
-    },
+
     // weather app
     {
       imgPath: weatherApp,
