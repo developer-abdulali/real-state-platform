@@ -15,7 +15,7 @@ function AboutCard() {
             development using technologies like React, Next.js, Tailwind CSS,
             Bootstrap etc.
             <br />
-            Additionally, I am currently web developer intern at CodSoft.
+            Additionally, I am currently React js Developer at Dot Escapists.
             <br />
             <br />
             Apart from coding, some other activities that I love to do!
