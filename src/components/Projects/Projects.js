@@ -58,7 +58,7 @@ function Projects() {
     {
       imgPath: QRCodeGenerator,
       title: "QR Code Generator",
-      ghLink: "https://github.com/developer-abdulali/qr-code-generator",
+      ghLink: "https://github.com/developer-abdulali/qr-code-generator.git",
       demoLink: "https://qr-code-generator-lac.vercel.app/",
     },
     // craftifySolution
