@@ -3,7 +3,6 @@ import { useEffect, useState } from "react";
 import { format } from "date-fns";
 import toast from "react-hot-toast";
 import { DeleteIcon } from "lucide-react";
-// import { couponDummyData } from "@/assets/assets";
 import axios from "axios";
 import { useAuth, useUser } from "@clerk/nextjs";
 
@@ -75,6 +74,17 @@ export default function AdminCoupons() {
 
       toast.success(data?.message);
       await fetchCoupons();
+
+      // reset fields
+      setNewCoupon({
+        code: "",
+        description: "",
+        discount: "",
+        forNewUser: false,
+        forMember: false,
+        isPublic: false,
+        expiresAt: new Date(),
+      });
     } catch (error) {
       toast.error(error?.response?.data?.error || error?.message);
     }

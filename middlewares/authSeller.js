@@ -1,4 +1,4 @@
-import { prisma } from "@/lib/prisma";
+import prisma from "@/lib/prisma";
 
 const authSeller = async (userId) => {
   try {
@@ -7,7 +7,7 @@ const authSeller = async (userId) => {
       include: { store: true },
     });
 
-    if (store) {
+    if (user.store) {
       if (user.store.status === "approved") {
         return user.store.id;
       }
