@@ -28,7 +28,7 @@ export async function POST(request) {
   }
 }
 
-// geta ll user addresses function
+// geta all user addresses function
 export async function GET(request) {
   try {
     const { userId } = getAuth(request);

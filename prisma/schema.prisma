@@ -17,6 +17,8 @@ model User {
     image String
     cart  Json   @default("{}")
 
+    isMember Boolean @default(false)
+
     // Relations
     ratings     Rating[]
     Address     Address[]
@@ -129,10 +131,10 @@ model Address {
     user  User    @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
-// Required for creating a Coupon: code, description, discount, forNewUser, isPublic, expiresAt
+// Required for creating a Coupon: code, description(optionl), discount, forNewUser, isPublic, expiresAt
 model Coupon {
     code        String   @id
-    description String
+    description String   
     discount    Float
     forNewUser  Boolean
     forMember   Boolean  @default(false)

@@ -2,21 +2,33 @@
 import ProductCard from "@/components/ProductCard";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
-import { MailIcon, MapPinIcon } from "lucide-react";
+import { MailIcon, MapPinIcon, SquarePen } from "lucide-react";
 import Loading from "@/components/Loading";
 import Image from "next/image";
 import { dummyStoreData, productDummyData } from "@/assets/assets";
+import axios from "axios";
+import toast from "react-hot-toast";
+import { useUser } from "@clerk/nextjs";
 
 export default function StoreShop() {
+  const { user } = useUser();
   const { username } = useParams();
   const [products, setProducts] = useState([]);
   const [storeInfo, setStoreInfo] = useState(null);
   const [loading, setLoading] = useState(true);
 
+  const isStoreOwner = user?.id === storeInfo?.userId;
+
   const fetchStoreData = async () => {
-    setStoreInfo(dummyStoreData);
-    setProducts(productDummyData);
-    setLoading(false);
+    try {
+      const { data } = await axios.get(`/api/store/data?username=${username}`);
+      setStoreInfo(data?.store);
+      setProducts(data?.store?.Product);
+    } catch (error) {
+      toast.error(error?.response?.data?.error || error?.message);
+    } finally {
+      setLoading(false);
+    }
   };
 
   useEffect(() => {
@@ -27,7 +39,7 @@ export default function StoreShop() {
     <div className="min-h-[70vh] mx-6">
       {/* Store Info Banner */}
       {storeInfo && (
-        <div className="max-w-7xl mx-auto bg-slate-50 rounded-xl p-6 md:p-10 mt-6 flex flex-col md:flex-row items-center gap-6 shadow-xs">
+        <div className="relative max-w-7xl mx-auto bg-slate-50 rounded-xl p-6 md:p-10 mt-6 flex flex-col md:flex-row items-center gap-6 shadow-xs">
           <Image
             src={storeInfo.logo}
             alt={storeInfo.name}
@@ -54,6 +66,11 @@ export default function StoreShop() {
               </div>
             </div>
           </div>
+          {isStoreOwner && (
+            <button className="absolute right-3 top-3">
+              <SquarePen className="w-4 h-4 text-gray-500" />
+            </button>
+          )}
         </div>
       )}
 
