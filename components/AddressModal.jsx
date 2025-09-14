@@ -1,6 +1,6 @@
 "use client";
 import { addAddress } from "@/lib/features/address/addressSlice";
-import { useAuth, useUser } from "@clerk/nextjs";
+import { useAuth } from "@clerk/nextjs";
 import axios from "axios";
 import { XIcon } from "lucide-react";
 import { useState } from "react";
@@ -8,19 +8,17 @@ import { toast } from "react-hot-toast";
 import { useDispatch } from "react-redux";
 
 const AddressModal = ({ setShowAddressModal }) => {
-  // const { user } = useUser();
   const { getToken } = useAuth();
-
   const dispatch = useDispatch();
 
   const [address, setAddress] = useState({
     name: "",
-    email: "",
+    email: "", // optional
     street: "",
     city: "",
     state: "",
-    zip: "",
-    country: "",
+    zip: "", // optional
+    country: "Pakistan", // default
     phone: "",
   });
 
@@ -33,7 +31,6 @@ const AddressModal = ({ setShowAddressModal }) => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
     try {
       const token = await getToken();
       const { data } = await axios.post(
@@ -63,6 +60,7 @@ const AddressModal = ({ setShowAddressModal }) => {
         <h2 className="text-3xl ">
           Add New <span className="font-semibold">Address</span>
         </h2>
+
         <input
           name="name"
           onChange={handleAddressChange}
@@ -72,15 +70,16 @@ const AddressModal = ({ setShowAddressModal }) => {
           placeholder="Enter your name"
           required
         />
+
         <input
           name="email"
           onChange={handleAddressChange}
           value={address.email}
           className="p-2 px-4 outline-none border border-slate-200 rounded w-full"
           type="email"
-          placeholder="Email address"
-          required
+          placeholder="Email address (optional)"
         />
+
         <input
           name="street"
           onChange={handleAddressChange}
@@ -90,6 +89,7 @@ const AddressModal = ({ setShowAddressModal }) => {
           placeholder="Street"
           required
         />
+
         <div className="flex gap-4">
           <input
             name="city"
@@ -106,10 +106,11 @@ const AddressModal = ({ setShowAddressModal }) => {
             value={address.state}
             className="p-2 px-4 outline-none border border-slate-200 rounded w-full"
             type="text"
-            placeholder="State"
+            placeholder="State/Province"
             required
           />
         </div>
+
         <div className="flex gap-4">
           <input
             name="zip"
@@ -117,8 +118,7 @@ const AddressModal = ({ setShowAddressModal }) => {
             value={address.zip}
             className="p-2 px-4 outline-none border border-slate-200 rounded w-full"
             type="number"
-            placeholder="Zip code"
-            required
+            placeholder="Zip code (optional)"
           />
           <input
             name="country"
@@ -127,22 +127,24 @@ const AddressModal = ({ setShowAddressModal }) => {
             className="p-2 px-4 outline-none border border-slate-200 rounded w-full"
             type="text"
             placeholder="Country"
-            required
           />
         </div>
+
         <input
           name="phone"
           onChange={handleAddressChange}
           value={address.phone}
           className="p-2 px-4 outline-none border border-slate-200 rounded w-full"
           type="text"
-          placeholder="Phone"
+          placeholder="Enter phone number (11 digits, e.g. 03001234567)"
           required
         />
+
         <button className="bg-slate-800 text-white text-sm font-medium py-2.5 rounded-md hover:bg-slate-900 active:scale-95 transition-all">
           SAVE ADDRESS
         </button>
       </div>
+
       <XIcon
         size={30}
         className="absolute top-5 right-5 text-slate-500 hover:text-slate-700 cursor-pointer"

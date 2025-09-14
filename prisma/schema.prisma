@@ -47,6 +47,7 @@ model Product {
 }
 
 enum OrderStatus {
+    CANCELLED
     ORDER_PLACED
     PROCESSING
     SHIPPED
@@ -117,12 +118,12 @@ model Address {
     id        String   @id @default(cuid())
     userId    String
     name      String
-    email     String
+    email     String?  // optional
     street    String
     city      String
     state     String
-    zip       String
-    country   String
+    zip       String?  // optional
+    country   String   @default("Pakistan") // default Pakistan
     phone     String
     createdAt DateTime @default(now())
 

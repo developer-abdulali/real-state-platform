@@ -54,15 +54,6 @@ const OrderSummary = ({ totalPrice, items }) => {
 
       const token = await getToken();
 
-      const orderData = {
-        addressId: selectedAddress.id,
-        items,
-        paymentMethod,
-      };
-
-      if (coupon) orderData.couponCode = coupon.code;
-
-      // create order
       const { data } = await axios.post(
         "/api/orders",
         {
@@ -70,6 +61,8 @@ const OrderSummary = ({ totalPrice, items }) => {
           addressId: selectedAddress?.id,
           items: items.map((item) => ({
             id: item.id,
+            name: item.name,
+            images: item.images,
             quantity: item.quantity,
             price: item.price,
             storeId: item.storeId,
@@ -81,24 +74,71 @@ const OrderSummary = ({ totalPrice, items }) => {
       );
 
       if (paymentMethod === "STRIPE") {
-        window.location.href = data.session.url; // backend must return session
+        window.location.href = data.session.url; // redirect to Stripe
       } else {
         toast.success(data?.message || "Order placed successfully!");
         router.push("/orders");
-        dispatch(fetchCart({ getToken }));
-      }
-
-      if (paymentMethod === "STRIPE") {
-        window.location.href = data.session.url;
-      } else {
-        toast.success(data?.message);
-        router.push("/orders");
-        dispatch(fetchCart({ getToken }));
+        dispatch(fetchCart({ getToken })); // refresh cart state
       }
     } catch (error) {
       toast.error(error?.response?.data?.error || error?.message);
     }
   };
+
+  // const handlePlaceOrder = async (e) => {
+  //   e.preventDefault();
+
+  //   try {
+  //     if (!user) return toast.error("Please login to proceed!");
+  //     if (!selectedAddress) return toast.error("Please select an address!");
+
+  //     const token = await getToken();
+
+  //     const orderData = {
+  //       addressId: selectedAddress.id,
+  //       items,
+  //       paymentMethod,
+  //     };
+
+  //     if (coupon) orderData.couponCode = coupon.code;
+
+  //     // create order
+  //     const { data } = await axios.post(
+  //       "/api/orders",
+  //       {
+  //         storeId: items[0]?.storeId,
+  //         addressId: selectedAddress?.id,
+  //         items: items.map((item) => ({
+  //           id: item.id,
+  //           quantity: item.quantity,
+  //           price: item.price,
+  //           storeId: item.storeId,
+  //         })),
+  //         paymentMethod,
+  //         coupon: coupon || null,
+  //       },
+  //       { headers: { Authorization: `Bearer ${token}` } }
+  //     );
+
+  //     if (paymentMethod === "STRIPE") {
+  //       window.location.href = data.session.url; // backend must return session
+  //     } else {
+  //       toast.success(data?.message || "Order placed successfully!");
+  //       router.push("/orders");
+  //       dispatch(fetchCart({ getToken }));
+  //     }
+
+  //     if (paymentMethod === "STRIPE") {
+  //       window.location.href = data.session.url;
+  //     } else {
+  //       toast.success(data?.message);
+  //       router.push("/orders");
+  //       dispatch(fetchCart({ getToken }));
+  //     }
+  //   } catch (error) {
+  //     toast.error(error?.response?.data?.error || error?.message);
+  //   }
+  // };
 
   return (
     <div className="w-full max-w-lg lg:max-w-[340px] bg-slate-50/30 border border-slate-200 text-slate-500 text-sm rounded-xl p-7">

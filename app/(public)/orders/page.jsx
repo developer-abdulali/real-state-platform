@@ -24,6 +24,8 @@ export default function Orders() {
           headers: { Authorization: `Bearer ${token}` },
         });
 
+        console.log("order", data);
+
         setOrders(data?.orders || []);
       } catch (error) {
         toast.error(error?.response?.data?.error || error?.message);
