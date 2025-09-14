@@ -77,7 +77,7 @@ model Order {
 
     // Relations
     user    User    @relation("BuyerRelation", fields: [userId], references: [id])
-    store   Store   @relation(fields: [storeId], references: [id])
+    store   Store   @relation(fields: [storeId], references: [id], onDelete: Cascade)
     address Address @relation(fields: [addressId], references: [id])
 }
 
