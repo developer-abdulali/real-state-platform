@@ -1,21 +1,18 @@
 "use client";
 
-// import { useAuth } from "@/contexts/AuthContext";
+import { useAuth } from "@/contexts/AuthContext";
 import { useRouter } from "next/navigation";
 
 const Navbar = () => {
-  const user = true;
-  //   const { user, signOut } = useAuth();
-  //   const router = useRouter();
+  const { user, signOut } = useAuth();
+  const router = useRouter();
 
-  //   const handleLogout = async () => {
-  //     await signOut();
-  //     router.push("/signin");
-  //   };
+  const handleLogout = async () => {
+    await signOut();
+    router.push("/signin");
+  };
 
-  //   if (!user) {
-  //     return null;
-  //   }
+  if (!user) return null;
 
   return (
     <header className="bg-white shadow-sm border-b">
@@ -28,10 +25,11 @@ const Navbar = () => {
           </div>
 
           <div className="flex items-center space-x-4">
-            <span className="text-sm text-gray-600">Welcome</span>
-            {/* <span className="text-sm text-gray-600">Welcome, {user.email}</span> */}
+            <span className="text-sm text-gray-600">
+              Welcome, {user?.email}
+            </span>
             <button
-              //   onClick={handleLogout}
+              onClick={handleLogout}
               className="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 transition-colors"
             >
               Logout
