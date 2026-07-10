@@ -1,9 +1,9 @@
-import express from "express";
 import cors from "cors";
-import mongoose from "mongoose";
-import connectDB from "./config/ConnectDB.js";
-import http from "http";
 import dotenv from "dotenv";
+import express from "express";
+import http from "http";
+import connectDB from "./config/ConnectDB.js";
+import authRouter from "./routes/auth.routes.js";
 
 dotenv.config();
 
@@ -18,6 +18,7 @@ app.use(cors());
 app.use(express.json());
 
 // Routes
+app.use("/api/auth", authRouter);
 
 app.get("/", (req, res) => {
   res.send("API is running...");
