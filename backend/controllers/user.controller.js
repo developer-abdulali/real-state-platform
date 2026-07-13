@@ -12,7 +12,7 @@ export const getProfile = async (req, res) => {
 
     res.status(200).json({ success: true, user });
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    res.status(500).json({ success: false, message: error.message });
   }
 };
 
@@ -29,7 +29,7 @@ export const getPublicProfile = async (req, res) => {
 
     res.status(200).json({ success: true, user });
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    res.status(500).json({ success: false, message: error.message });
   }
 };
 
@@ -59,6 +59,6 @@ export const updateProfile = async (req, res) => {
     const updatedUser = await user.save();
     res.json({ success: true, message: "Profile Updated", user: updatedUser });
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    res.status(500).json({ success: false, message: error.message });
   }
 };

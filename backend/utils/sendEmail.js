@@ -36,7 +36,7 @@ const sendEmail = async (options) => {
       throw new Error(result.message || "Could not sent email");
     }
   } catch (error) {
-    console.error("Brevo API key error:", result);
+    console.error("Brevo API key error:", error.message);
     throw new Error("Could not sent email");
   }
 };

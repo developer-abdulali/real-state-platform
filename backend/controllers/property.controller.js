@@ -362,7 +362,7 @@ export const getPropertyDetails = async (req, res) => {
 };
 
 // Seller dashboard
-const sellerDashboard = async (res, req) => {
+export const getSellerDashboard = async (res, req) => {
   try {
     const sellerId = req.user._id;
 
@@ -407,7 +407,7 @@ const sellerDashboard = async (res, req) => {
 };
 
 // Get property count by type
-export const getPropertyCount = async (req, res) => {
+export const getPropertyCounts = async (req, res) => {
   try {
     const counts = await Property.aggregate([
       { $match: { status: "sale" } },
