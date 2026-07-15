@@ -1,10 +1,12 @@
 import React from "react";
+import { Routes, Route } from "react-router-dom";
+import HomePage from "./pages/shared/home-page";
 
 const App = () => {
   return (
-    <div className="bg-red-50">
-      <h1 class="text-3xl font-bold underline">Hello world!</h1>
-    </div>
+    <Routes>
+      <Route path="/" element={<HomePage />} />
+    </Routes>
   );
 };
 
