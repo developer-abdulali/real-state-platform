@@ -35,6 +35,7 @@ const FeaturesSection = () => {
         <div className={styles.featuresList}>
           {features.map((f, i) => (
             <div
+              key={i}
               className={styles.featureCard}
               style={{ animationDelay: `${i * 0.1}s` }}
             >

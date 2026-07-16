@@ -904,7 +904,7 @@ export const landingPageStyles = {
     "flex justify-between items-center flex-wrap gap-4 max-sm:flex-col-reverse max-sm:justify-center",
   footerLegalLinks:
     "flex gap-8 max-sm:w-full max-sm:justify-center max-sm:flex-wrap max-sm:gap-4",
-  designCredit: "flex justify-center items-center gap-2 pt-2",
+  designCredit: "flex justify-center items-center gap-2 pt-2 lg:pt-0 lg:-mt-9",
   designLogo: "w-5 h-5 object-contain",
   designLink:
     "font-semibold text-primary hover:text-blue-700 hover:underline transition-colors duration-300",

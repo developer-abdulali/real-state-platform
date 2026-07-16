@@ -142,6 +142,7 @@ export const updateProperty = async (req, res) => {
 
     await property.save();
 
+    console.log("PROPERTY", property);
     res.json({
       success: true,
       message: "Property updated",
@@ -312,6 +313,7 @@ export const getPropertyDetails = async (req, res) => {
       "seller",
       "name email phone profilePic",
     );
+
     if (!property) {
       return res.status(404).json({
         success: false,

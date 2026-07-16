@@ -1,149 +1,14 @@
-// import { useEffect, useState } from "react";
-// import { landingPageStyles as styles } from "../assets/dummyStyles";
-// import PropertyCard from "./property-card";
-// import { useAuthContext } from "../context/authContext";
-// import { BACKEND_API_URL } from "../config";
-// import axios from "axios";
-
-// const FeatureCollection = () => {
-//   const { user, token } = useAuthContext();
-
-//   const [wishlistedIds, setWishlistedIds] = useState([]);
-//   const [propertyCounts, setPropertyCounts] = useState([]);
-//   const [properties, setProperties] = useState([]);
-
-//   const [loading, setLoading] = useState(true);
-//   const [error, setError] = useState(null);
-
-//   // Get wishlist function
-//   const fetchedWishlist = async () => {
-//     try {
-//       const res = await axios.get(`${BACKEND_API_URL}/api/wishlist`, {
-//         headers: { Authorization: `Bearer ${token}` },
-//       });
-
-//       setWishlistedIds(
-//         res.data
-//           .filter((item) => item.property)
-//           .map((item) => String(item.property._id)),
-//       );
-//     } catch (err) {
-//       console.error("Failed to fetch wishlist", err);
-//     }
-//   };
-
-//   // Remove wishlist function
-//   const handleToggleWishlist = async (propertyId) => {
-//     try {
-//       const isWishlisted = wishlistedIds.includes(propertyId);
-
-//       if (isWishlisted) {
-//         await axios.delete(`${BACKEND_API_URL}/api/wishlist/${propertyId}`, {
-//           headers: { Authorization: `Bearer ${token}` },
-//         });
-
-//         setWishlistedIds((prev) => prev.filter((id) => id !== propertyId));
-//       } else {
-//         await axios.post(
-//           `${BACKEND_API_URL}/api/wishlist/${propertyId}`,
-//           {},
-//           { headers: { Authorization: `Bearer ${token}` } },
-//         );
-//       }
-
-//       // Add wishlist
-//       setWishlistedIds((prev) => [...prev, propertyId]);
-//     } catch (err) {
-//       console.error("Failed to add wishlist", err);
-//     }
-//   };
-
-//   // Fetch counts
-//   const fetchCounts = async () => {
-//     try {
-//       const res = await axios.get(`${BACKEND_API_URL}/api/property/counts`);
-
-//       if (res.data.success) setPropertyCounts(res.data.counts);
-//     } catch (err) {
-//       console.error("Failed to fetch property counts", err);
-//     }
-//   };
-
-//   // Fetch properties
-//   const fetchProperties = async (search = "") => {
-//     try {
-//       setLoading(true);
-//       const res = await axios.get(
-//         `${BACKEND_API_URL}/api/property?city=${search}`,
-//       );
-//       setProperties(res.data.properties || res.data || []);
-//       setError(null);
-//     } catch (err) {
-//       console.error("Failed to fetch properties", err);
-//     } finally {
-//       setLoading(false);
-//     }
-//   };
-
-//   useEffect(() => {
-//     fetchProperties();
-//     fetchCounts();
-
-//     if (user) fetchedWishlist();
-//   }, [user]);
-
-//   return (
-//     <section className={styles.featuredSection}>
-//       <div className={styles.container}>
-//         <div className={styles.featuredHeader}>
-//           <span className={styles.featuredBadge}>Handpicked For You</span>
-//           <h2 className={styles.featureTitle}>Featured Collections</h2>
-//           <p className={styles.featuredSubtitle}>
-//             Discover high-value properties curated by our experts for their
-//             exceptional design, location, and investment potential.
-//           </p>
-//         </div>
-
-//         {loading ? (
-//           <div className={styles.loadingContainer}>
-//             <div className={styles.loader}></div>
-//           </div>
-//         ) : error ? (
-//           <div className={styles.errorContainer}>
-//             <p>{error}</p>
-//           </div>
-//         ) : (
-//           <div className={styles.propertiesGrid}>
-//             {properties
-//               .filter((p) => p)
-//               .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
-//               .slice(0, 6)
-//               .map((property) => (
-//                 <PropertyCard
-//                   key={property._id}
-//                   property={property}
-//                   isWishlisted={wishlistedIds.includes(String(property._id))}
-//                   onToggleWishlist={handleToggleWishlist}
-//                 />
-//               ))}
-//           </div>
-//         )}
-//       </div>
-//     </section>
-//   );
-// };
-
-// export default FeatureCollection;
-
 import { useEffect, useState, useCallback } from "react";
 import axios from "axios";
 import { landingPageStyles as styles } from "../assets/dummyStyles";
 import PropertyCard from "./property-card";
 import { useAuthContext } from "../context/authContext";
 import { BACKEND_API_URL } from "../config";
+import { useNavigate } from "react-router-dom";
 
 const FeatureCollection = () => {
   const { user, token } = useAuthContext();
+  const navigate = useNavigate();
 
   const [wishlistedIds, setWishlistedIds] = useState([]);
   const [propertyCounts, setPropertyCounts] = useState([]);
@@ -203,7 +68,7 @@ const FeatureCollection = () => {
           setWishlistedIds((prev) => [...prev, propertyId]);
         }
       } catch (err) {
-        console.error("Failed to update wishlist:", err);
+        console.error("Failed to toggle wishlist:", err);
       }
     },
     [token, wishlistedIds],
@@ -232,6 +97,8 @@ const FeatureCollection = () => {
       );
 
       setProperties(res.data.properties || res.data || []);
+
+      // console.log("property api res", res.data.properties);
       setError(null);
     } catch (err) {
       console.error("Failed to fetch properties:", err);
@@ -291,6 +158,15 @@ const FeatureCollection = () => {
               ))}
           </div>
         )}
+
+        <div className={styles.discoverButtonContainer}>
+          <button
+            onClick={() => navigate("/properties")}
+            className={styles.discoverButton}
+          >
+            Discover More Properties
+          </button>
+        </div>
       </div>
     </section>
   );

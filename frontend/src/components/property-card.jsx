@@ -56,35 +56,37 @@ const PropertyCard = ({
           />
 
           {/* Top badges */}
-          <div className={styles.badgesLeft}>
-            {renderActions ? (
-              <span className={statusBadgeClass}>
-                {property.status === "sale" ? "available" : property.status}
+          <div className={styles.topBadges}>
+            <div className={styles.badgesLeft}>
+              {renderActions ? (
+                <span className={statusBadgeClass}>
+                  {property.status === "sale" ? "available" : property.status}
+                </span>
+              ) : (
+                <span className={styles.badgeNew}>New</span>
+              )}
+              <span className={styles.badgeVerified}>
+                <HiShieldCheck size={14} /> Verified
               </span>
-            ) : (
-              <span className={styles.badgeNew}>New</span>
+            </div>
+
+            {(!user || user.role === "buyer") && (
+              <button
+                className={styles.wishlistButton(isWishlisted)}
+                onClick={handleWishlistClick}
+              >
+                {isWishlisted ? (
+                  <HiHeart size={20} />
+                ) : (
+                  <HiOutlineHeart size={20} />
+                )}
+              </button>
             )}
-            <span className={styles.badgeVerified}>
-              <HiShieldCheck size={14} /> Verified
-            </span>
           </div>
 
-          {(!user || user.role === "buyer") && (
-            <button
-              className={styles.wishlistButton(isWishlisted)}
-              onClick={handleWishlistClick}
-            >
-              {isWishlisted ? (
-                <HiHeart size={20} />
-              ) : (
-                <HiOutlineHeart size={20} />
-              )}
-            </button>
-          )}
-        </div>
-
-        <div className={styles.priceOverlay}>
-          <h3 className={styles.price}>{formattedPrice}</h3>
+          <div className={styles.priceOverlay}>
+            <h3 className={styles.price}>{formattedPrice}</h3>
+          </div>
         </div>
 
         <div className={styles.content}>
