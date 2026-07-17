@@ -35,7 +35,7 @@ const LoginUser = () => {
     setError("");
     setSuccess("");
 
-    const res = await loginUser(formData);
+    const res = await loginUser(formData.email, formData.password);
 
     if (res.success) {
       const storedUser = JSON.parse(
@@ -66,7 +66,7 @@ const LoginUser = () => {
           </p>
 
           {error && <div className={styles.errorAlert}>{error}</div>}
-          {error && <div className={styles.successMessage}>{success}</div>}
+          {success && <div className={styles.successMessage}>{success}</div>}
 
           <form className={styles.form} onSubmit={handleSubmit}>
             <div>

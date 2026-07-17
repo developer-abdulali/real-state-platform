@@ -8,7 +8,7 @@ const AuthContext = createContext();
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [token, setToken] = useState(
-    localStorage.getItem("token" || sessionStorage.getItem("token") || null),
+    localStorage.getItem("token") || sessionStorage.getItem("token") || null,
   );
 
   const [loading, setLoading] = useState(true);
@@ -16,9 +16,7 @@ export const AuthProvider = ({ children }) => {
 
   useEffect(() => {
     if (token) {
-      const storedUser = localStorage.getItem(
-        "user" || sessionStorage.getItem("user"),
-      );
+      const storedUser = localStorage.getItem("user") || sessionStorage.getItem("user");
       if (storedUser) setUser(JSON.parse(storedUser));
     }
 
@@ -50,8 +48,10 @@ export const AuthProvider = ({ children }) => {
 
       return { success: true, message: res.data.message };
     } catch (err) {
-      success: false;
-      message: err.response?.data?.message || "Registration failed";
+      return {
+        success: false,
+        message: err.response?.data?.message || "Registration failed",
+      };
     }
   };
 
@@ -71,8 +71,10 @@ export const AuthProvider = ({ children }) => {
 
       return { success: true };
     } catch (err) {
-      success: false;
-      message: err.response?.data?.message || "Login failed";
+      return {
+        success: false,
+        message: err.response?.data?.message || "Login failed",
+      };
     }
   };
 
@@ -92,7 +94,7 @@ export const AuthProvider = ({ children }) => {
     if (!token) return;
 
     try {
-      const res = await axios.post(`${BACKEND_API_URL}/api/auth/me`, {
+      const res = await axios.get(`${BACKEND_API_URL}/api/auth/me`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       if (res.data.success) {
@@ -105,7 +107,7 @@ export const AuthProvider = ({ children }) => {
         storage.setItem("user", JSON.stringify(updatedUser));
       }
     } catch (err) {
-      console.err("Failed to refresh the user", err);
+      console.error("Failed to refresh the user", err);
     }
   };
 
