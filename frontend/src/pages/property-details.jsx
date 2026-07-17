@@ -6,11 +6,21 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 import { BACKEND_API_URL } from "../config";
 import {
+  HiBadgeCheck,
+  HiCalendar,
+  HiChatAlt,
   HiChevronLeft,
   HiChevronRight,
+  HiCollection,
+  HiHeart,
   HiLocationMarker,
+  HiOutlineHeart,
+  HiOutlineHome,
+  HiOutlineUserGroup,
+  HiOutlineViewGrid,
   HiX,
 } from "react-icons/hi";
+import PropertyCard from "../components/property-card";
 
 const PropertyDetails = () => {
   const { id } = useParams();
@@ -184,6 +194,48 @@ const PropertyDetails = () => {
       </div>
     );
 
+  const quickStats = [
+    {
+      label: "Bedrooms",
+      value: property.bhk || 0,
+      icon: HiOutlineHome,
+    },
+    {
+      label: "Bathrooms",
+      value:
+        property.bathrooms || Math.max(1, (parseInt(property.bhk) || 1) - 1),
+      icon: HiOutlineUserGroup,
+    },
+    {
+      label: "Furnishing",
+      value: property.furnishing || "N/A",
+      icon: HiCollection,
+    },
+    {
+      label: "Living Area",
+      value: `${property.areaSize} sqft`,
+      icon: HiOutlineViewGrid,
+    },
+    {
+      label: "Type",
+      value: property.propertyType,
+      icon: HiCalendar,
+    },
+  ];
+
+  const propertyDetails = [
+    {
+      label: "Property ID",
+      value: property._id.slice(-8).toUpperCase(),
+    },
+    {
+      label: "Added On",
+      value: new Date(property.createdAt).toLocaleDateString(),
+    },
+    { label: "Property Type", value: property.propertyType },
+    { label: "Status", value: `For ${property.status}` },
+  ];
+
   return (
     <div className={styles.pageContainer}>
       <Navbar />
@@ -317,9 +369,235 @@ const PropertyDetails = () => {
                   </span>
                 </p>
               </div>
+
+              <div className={styles.actionButtons}>
+                {(!user || user.role === "buyer") && (
+                  <button
+                    onClick={handleWishlistToggle}
+                    className={styles.wishlistButton(isInWishlist)}
+                  >
+                    {isInWishlist ? (
+                      <HiHeart size={26} fill="#ef4444" />
+                    ) : (
+                      <HiOutlineHeart size={26} />
+                    )}
+                  </button>
+                )}
+              </div>
+            </div>
+
+            {/* Quick stats */}
+            <div className={styles.statsGrid}>
+              {quickStats?.map((stat, i) => (
+                <div key={i} className={styles.statCard}>
+                  {stat.icon && (
+                    <stat.icon size={18} className={styles.statIcon} />
+                  )}
+                  <div className={styles.statValue}>{stat.value}</div>
+                  <div className={styles.statLabel}>{stat.Label}</div>
+                </div>
+              ))}
+            </div>
+
+            {/* Description */}
+            <div className={styles.descriptionSection}>
+              <h3 className={styles.sectionTitle}>Description</h3>
+              <p className={styles.descriptionText}>
+                {property.description ||
+                  "No description available for this property"}
+              </p>
+            </div>
+
+            {/* Amenities */}
+            <div className={styles.amenitiesSection}>
+              <h3 className={styles.sectionTitle}>Amenities</h3>
+              <div className={styles.amenitiesGrid}>
+                {(property.amenities?.length
+                  ? property.amenities
+                  : ["Parking", "Security", "Water Supply", "Power Backup"]
+                ).map((amn, i) => (
+                  <div key={i} className={styles.amenityItem}>
+                    <HiBadgeCheck size={18} className={styles.amenityIcon} />
+                    <span className={styles.amenityText}>{amn}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className={styles.sidebarColumn}>
+            <div
+              className={styles.priceCard}
+              style={{
+                background: "var(--primary)",
+              }}
+            >
+              <div className={styles.priceCardLabel}>
+                {property.status?.toLowerCase() === "rent"
+                  ? "Rental Details "
+                  : "Listing Price"}
+              </div>
+
+              <div className={styles.priceCardValue}>
+                {property.status?.toLowerCase() === "rent"
+                  ? `RS${Number(property.price).toLocaleString("en-PRK")}`
+                  : formattedPrice}
+                {property.status?.toLowerCase() === "rent" && (
+                  <span className={styles.priceCardPeriod}> /month</span>
+                )}
+              </div>
+
+              {property.status?.toLowerCase() === "rent" && (
+                <div className={styles.rentDetails}>
+                  <div className={styles.rentDetailRow}>
+                    <span className={styles.rentDetailLabel}>
+                      Security Deposit
+                    </span>
+                    <span className={styles.rentDetailValue}>
+                      RS{" "}
+                      {Number(property.securityDeposit || 0).toLocaleString(
+                        "en-PKR",
+                      )}
+                    </span>
+                  </div>
+                  <div className={styles.rentDetailRow}>
+                    <span className={styles.rentDetailLabel}>Maintenance</span>
+                    <span className={styles.rentDetailValue}>
+                      RS
+                      {Number(property.maintenance || 0).toLocaleString(
+                        "en-PKR",
+                      )}
+                      /mo
+                    </span>
+                  </div>
+                </div>
+              )}
+
+              <div className={styles.priceCardAvailability}>
+                Available for{" "}
+                {property.status?.toLowerCase() === "rent" ? "Rent" : "Sale"}
+              </div>
+            </div>
+
+            {/* Seller & contact */}
+            <div className={styles.sellerCard}>
+              <div className={styles.sellerInfo}>
+                <div className={styles.sellerAvatar}>
+                  <img
+                    src={
+                      property.seller?.profilePic ||
+                      `https://ui-avatars.com/api/?name=${property.seller?.name || "Seller"}&background=0d6e59&color=fff`
+                    }
+                    alt="Agent"
+                    className={styles.sellerAvatarImage}
+                  />
+                </div>
+                <div className={styles.sellerDetails}>
+                  <div className={styles.sellerNameLink}>
+                    <h4 className={styles.sellerName}>
+                      {property.seller?.name || "Seller"}
+                    </h4>
+                  </div>
+                  <div className={styles.sellerVerifiedBadge}>
+                    <HiBadgeCheck className={styles.verifiedIcon} /> Verified
+                    Seller
+                  </div>
+                </div>
+              </div>
+
+              <div className={styles.chatButtonWrapper}>
+                {/* <button className={styles.chatButton} onClick={handleChatStart}> */}
+                <button className={styles.chatButton} onClick={() => {}}>
+                  <HiChatAlt /> Chat
+                </button>
+              </div>
+
+              {/* Inquiry Form */}
+              <h4 className={styles.inquiryFormTitle}>Inquire</h4>
+              <form onSubmit={handleInquirySubmit}>
+                {user?.role === "buyer" ? (
+                  <>
+                    <textarea
+                      placeholder="Your Message..."
+                      value={inquiry.message}
+                      onChange={(e) =>
+                        setInquiry({ ...inquiry, message: e.target.value })
+                      }
+                      className={styles.inquiryTextarea}
+                      required
+                    />
+                    <button
+                      type="submit"
+                      className={styles.inquirySubmitButton}
+                      disabled={inquiryStatus.loading}
+                    >
+                      {inquiryStatus.loading ? "Sending..." : "Send Inquiry"}
+                    </button>
+                    {inquiryStatus.success && (
+                      <p className={styles.inquirySuccessMessage}>
+                        Inquiry sent!
+                      </p>
+                    )}
+                  </>
+                ) : (
+                  <div className={styles.inquiryDisabledMessage}>
+                    <p className={styles.inquiryDisabledText}>
+                      {user
+                        ? "Only buyers can send inquiries."
+                        : "Please login as a buyer to send inquiries."}
+                    </p>
+                    {!user && (
+                      <Link to="/login" className={styles.inquiryLoginButton}>
+                        Login
+                      </Link>
+                    )}
+                  </div>
+                )}
+              </form>
             </div>
           </div>
         </div>
+
+        {/* Property additional details */}
+        <div className={styles.additionalDetails}>
+          <h3 className={styles.detailsTitle}>Property Details</h3>
+          <div className={styles.detailsGrid}>
+            {propertyDetails?.map((detail, i) => (
+              <div key={i} className={styles.detailRow}>
+                <span className={styles.detailValue}>{detail.label}</span>
+                <span className={styles.detailValue}>{detail.value}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Simillar properties */}
+        <section className={styles.similarSection}>
+          <div className={styles.similarHeader}>
+            <div>
+              <h2 className={styles.similarTitle}>Similar Properties</h2>
+              <p className={styles.similarSubtitle}>
+                Listings you might like in {property.city}.
+              </p>
+            </div>
+
+            <Link to="/properties" className={styles.similarAllLink}>
+              All Listings <HiChevronRight />
+            </Link>
+          </div>
+
+          <div className={styles.similarGrid}>
+            {similarProperties.length > 0 ? (
+              similarProperties
+                .slice(0, 3)
+                .map((p) => <PropertyCard key={property._id} property={p} />)
+            ) : (
+              <div className={styles.similarEmptyState}>
+                No similar properties found in this location.
+              </div>
+            )}
+          </div>
+        </section>
       </main>
     </div>
   );
