@@ -1,12 +1,18 @@
 import { Route, Routes } from "react-router-dom";
-import HomePage from "./pages/home-page";
-import LoginUser from "./pages/login-user";
-import Properties from "./pages/properties";
-import PropertyDetails from "./pages/property-details";
-import RegisterUser from "./pages/register-user";
-import VerifyEmail from "./pages/verify-email";
-import ForgotPassword from "./pages/forgot-password";
-import ResetPasword from "./pages/reset-pasword";
+import AdminLayout from "./components/admin-layout";
+import AdminDashboard from "./pages/admin/admin-dashboard";
+import ForgotPassword from "./pages/auth/forgot-password";
+import LoginUser from "./pages/auth/login-user";
+import RegisterUser from "./pages/auth/register-user";
+import ResetPassword from "./pages/auth/reset-pasword";
+import VerifyEmail from "./pages/auth/verify-email";
+import HomePage from "./pages/shared/home-page";
+import Profile from "./pages/shared/profile";
+import Properties from "./pages/shared/properties";
+import PropertyDetails from "./pages/shared/property-details";
+import AllUsers from "./pages/admin/all-users";
+import SellerRequests from "./pages/admin/seller-requests";
+import AllProperties from "./pages/admin/all-properties";
 
 const App = () => {
   return (
@@ -15,11 +21,20 @@ const App = () => {
       <Route path="/login" element={<LoginUser />} />
       <Route path="/verify-email" element={<VerifyEmail />} />
       <Route path="/forgot-password" element={<ForgotPassword />} />
-      <Route path="/reset-password/:token" element={<ResetPasword />} />
+      <Route path="/reset-password/:token" element={<ResetPassword />} />
+
+      <Route path="/profile" element={<Profile />} />
 
       <Route path="/" element={<HomePage />} />
       <Route path="/properties" element={<Properties />} />
       <Route path="/property/:id" element={<PropertyDetails />} />
+
+      <Route element={<AdminLayout />}>
+        <Route path="/admin-dashboard" element={<AdminDashboard />} />
+        <Route path="/admin/users" element={<AllUsers />} />
+        <Route path="/admin/seller-requests" element={<SellerRequests />} />
+        <Route path="/admin/properties" element={<AllProperties />} />
+      </Route>
     </Routes>
   );
 };

@@ -1,4 +1,5 @@
 import cloudinary from "../config/cloudinary.js";
+import streamifier from "streamifier";
 
 const uploadToCloudinary = async (file, folder) => {
   return new Promise((resolve, reject) => {

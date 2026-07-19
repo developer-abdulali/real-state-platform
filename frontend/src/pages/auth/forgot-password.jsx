@@ -1,50 +1,34 @@
 import { useState } from "react";
-import { resetPasswordStyles as styles } from "../assets/dummyStyles";
-import Navbar from "../components/navbar";
+import { forgotPasswordStyles as styles } from "../../assets/dummyStyles";
+import Navbar from "../../components/navbar";
 import axios from "axios";
-import { BACKEND_API_URL } from "../config";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { BACKEND_API_URL } from "../../config";
+import { Link } from "react-router-dom";
 
-const ResetPassword = () => {
-  const { token } = useParams();
-  const navigate = useNavigate();
-
-  const [password, setPassword] = useState("");
-  const [confirmPassword, setConfirmPassword] = useState("");
-  const [showPassword, setShowPassword] = useState("");
-  const [showConfirmPassword, setShowConfirmPassword] = useState("");
-
+const ForgotPassword = () => {
+  const [email, setEmail] = useState("");
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [success, setSuccess] = useState("");
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
-    if (password !== confirmPassword) {
-      return setError("Passwords not matched");
-    }
-
     setIsLoading(true);
     setError("");
     setSuccess("");
 
     try {
       const res = await axios.post(
-        `${BACKEND_API_URL}/api/auth/reset-password`,
-        { password },
+        `${BACKEND_API_URL}/api/auth/forgot-password`,
+        { email },
       );
       if (res.data.success) {
-        setSuccess(
-          "Password has been reset successfully! Redirecting to login...",
-        );
-        setTimeout(() => navigate("/login"), 2000);
+        setSuccess("Password reset link has been sent to your email");
       }
-      setPassword("");
-      setConfirmPassword("");
+      setEmail("");
     } catch (err) {
       setError(
-        err.response?.data?.message || "Password reset failed. Invalid token",
+        err.data.message || "Could not sent reset link. Please try again",
       );
     } finally {
       setIsLoading(false);
@@ -57,9 +41,9 @@ const ResetPassword = () => {
 
       <div className={styles.centerWrapper}>
         <div className={styles.formCard}>
-          <h2 className={styles.title}>Reset Password</h2>
+          <h2 className={styles.title}>Forgot Password</h2>
           <p className={styles.subtitle}>
-            Create a new password for your account
+            Enter your email address to receive a password reset link
           </p>
 
           {error && <div className={styles.errorMessage}>{error}</div>}
@@ -101,4 +85,4 @@ const ResetPassword = () => {
   );
 };
 
-export default ResetPassword;
+export default ForgotPassword;

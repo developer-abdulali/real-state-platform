@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { loginStyles as styles } from "../assets/dummyStyles";
-import Navbar from "../components/navbar";
-import { useAuthContext } from "../context/authContext";
+import { loginStyles as styles } from "../../assets/dummyStyles";
+import Navbar from "../../components/navbar";
+import { useAuthContext } from "../../context/authContext";
 import { Link, useNavigate } from "react-router-dom";
 import { HiEye, HiEyeOff } from "react-icons/hi";
 

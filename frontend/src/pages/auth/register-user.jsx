@@ -2,9 +2,9 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { HiEye, HiEyeOff } from "react-icons/hi";
 
-import Navbar from "../components/navbar";
-import { registerStyles as styles } from "../assets/dummyStyles";
-import { useAuthContext } from "../context/authContext";
+import Navbar from "../../components/navbar";
+import { registerStyles as styles } from "../../assets/dummyStyles";
+import { useAuthContext } from "../../context/authContext";
 
 const RegisterUser = () => {
   const { registerUser } = useAuthContext();

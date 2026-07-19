@@ -6,8 +6,8 @@ import User from "../models/user.model.js";
 export const getAllUsers = async (req, res) => {
   try {
     const users = await User.find().select("-password");
-    res.json({ success: true, count: users.length, user });
-  } catch (error) {
+    res.json({ success: true, count: users.length, users });
+  } catch (err) {
     res.status(500).json({ success: false, message: err.message });
   }
 };
@@ -15,7 +15,7 @@ export const getAllUsers = async (req, res) => {
 // Block particular user
 export const blockUser = async (req, res) => {
   try {
-    const user = await User.findById(req.params._id);
+    const user = await User.findById(req.params.id);
     user.isBlocked = !user.isBlocked;
     await user.save();
 
@@ -25,7 +25,7 @@ export const blockUser = async (req, res) => {
       isBlocked: user.isBlocked,
     });
   } catch (error) {
-    res.status(500).json({ success: false, message: err.message });
+    res.status(500).json({ success: false, message: error.message });
   }
 };
 

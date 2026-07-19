@@ -44,20 +44,29 @@ export const updateProfile = async (req, res) => {
       return res.status(404).json({ message: "User not found" });
     }
 
-    // Image handing
-    if (req.file) {
-      const uploadResult = await uploadToCloudinary(req.file, "profile_pics");
-      user.profilePic = uploadResult.secure_url;
-    } else if (removeProfilePic === "true") {
-      user.profilePic = null; // Remove profile picture
-    }
-
     if (name !== undefined) user.name = name;
     if (phone !== undefined) user.phone = phone;
     if (address !== undefined) user.address = address;
 
-    const updatedUser = await user.save();
-    res.json({ success: true, message: "Profile Updated", user: updatedUser });
+    let imageMessage = null;
+    if (req.file) {
+      try {
+        const uploadResult = await uploadToCloudinary(req.file, "profile_pics");
+        user.profilePic = uploadResult.secure_url;
+      } catch (uploadError) {
+        imageMessage = "Profile picture upload failed: " + uploadError.message;
+      }
+    } else if (removeProfilePic === "true") {
+      user.profilePic = null;
+    }
+
+    await user.save();
+    const updatedUser = await User.findById(user._id).select("-password");
+    res.json({
+      success: true,
+      message: imageMessage || "Profile Updated",
+      user: updatedUser,
+    });
   } catch (error) {
     res.status(500).json({ success: false, message: error.message });
   }

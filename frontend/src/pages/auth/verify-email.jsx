@@ -1,9 +1,9 @@
 import { useState } from "react";
-import { verifyEmailStyles as styles } from "../assets/dummyStyles";
-import Navbar from "../components/navbar";
+import { verifyEmailStyles as styles } from "../../assets/dummyStyles";
+import Navbar from "../../components/navbar";
 import { useLocation, useNavigate } from "react-router-dom";
 import axios from "axios";
-import { BACKEND_API_URL } from "../config";
+import { BACKEND_API_URL } from "../../config";
 
 const VerifyEmail = () => {
   const navigate = useNavigate();

@@ -6,14 +6,14 @@ import {
   HiViewList,
   HiX,
 } from "react-icons/hi";
-import { propertiesStyles as styles } from "../assets/dummyStyles";
-import Navbar from "../components/navbar";
-import { useAuthContext } from "../context/authContext";
+import { propertiesStyles as styles } from "../../assets/dummyStyles";
+import Navbar from "../../components/navbar";
+import { useAuthContext } from "../../context/authContext";
 import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import axios from "axios";
-import { BACKEND_API_URL } from "../config";
-import PropertyCard from "../components/property-card";
+import { BACKEND_API_URL } from "../../config";
+import PropertyCard from "../../components/property-card";
 
 const Properties = () => {
   const { user, token } = useAuthContext();
