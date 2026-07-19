@@ -15,6 +15,8 @@ import SellerRequests from "./pages/admin/seller-requests";
 import AllProperties from "./pages/admin/all-properties";
 import AllInquiries from "./pages/admin/all-inquires";
 import Contact from "./pages/admin/contact";
+import SellerLayout from "./components/seller-layout";
+import SellerDashboard from "./pages/seller/seller-dashboard";
 
 const App = () => {
   return (
@@ -38,6 +40,10 @@ const App = () => {
         <Route path="/admin/properties" element={<AllProperties />} />
         <Route path="/admin/inquiries" element={<AllInquiries />} />
         <Route path="/admin/contacts" element={<Contact />} />
+      </Route>
+
+      <Route element={<SellerLayout />}>
+        <Route path="/dashboard" element={<SellerDashboard />} />
       </Route>
     </Routes>
   );
