@@ -13,6 +13,8 @@ import PropertyDetails from "./pages/shared/property-details";
 import AllUsers from "./pages/admin/all-users";
 import SellerRequests from "./pages/admin/seller-requests";
 import AllProperties from "./pages/admin/all-properties";
+import AllInquiries from "./pages/admin/all-inquires";
+import Contact from "./pages/admin/contact";
 
 const App = () => {
   return (
@@ -34,6 +36,8 @@ const App = () => {
         <Route path="/admin/users" element={<AllUsers />} />
         <Route path="/admin/seller-requests" element={<SellerRequests />} />
         <Route path="/admin/properties" element={<AllProperties />} />
+        <Route path="/admin/inquiries" element={<AllInquiries />} />
+        <Route path="/admin/contacts" element={<Contact />} />
       </Route>
     </Routes>
   );

@@ -51,8 +51,8 @@ export const createContact = async (req, res) => {
 // Get all contact messages
 export const getAllContactMsgs = async (req, res) => {
   try {
-    const msgs = await Contact.find().sort({ createdAt: -1 });
-    res.status(200).json({ success: true, msgs });
+    const messages = await Contact.find().sort({ createdAt: -1 });
+    res.status(200).json({ success: true, messages });
   } catch (error) {
     res.status(500).json({
       success: false,
