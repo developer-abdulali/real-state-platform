@@ -82,6 +82,7 @@ const AllUsers = () => {
       }
     } catch (err) {
       console.error("Operation failed", err);
+      alert("Failed to block user");
     } finally {
       setLoading(false);
     }
@@ -102,6 +103,7 @@ const AllUsers = () => {
       }
     } catch (err) {
       console.error("Failed to delete user", err);
+      alert("Failed to delete user");
     } finally {
       setLoading(false);
     }

@@ -32,43 +32,42 @@ const SellerSidebar = ({ isOpen, onClose }) => {
       <div
         className={`${styles.backdrop} ${isOpen ? styles.backdropVisible : styles.backdropHidden}`}
         onClick={onClose}
+      />
+      <aside
+        className={`${styles.sidebar} ${isOpen ? styles.sidebarOpen : styles.sidebarClosed}`}
       >
-        <aside
-          className={`${styles.sidebar} ${isOpen ? styles.sidebarOpen : styles.sidebarClosed}`}
-        >
-          <div className={styles.logoContainer}>
-            <Logo fontSize="1.25rem" iconSize={20} />
-          </div>
+        <div className={styles.logoContainer}>
+          <Logo fontSize="1.25rem" iconSize={20} />
+        </div>
 
-          <nav className={styles.nav}>
-            {navItems.map((item, i) => (
-              <NavLink
-                key={i}
-                to={item.path}
-                onClick={onClose}
-                className={({ isActive }) =>
-                  `${styles.navLink} ${isActive ? styles.navLinkActive : styles.navLinkInactive}`
-                }
-              >
-                <item.icon size={20} />
-                {item.name}
-              </NavLink>
-            ))}
-          </nav>
-
-          <div className={styles.logoutContainer}>
-            <button
-              onClick={() => {
-                (onClose(), logoutUser());
-              }}
-              className={styles.logoutButton}
+        <nav className={styles.nav}>
+          {navItems.map((item, i) => (
+            <NavLink
+              key={i}
+              to={item.path}
+              onClick={onClose}
+              className={({ isActive }) =>
+                `${styles.navLink} ${isActive ? styles.navLinkActive : styles.navLinkInactive}`
+              }
             >
-              <HiOutlineLogout size={20} />
-              Logout
-            </button>
-          </div>
-        </aside>
-      </div>
+              <item.icon size={20} />
+              {item.name}
+            </NavLink>
+          ))}
+        </nav>
+
+        <div className={styles.logoutContainer}>
+          <button
+            onClick={() => {
+              (onClose(), logoutUser());
+            }}
+            className={styles.logoutButton}
+          >
+            <HiOutlineLogout size={20} />
+            Logout
+          </button>
+        </div>
+      </aside>
     </>
   );
 };

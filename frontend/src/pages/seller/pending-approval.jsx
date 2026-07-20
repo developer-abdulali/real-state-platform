@@ -1,7 +1,12 @@
 import { useEffect, useState } from "react";
 import { pendingApprovalStyles as styles } from "../../assets/dummyStyles";
 import { useAuthContext } from "../../context/authContext";
-import { HiOutlineClock } from "react-icons/hi";
+import {
+  HiOutlineClock,
+  HiOutlineRefresh,
+  HiOutlineSupport,
+} from "react-icons/hi";
+import { Link } from "react-router-dom";
 
 const PendingApproval = () => {
   const { user, logoutUser, refreshUser } = useAuthContext();
@@ -33,12 +38,39 @@ const PendingApproval = () => {
       <p className={styles.description}>
         Hello {user?.name}, your seller account is currently under review by our
         administration team. Approval usally takes less than 24 hours. You'll
-        get full dashboard access on verified
+        get full dashboard access once verified
       </p>
 
-      {/* <div className={styles.buttonGroup}>
-        <a href="/properties"></a>
-      </div> */}
+      <div className={styles.buttonGroup}>
+        <a href="/properties" className={styles.browseButton}>
+          Browse Properties
+        </a>
+
+        <button
+          onClick={manualRefresh}
+          disable={refreshing}
+          className={`${styles.refreshButtonBase} ${
+            refreshing
+              ? styles.refreshButtonDisabled
+              : styles.refreshButtonEnabled
+          }`}
+        >
+          <HiOutlineRefresh
+            size={20}
+            className={refreshing ? "animate-spin" : ""}
+          />
+
+          {refreshing ? "Checking..." : "Check Status Now"}
+        </button>
+      </div>
+
+      <div className={styles.supportContainer}>
+        <HiOutlineSupport size={18} />
+        Need Help?{" "}
+        <Link to="/contact" className={styles.supportLink}>
+          Contact Support
+        </Link>
+      </div>
     </div>
   );
 };

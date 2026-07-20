@@ -16,9 +16,12 @@ export const AuthProvider = ({ children }) => {
 
   useEffect(() => {
     if (token) {
-      const storedUser = localStorage.getItem("user") || sessionStorage.getItem("user");
+      const storedUser =
+        localStorage.getItem("user") || sessionStorage.getItem("user");
       if (storedUser) setUser(JSON.parse(storedUser));
     }
+
+    setLoading(false);
 
     const interceptor = axios.interceptors.response.use(
       (response) => response,

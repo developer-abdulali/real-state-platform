@@ -34,6 +34,7 @@ const App = () => {
       <Route path="/property/:id" element={<PropertyDetails />} />
 
       <Route element={<AdminLayout />}>
+        k
         <Route path="/admin-dashboard" element={<AdminDashboard />} />
         <Route path="/admin/users" element={<AllUsers />} />
         <Route path="/admin/seller-requests" element={<SellerRequests />} />

@@ -36,7 +36,7 @@ const SellerRequests = () => {
     const fetchSellerRequests = async () => {
       try {
         const res = await axios.get(
-          `${BACKEND_API_URL}/api/admin/pending-seller`,
+          `${BACKEND_API_URL}/api/admin/pending-sellers`,
           {
             headers: { Authorization: `Bearer ${token}` },
           },

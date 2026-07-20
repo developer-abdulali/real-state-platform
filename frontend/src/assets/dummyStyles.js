@@ -1400,7 +1400,7 @@ export const sellerSidebarStyles = {
   backdrop:
     "fixed inset-0 w-full h-full bg-black/30 backdrop-blur-sm z-[950] transition-all duration-300",
   backdropVisible: "opacity-100 visible",
-  backdropHidden: "opacity-0 invisible hidden md:block",
+  backdropHidden: "opacity-0 invisible hidden",
 
   // Sidebar container
   sidebar:
