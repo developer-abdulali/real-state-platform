@@ -4,15 +4,19 @@ import { useAuthContext } from "../../context/authContext";
 import { BACKEND_API_URL } from "../../config";
 import axios from "axios";
 import {
+  HiOutlineBell,
   HiOutlineCheckCircle,
   HiOutlineDownload,
   HiOutlineEye,
   HiOutlineLibrary,
+  HiOutlinePencilAlt,
   HiOutlineSearch,
+  HiOutlineTrash,
   HiOutlineUserGroup,
   HiPlus,
 } from "react-icons/hi";
 import { Link } from "react-router-dom";
+import PropertyCard from "../../components/property-card";
 
 const SellerDashboard = () => {
   const { token } = useAuthContext();
@@ -56,17 +60,6 @@ const SellerDashboard = () => {
       color: "#0d6e59",
     },
   ];
-
-  const filteredProperties = Array.isArray(properties)
-    ? properties
-        .filter(
-          (p) =>
-            p.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-            p.city.toLowerCase().includes(searchTerm.toLowerCase()) ||
-            p.area.toLowerCase().includes(searchTerm.toLowerCase()),
-        )
-        .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
-    : [];
 
   // Delete particular property function
   const handleDelete = async (id) => {
@@ -133,6 +126,17 @@ const SellerDashboard = () => {
     link.click();
     document.body.removeChild(link);
   };
+
+  const filteredProperties = Array.isArray(properties)
+    ? properties
+        .filter(
+          (p) =>
+            p.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+            p.city.toLowerCase().includes(searchTerm.toLowerCase()) ||
+            p.area.toLowerCase().includes(searchTerm.toLowerCase()),
+        )
+        .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+    : [];
 
   useEffect(() => {
     const fetchDashboardData = async () => {
@@ -231,6 +235,135 @@ const SellerDashboard = () => {
               onChange={(e) => setSearchTerm(e.target.value)}
               className={styles.searchInput}
             />
+          </div>
+        </div>
+
+        {filteredProperties?.length === 0 ? (
+          <div className={styles.emptyListings}>
+            No properties found matching "{searchTerm}"
+          </div>
+        ) : (
+          <>
+            <div className={styles.propertiesGrid}>
+              {filteredProperties.slice(0, 3).map((p, i) => (
+                <PropertyCard
+                  key={i}
+                  property={p}
+                  renderActions={() => (
+                    <div className={styles.propertyActions}>
+                      <button
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleStatusUpdate(p._id, p.status);
+                        }}
+                        className={styles.statusButton(p.status)}
+                        title={
+                          p.status === "sold"
+                            ? "Mark as Available"
+                            : "Mark as Sold"
+                        }
+                      >
+                        <HiOutlineCheckCircle size={14} />{" "}
+                        {p.status === "sold" ? "Available" : "Sold"}
+                      </button>
+                      <Link
+                        to={`/edit-property/${p._id}`}
+                        className={styles.editButton}
+                      >
+                        <HiOutlinePencilAlt size={14} /> Edit
+                      </Link>
+
+                      <button
+                        onClick={() => handleDelete(p._id)}
+                        className={styles.deleteButton}
+                      >
+                        <HiOutlineTrash size={14} /> Delete
+                      </button>
+                    </div>
+                  )}
+                />
+              ))}
+            </div>
+
+            {filteredProperties.length > 3 && (
+              <div className={styles.showMoreWrapper}>
+                <Link to="/my-properties" className={styles.showMoreButton}>
+                  Show More Listings{" "}
+                  <HiOutlinePencilAlt
+                    size={18}
+                    style={{ transform: "rotate(90deg)" }}
+                  />
+                </Link>
+              </div>
+            )}
+          </>
+        )}
+      </div>
+
+      <div className={styles.widgetsGrid}>
+        <div className={styles.inquiriesWidget}>
+          <h2 className={styles.widgetTitle}>Recent Lead Inquiries</h2>
+          <p className={styles.widgetSubtitle}>
+            New messages from potential buyers.
+          </p>
+
+          <div className={styles.inquiriesList}>
+            {inquiries.map((inq, i) => (
+              <div key={i} className={styles.inquiryItem}>
+                <div className={styles.inquiryLeft}>
+                  <div className={styles.inquiryIcon}>
+                    <HiOutlineBell size={18} color="var(--primary)" />
+                  </div>
+
+                  <div>
+                    <div className={styles.inquiryName}>
+                      {inq.buyer?.name || "Potential Buyer"}
+                    </div>
+                    <div className={styles.inquiryProperty}>
+                      {inq.property?.title?.length > 30
+                        ? inq.property?.title?.slice(0, 30) + "..."
+                        : inq.property?.title}
+                    </div>
+                  </div>
+                </div>
+
+                <div className={styles.inquiryRight}>
+                  <div className={styles.inquiryDate}>
+                    {new Date(inq.createdAt).toLocaleDateString()}
+                  </div>
+                  <span className={styles.inquiryStatus(inq.status)}>
+                    {inq.status === "read" ? "Read" : "New"}
+                  </span>
+                </div>
+              </div>
+            ))}
+            {inquiries.length === 0 && (
+              <p className={styles.noInquiries}>No recent inquiries.</p>
+            )}
+          </div>
+        </div>
+
+        <div className={styles.tipsWidget}>
+          <h2 className={styles.widgetTitle}>Quick Tips</h2>
+
+          <div className={styles.tipsList}>
+            <div className={styles.tipCardHighViews}>
+              <h4 className={styles.tipTitleHighViews}>
+                <HiOutlineEye size={16} /> High Views
+              </h4>
+              <p className={styles.tipCardHighViews}>
+                Your listings are trending. Try adding view tours to increase
+                interest.
+              </p>
+            </div>
+
+            <div className={styles.tipCardMarket}>
+              <h4 className={styles.tipTitleMarket}>Market Insight</h4>
+              <p className={styles.tipTextMarket}>
+                Properties in your are are selling fast. Your prices are
+                competitive.
+              </p>
+            </div>
           </div>
         </div>
       </div>

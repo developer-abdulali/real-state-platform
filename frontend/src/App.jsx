@@ -17,6 +17,7 @@ import AllInquiries from "./pages/admin/all-inquires";
 import Contact from "./pages/admin/contact";
 import SellerLayout from "./components/seller-layout";
 import SellerDashboard from "./pages/seller/seller-dashboard";
+import AddProperty from "./pages/seller/add-property";
 
 const App = () => {
   return (
@@ -45,6 +46,7 @@ const App = () => {
 
       <Route element={<SellerLayout />}>
         <Route path="/dashboard" element={<SellerDashboard />} />
+        <Route path="/add-property" element={<AddProperty />} />
       </Route>
     </Routes>
   );
