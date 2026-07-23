@@ -12,7 +12,6 @@ import AdminDashboard from "./pages/admin/admin-dashboard";
 import AllInquiries from "./pages/admin/all-inquires";
 import AllProperties from "./pages/admin/all-properties";
 import AllUsers from "./pages/admin/all-users";
-import Contact from "./pages/admin/contact";
 import SellerRequests from "./pages/admin/seller-requests";
 
 import ForgotPassword from "./pages/auth/forgot-password";
@@ -32,6 +31,8 @@ import HomePage from "./pages/shared/home-page";
 import Profile from "./pages/shared/profile";
 import Properties from "./pages/shared/properties";
 import PropertyDetails from "./pages/shared/property-details";
+import Contact from "./pages/shared/contact";
+import AllContact from "./pages/admin/all-contact";
 
 // Seller Layout Wrapper
 const SellerLayoutWrapper = () => {
@@ -81,7 +82,7 @@ const App = () => {
           <Route element={<SellerLayoutWrapper />}>
             <Route path="/profile" element={<Profile />} />
             <Route path="/chat-messages" element={<ChatMessages />} />
-
+            <Route path="/contact" element={<Contact />} />
             <Route path="/inquiries" element={<MyInquiries />} />
           </Route>
 
@@ -107,7 +108,7 @@ const App = () => {
               />
               <Route path="/admin/properties" element={<AllProperties />} />
               <Route path="/admin/inquiries" element={<AllInquiries />} />
-              <Route path="/admin/contacts" element={<Contact />} />
+              <Route path="/admin/contacts" element={<AllContact />} />
             </Route>
           </Route>
         </Route>

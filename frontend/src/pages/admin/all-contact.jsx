@@ -5,7 +5,7 @@ import axios from "axios";
 import { BACKEND_API_URL } from "../../config";
 import { HiOutlineClock, HiOutlineMail, HiOutlinePhone } from "react-icons/hi";
 
-const Contact = () => {
+const AllContact = () => {
   const { token } = useAuthContext();
 
   const [contacts, setContacts] = useState([]);
@@ -105,4 +105,4 @@ const Contact = () => {
   );
 };
 
-export default Contact;
+export default AllContact;
