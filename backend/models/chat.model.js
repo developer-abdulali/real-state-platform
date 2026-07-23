@@ -7,7 +7,7 @@ const messageSchema = new mongoose.Schema({
     required: true,
   },
   text: { type: String, required: true },
-  image: { type: String, required: true },
+  image: { type: String, required: false },
   createdAt: { type: Date, default: Date.now },
 });
 

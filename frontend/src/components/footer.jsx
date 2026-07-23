@@ -46,7 +46,7 @@ const Footer = () => {
               </li>
               <li>
                 <a href="/properties" className={styles.footerLink}>
-                  Property
+                  Properties
                 </a>
               </li>
               <li>
@@ -85,7 +85,7 @@ const Footer = () => {
           <div>
             <h4 className={styles.footerHeading}>Newsletter</h4>
             <p className={styles.newsletterDesc}>
-              Subscribe to get the latest listing and market insights derectly
+              Subscribe to get the latest listing and market insights directly
               in your inbox.
             </p>
             <div className={styles.newsletterInputWrapper}>
@@ -103,14 +103,14 @@ const Footer = () => {
         <div className={styles.bottomBar}>
           <div className={styles.bottomBarFlex}>
             <p>
-              &copy; {new Date().getFullYear} RealEstate. All rights reserved.
+              &copy; {new Date().getFullYear()} RealEstate. All rights reserved.
             </p>
             <div className={styles.footerLegalLinks}>
               <a href="#" className={styles.footerLink}>
                 Privacy Policy
               </a>
               <a href="#" className={styles.footerLink}>
-                Terms of Services
+                Terms of Service
               </a>
               <a href="#" className={styles.footerLink}>
                 Cookie Settings

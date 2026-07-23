@@ -13,7 +13,7 @@ import { useNavigate } from "react-router-dom";
 const HeroSection = () => {
   const navigate = useNavigate();
 
-  const [searchTerm, setSearchTerm] = useState(null);
+  const [searchTerm, setSearchTerm] = useState("");
   const [propertyType, setPropertyType] = useState("Select Type");
 
   const handleSubmit = (e) => {
@@ -48,7 +48,7 @@ const HeroSection = () => {
               <label className={styles.labelSmall}>Location</label>
               <input
                 type="text"
-                placeholder="Where yor are looking?"
+                placeholder="Where are you looking?"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 className={styles.inputTransparent}

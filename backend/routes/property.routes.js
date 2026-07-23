@@ -56,14 +56,13 @@ propertyRouter.patch(
   updatePropertyStatus,
 );
 
-propertyRouter.get("/counts", getPropertyCounts);
-propertyRouter.get("/:id", getPropertyDetails);
-
 propertyRouter.get(
   "/seller/dashboard",
   authMiddleware,
   authorizeRoles("seller"),
   getSellerDashboard,
 );
+propertyRouter.get("/counts", getPropertyCounts);
+propertyRouter.get("/:id", getPropertyDetails);
 
 export default propertyRouter;

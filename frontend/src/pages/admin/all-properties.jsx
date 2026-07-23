@@ -13,7 +13,6 @@ const AllProperties = () => {
   const [properties, setProperties] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  // Block particular user function
   const deleteProperty = async (id) => {
     if (!window.confirm("Are your sure you want to delete this property?"))
       return;

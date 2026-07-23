@@ -98,7 +98,6 @@ const FeatureCollection = () => {
 
       setProperties(res.data.properties || res.data || []);
 
-      // console.log("property api res", res.data.properties);
       setError(null);
     } catch (err) {
       console.error("Failed to fetch properties:", err);

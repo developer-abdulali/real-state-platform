@@ -16,7 +16,7 @@ export const startChat = async (req, res) => {
     }
 
     if (!buyerId || !finalSellerId) {
-      return res.json({
+      return res.status(400).json({
         message: "Missing buyer or seller IDs",
       });
     }
@@ -44,17 +44,17 @@ export const startChat = async (req, res) => {
 
     res.json(chat);
   } catch (err) {
-    res.status(500).json({
+    return res.status(500).json({
       message: "Error creating chat or getting previous one",
       error: err.message,
     });
   }
 };
 
-export const sendMessage = async (res, req) => {
+export const sendMessage = async (req, res) => {
   try {
     const { chatId, text, image } = req.body;
-    const userId = req.user.id;
+    const userId = req.user._id;
 
     const chat = await Chat.findById(chatId);
     if (!chat) {
@@ -65,8 +65,8 @@ export const sendMessage = async (res, req) => {
     }
 
     if (
-      !chat.buyer.toString() !== userId &&
-      chat.seller.toString() !== userId
+      chat.buyer.toString() !== userId.toString() &&
+      chat.seller.toString() !== userId.toString()
     ) {
       return res.status(403).json({
         message: "Not authorized to send message in this chat",
@@ -86,7 +86,7 @@ export const sendMessage = async (res, req) => {
     const savedMessage = chat.messages[chat.messages.length - 1];
     res.json({ chat, newMessage: savedMessage });
   } catch (err) {
-    res.status(500).json({
+    return res.status(500).json({
       message: "Error sending message",
       error: err.message,
     });
@@ -94,7 +94,7 @@ export const sendMessage = async (res, req) => {
 };
 
 // Get chats for user(all)
-export const getUserMessages = async (res, req) => {
+export const getUserMessages = async (req, res) => {
   try {
     const userId = req.user._id;
     const chats = await Chat.find({
@@ -106,42 +106,92 @@ export const getUserMessages = async (res, req) => {
       .sort({ createdAt: -1 });
 
     res.json(chats);
-  } catch (error) {
-    res.status(500).json({
+  } catch (err) {
+    return res.status(500).json({
       message: "Error fetching user chats",
       error: err.message,
     });
   }
 };
 
-// Get chat message
-export const getChatMessage = async (res, req) => {
+// Delete a message
+export const deleteMessage = async (req, res) => {
   try {
-    const chat = await Chat.findById(req.params.chatId).populate(
-      "messages.sender",
-      "name profilePic",
-    );
+    const { chatId, messageId } = req.params;
+    const userId = req.user._id;
 
-    if (!chat) return res.satus(404).json({ message: "Chat not found" });
+    const chat = await Chat.findById(chatId);
+    if (!chat) return res.status(404).json({ message: "Chat not found" });
 
-    const message = chat.messages.id(req.params.messageId);
-    if (!message) return res.satus(404).json({ message: "Message not found" });
-
-    // Only sender can delete their message
-    if (message.sender.toString() !== userId.toString()) {
-      return res.status(403).json({
-        message: "Not authorized to delete the message",
-      });
+    if (
+      chat.buyer.toString() !== userId.toString() &&
+      chat.seller.toString() !== userId.toString()
+    ) {
+      return res.status(403).json({ message: "Not authorized" });
     }
 
-    chat.messages.pull(req.params.messageId);
+    const message = chat.messages.id(messageId);
+    if (!message) return res.status(404).json({ message: "Message not found" });
+
+    if (message.sender.toString() !== userId.toString()) {
+      return res.status(403).json({ message: "Not authorized to delete this message" });
+    }
+
+    chat.messages.pull(messageId);
     await chat.save();
 
-    res.json({ message: "Message deleted successfully", chat });
+    res.json({ message: "Message deleted successfully", messages: chat.messages });
   } catch (error) {
-    res.status(500).json({
-      message: "Error fetching user chats",
-      error: err.message,
+    return res.status(500).json({
+      message: "Error deleting message",
+      error: error.message,
+    });
+  }
+};
+
+// Delete a conversation
+export const deleteConversation = async (req, res) => {
+  try {
+    const { chatId } = req.params;
+    const userId = req.user._id;
+
+    const chat = await Chat.findById(chatId);
+    if (!chat) return res.status(404).json({ message: "Chat not found" });
+
+    if (
+      chat.buyer.toString() !== userId.toString() &&
+      chat.seller.toString() !== userId.toString()
+    ) {
+      return res.status(403).json({ message: "Not authorized" });
+    }
+
+    await Chat.findByIdAndDelete(chatId);
+
+    res.json({ message: "Conversation deleted successfully" });
+  } catch (error) {
+    return res.status(500).json({
+      message: "Error deleting conversation",
+      error: error.message,
+    });
+  }
+};
+
+// Get chat messages
+export const getChatMessage = async (req, res) => {
+  try {
+    const chat = await Chat.findById(req.params.chatId)
+      .populate("buyer", "name email phone profilePic")
+      .populate("seller", "name email phone profilePic")
+      .populate("property", "title price images")
+      .populate("messages.sender", "name profilePic");
+
+    if (!chat) return res.status(404).json({ message: "Chat not found" });
+
+    res.json({ chat, message: chat.messages });
+  } catch (error) {
+    return res.status(500).json({
+      message: "Error fetching chat messages",
+      error: error.message,
     });
   }
 };

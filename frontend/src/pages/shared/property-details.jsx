@@ -67,7 +67,7 @@ const PropertyDetails = () => {
         setIsInWishlist(true);
       }
     } catch (err) {
-      console.err("Failed to update wishlist", err);
+      console.error("Failed to update wishlist", err);
       alert("Failed to update wishlist");
     }
   };
@@ -107,7 +107,7 @@ const PropertyDetails = () => {
 
     try {
       const res = await axios.post(
-        `${BACKEND_API_URL}/api/chat`,
+        `${BACKEND_API_URL}/api/chat/start`,
         { propertyId: id, sellerId: property.seller._id },
         { headers: { Authorization: `Bearer ${token}` } },
       );
@@ -125,12 +125,12 @@ const PropertyDetails = () => {
       );
       navigate("/chat-messages", { state: { chat } });
     } catch (err) {
-      console.err("Error starting chat", err);
+      console.error("Error starting chat", err);
       alert("Failed to start chat");
     }
   };
 
-  const formattedPrice = new Intl.NumberFormat("en-IN", {
+  const formattedPrice = new Intl.NumberFormat("en-PK", {
     style: "currency",
     currency: "PKR",
     maximumFractionDigits: 0,
@@ -158,18 +158,21 @@ const PropertyDetails = () => {
         setSimilarProperties(res.data.similarProperties || []);
 
         if (user && user.role === "buyer") {
-          const wishRes = await axios.get(
-            `${BACKEND_API_URL}/api/property/${id}`,
-            { headers: { Authorization: `Bearer ${token}` } },
-          );
+          const wishRes = await axios.get(`${BACKEND_API_URL}/api/wishlist`, {
+            headers: { Authorization: `Bearer ${token}` },
+          });
 
-          const found = wishRes.data.some((item) => item.property?._id === id);
+          const items = Array.isArray(wishRes.data)
+            ? wishRes.data
+            : wishRes.data.wishlist || [];
+          const found = items.some((item) => item.property?._id === id);
           setIsInWishlist(found);
         }
 
         setLoading(false);
       } catch (err) {
-        setError("Failed to load property details", err);
+        console.error("Failed to load property details", err);
+        setError("Failed to load property details");
         setLoading(false);
       }
     };
@@ -230,7 +233,10 @@ const PropertyDetails = () => {
     },
     {
       label: "Added On",
-      value: new Date(property.createdAt).toLocaleDateString(),
+      value: property?.createdAt
+        ? new Date(property.createdAt).toLocaleDateString("en-PK")
+        : "N/A",
+      // value: new Date(property.createdAt).toLocaleDateString(),
     },
     { label: "Property Type", value: property.propertyType },
     { label: "Status", value: `For ${property.status}` },
@@ -506,8 +512,7 @@ const PropertyDetails = () => {
               </div>
 
               <div className={styles.chatButtonWrapper}>
-                {/* <button className={styles.chatButton} onClick={handleChatStart}> */}
-                <button className={styles.chatButton} onClick={() => {}}>
+                <button className={styles.chatButton} onClick={handleStartChat}>
                   <HiChatAlt /> Chat
                 </button>
               </div>

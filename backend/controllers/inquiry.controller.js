@@ -35,12 +35,12 @@ export const sendIquiry = async (req, res) => {
 // Get buyer inquiry
 export const getInquires = async (req, res) => {
   try {
-    const inquires = await Inquiry.find({ seller: req.seller._id })
-      .populate("buyer,", "name email phone")
-      .populate("property", "title price images, city")
-      .sort({ createAt: -1 });
+    const inquires = await Inquiry.find({ seller: req.user._id })
+      .populate("buyer", "name email phone")
+      .populate("property", "title price images city")
+      .sort({ createdAt: -1 });
 
-    res.json({ success: true, count: inquires.length, inquires });
+    res.json({ success: true, count: inquires.length, inquiries: inquires });
   } catch (error) {
     res.status(500).json({
       success: false,

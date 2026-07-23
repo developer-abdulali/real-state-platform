@@ -89,8 +89,8 @@ const AddProperty = () => {
     const data = new FormData();
 
     Object.keys(formData).forEach((key) => {
-      if (key === "amentites") {
-        formData[key].forEach((a) => data.append("amentities", a));
+      if (key === "amenities") {
+        formData[key].forEach((a) => data.append("amenities", a));
       } else {
         data.append(key, formData[key]);
       }
@@ -439,7 +439,6 @@ const AddProperty = () => {
               type="submit"
               className={styles.submitButton}
               disabled={loading}
-              onClick={() => navigate("/dashboard")}
             >
               {loading ? "Publishing..." : "Publish List"}
             </button>

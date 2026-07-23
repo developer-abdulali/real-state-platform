@@ -75,7 +75,7 @@ const SellerRequests = () => {
             Pending Requests ({requests?.length})
           </h2>
 
-          {requests.length === 0 ? (
+          {requests?.length === 0 ? (
             <div className={styles.emptyState}>
               <HiOutlineCheckCircle
                 size={48}
@@ -85,11 +85,11 @@ const SellerRequests = () => {
             </div>
           ) : (
             <div className={styles.requestGrid}>
-              {requests.map((req) => (
+              {requests?.map((req) => (
                 <div key={req._id} className={styles.requestCard}>
                   <div className={styles.requestHeader}>
                     <div className={styles.avatar}>
-                      {req.name.chatAt(0).toUpperCase()}
+                      {req.name.charAt(0).toUpperCase()}
                     </div>
 
                     <div>

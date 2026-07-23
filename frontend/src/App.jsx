@@ -1,54 +1,121 @@
-import { Route, Routes } from "react-router-dom";
+import { useEffect } from "react";
+import { Navigate, Outlet, Route, Routes } from "react-router-dom";
+
 import AdminLayout from "./components/admin-layout";
+import { ProtectRoute, PublicRoute } from "./components/protect-route";
+import { ScrollToTop, ScrollToTopButton } from "./components/scroll-to-top";
+import SellerLayout from "./components/seller-layout";
+
+import { useAuthContext } from "./context/authContext";
+
 import AdminDashboard from "./pages/admin/admin-dashboard";
+import AllInquiries from "./pages/admin/all-inquires";
+import AllProperties from "./pages/admin/all-properties";
+import AllUsers from "./pages/admin/all-users";
+import Contact from "./pages/admin/contact";
+import SellerRequests from "./pages/admin/seller-requests";
+
 import ForgotPassword from "./pages/auth/forgot-password";
 import LoginUser from "./pages/auth/login-user";
 import RegisterUser from "./pages/auth/register-user";
 import ResetPassword from "./pages/auth/reset-pasword";
 import VerifyEmail from "./pages/auth/verify-email";
+
+import AddProperty from "./pages/seller/add-property";
+import EditProperty from "./pages/seller/edit-property";
+import MyProperties from "./pages/seller/my-properties";
+import SellerDashboard from "./pages/seller/seller-dashboard";
+
+import MyInquiries from "./pages/buyer/my-inquiries";
+import ChatMessages from "./pages/shared/chat-messages";
 import HomePage from "./pages/shared/home-page";
 import Profile from "./pages/shared/profile";
 import Properties from "./pages/shared/properties";
 import PropertyDetails from "./pages/shared/property-details";
-import AllUsers from "./pages/admin/all-users";
-import SellerRequests from "./pages/admin/seller-requests";
-import AllProperties from "./pages/admin/all-properties";
-import AllInquiries from "./pages/admin/all-inquires";
-import Contact from "./pages/admin/contact";
-import SellerLayout from "./components/seller-layout";
-import SellerDashboard from "./pages/seller/seller-dashboard";
-import AddProperty from "./pages/seller/add-property";
+
+// Seller Layout Wrapper
+const SellerLayoutWrapper = () => {
+  const { user } = useAuthContext();
+
+  if (user?.role === "seller") {
+    return <SellerLayout />;
+  }
+
+  return <Outlet />;
+};
 
 const App = () => {
+  useEffect(() => {
+    document.body.style.overflowX = "hidden";
+    document.documentElement.style.overflowX = "hidden";
+
+    return () => {
+      document.body.style.overflowX = "";
+      document.documentElement.style.overflowX = "";
+    };
+  }, []);
+
   return (
-    <Routes>
-      <Route path="/register" element={<RegisterUser />} />
-      <Route path="/login" element={<LoginUser />} />
-      <Route path="/verify-email" element={<VerifyEmail />} />
-      <Route path="/forgot-password" element={<ForgotPassword />} />
-      <Route path="/reset-password/:token" element={<ResetPassword />} />
+    <div className="min-h-screen w-full overflow-x-hidden">
+      <ScrollToTop />
+      <ScrollToTopButton />
 
-      <Route path="/profile" element={<Profile />} />
+      <Routes>
+        {/* Public Auth Routes */}
+        <Route element={<PublicRoute />}>
+          <Route path="/register" element={<RegisterUser />} />
+          <Route path="/login" element={<LoginUser />} />
+          <Route path="/verify-email" element={<VerifyEmail />} />
+          <Route path="/forgot-password" element={<ForgotPassword />} />
+          <Route path="/reset-password/:token" element={<ResetPassword />} />
+        </Route>
 
-      <Route path="/" element={<HomePage />} />
-      <Route path="/properties" element={<Properties />} />
-      <Route path="/property/:id" element={<PropertyDetails />} />
+        {/* Public Routes */}
+        <Route path="/" element={<HomePage />} />
+        <Route path="/properties" element={<Properties />} />
+        <Route path="/property/:id" element={<PropertyDetails />} />
 
-      <Route element={<AdminLayout />}>
-        k
-        <Route path="/admin-dashboard" element={<AdminDashboard />} />
-        <Route path="/admin/users" element={<AllUsers />} />
-        <Route path="/admin/seller-requests" element={<SellerRequests />} />
-        <Route path="/admin/properties" element={<AllProperties />} />
-        <Route path="/admin/inquiries" element={<AllInquiries />} />
-        <Route path="/admin/contacts" element={<Contact />} />
-      </Route>
+        <Route
+          element={<ProtectRoute allowedRoles={["buyer", "seller", "admin"]} />}
+        >
+          <Route element={<SellerLayoutWrapper />}>
+            <Route path="/profile" element={<Profile />} />
+            <Route path="/chat-messages" element={<ChatMessages />} />
 
-      <Route element={<SellerLayout />}>
-        <Route path="/dashboard" element={<SellerDashboard />} />
-        <Route path="/add-property" element={<AddProperty />} />
-      </Route>
-    </Routes>
+            <Route path="/inquiries" element={<MyInquiries />} />
+          </Route>
+
+          {/* Seller Routes */}
+          <Route element={<ProtectRoute allowedRoles={["seller"]} />}>
+            <Route element={<SellerLayoutWrapper />}>
+              <Route path="/dashboard" element={<SellerDashboard />} />
+              <Route path="/seller-dashboard" element={<SellerDashboard />} />
+              <Route path="/add-property" element={<AddProperty />} />
+              <Route path="/my-properties" element={<MyProperties />} />
+              <Route path="/edit-property/:id" element={<EditProperty />} />
+            </Route>
+          </Route>
+
+          <Route element={<ProtectRoute allowedRoles={["admin"]} />}>
+            {/* Admin Routes */}
+            <Route element={<AdminLayout />}>
+              <Route path="/admin-dashboard" element={<AdminDashboard />} />
+              <Route path="/admin/users" element={<AllUsers />} />
+              <Route
+                path="/admin/seller-requests"
+                element={<SellerRequests />}
+              />
+              <Route path="/admin/properties" element={<AllProperties />} />
+              <Route path="/admin/inquiries" element={<AllInquiries />} />
+              <Route path="/admin/contacts" element={<Contact />} />
+            </Route>
+          </Route>
+        </Route>
+
+        <Route path="*" element={<Navigate to="/" replace />} />
+        {/* <Router path="*" element={<Navigate to="/" replace />} /> */}
+      </Routes>
+    </div>
   );
 };
 

@@ -37,7 +37,7 @@ export const getWishlist = async (req, res) => {
   try {
     const data = await Wishlist.find({
       user: req.user._id,
-    }).pupulate("property");
+    }).populate("property");
 
     if (!data) {
       return res.status(404).json({

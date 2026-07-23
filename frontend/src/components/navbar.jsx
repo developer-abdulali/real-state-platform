@@ -23,7 +23,8 @@ const Navbar = () => {
         </Link>
       )}
 
-      {user && user.role !== "buyer" && (
+      {/* {user && user.role !== "buyer" && ( */}
+      {user && user.role === "buyer" && (
         <>
           <Link
             to="/"

@@ -161,10 +161,10 @@ const Properties = () => {
     fetchProperties(updatedFilters);
   };
 
-  const applyFilters = () => {
-    if (fetchTimer.current) clearTimeout(fetchTimer.current);
-    fetchProperties(filters);
-  };
+  // const applyFilters = () => {
+  //   if (fetchTimer.current) clearTimeout(fetchTimer.current);
+  //   fetchProperties(filters);
+  // };
 
   const resetFilters = () => {
     if (fetchTimer.current) clearTimeout(fetchTimer.current);
@@ -329,7 +329,7 @@ const Properties = () => {
               </div>
 
               <div className={styles.filterSection}>
-                <lable className={styles.filterLabel}>Furnishing</lable>
+                <label className={styles.filterLabel}>Furnishing</label>
                 <div className={styles.checkboxGroup}>
                   {furnishingOptions.map((option) => (
                     <label key={option.value} className={styles.checkboxLabel}>
@@ -393,7 +393,6 @@ const Properties = () => {
               </div>
             </div>
 
-            {console.log("PROPER", properties)}
             {/* Property Grid */}
             {loading ? (
               <div className={styles.skeletonGrid}>

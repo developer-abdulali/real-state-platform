@@ -141,16 +141,16 @@ const SellerDashboard = () => {
   useEffect(() => {
     const fetchDashboardData = async () => {
       try {
-        const { statsRes, propRes, inqRes } = await Promise.all([
-          await axios.get(`${BACKEND_API_URL}/api/property/seller/dashboard`, {
+        const [statsRes, propRes, inqRes] = await Promise.all([
+          axios.get(`${BACKEND_API_URL}/api/property/seller/dashboard`, {
             headers: { Authorization: `Bearer ${token}` },
           }),
 
-          await axios.get(`${BACKEND_API_URL}/api/property/my`, {
+          axios.get(`${BACKEND_API_URL}/api/property/my`, {
             headers: { Authorization: `Bearer ${token}` },
           }),
 
-          await axios.get(`${BACKEND_API_URL}/api/inquiry/seller`, {
+          axios.get(`${BACKEND_API_URL}/api/inquiry/seller`, {
             headers: { Authorization: `Bearer ${token}` },
           }),
         ]);

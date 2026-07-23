@@ -73,12 +73,12 @@ io.on("connection", (socket) => {
   });
 
   socket.on("sendMessage", (data) => {
-    io.io(data.chatId).emit("receiveMessage", data);
+    io.to(data.chatId).emit("receiveMessage", data);
   });
 
   socket.on("disconnect", () => {});
 });
 
-app.listen(PORT, () => {
+server.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });

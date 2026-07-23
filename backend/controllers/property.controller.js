@@ -142,7 +142,6 @@ export const updateProperty = async (req, res) => {
 
     await property.save();
 
-    console.log("PROPERTY", property);
     res.json({
       success: true,
       message: "Property updated",
@@ -364,7 +363,7 @@ export const getPropertyDetails = async (req, res) => {
 };
 
 // Seller dashboard
-export const getSellerDashboard = async (res, req) => {
+export const getSellerDashboard = async (req, res) => {
   try {
     const sellerId = req.user._id;
 
