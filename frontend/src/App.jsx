@@ -33,6 +33,7 @@ import Properties from "./pages/shared/properties";
 import PropertyDetails from "./pages/shared/property-details";
 import Contact from "./pages/shared/contact";
 import AllContact from "./pages/admin/all-contact";
+import Wishlist from "./pages/buyer/wishlist";
 
 // Seller Layout Wrapper
 const SellerLayoutWrapper = () => {
@@ -84,6 +85,7 @@ const App = () => {
             <Route path="/chat-messages" element={<ChatMessages />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/inquiries" element={<MyInquiries />} />
+            <Route path="/wishlist" element={<Wishlist />} />
           </Route>
 
           {/* Seller Routes */}

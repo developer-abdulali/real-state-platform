@@ -18,10 +18,9 @@ const ForgotPassword = () => {
     setSuccess("");
 
     try {
-      const res = await axios.post(
-        `${BACKEND_API_URL}/api/auth/forgot-password`,
-        { email },
-      );
+      const res = await axios.post(`${BACKEND_API_URL}/auth/forgot-password`, {
+        email,
+      });
       if (res.data.success) {
         setSuccess("Password reset link has been sent to your email");
       }

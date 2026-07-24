@@ -25,7 +25,7 @@ const AdminDashboard = () => {
   useEffect(() => {
     const fetchDashboardData = async () => {
       try {
-        const res = await axios.get(`${BACKEND_API_URL}/api/admin/stats`, {
+        const res = await axios.get(`${BACKEND_API_URL}/admin/stats`, {
           headers: { Authorization: `Bearer ${token}` },
         });
 

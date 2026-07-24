@@ -1,10 +1,10 @@
 import express from "express";
-import { authMiddleware } from "../middlewares/auth.middleware.js";
 import {
   getProfile,
   getPublicProfile,
   updateProfile,
 } from "../controllers/user.controller.js";
+import { authMiddleware } from "../middlewares/auth.middleware.js";
 import upload from "../middlewares/upload.middleware.js";
 
 const userRouter = express.Router();

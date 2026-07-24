@@ -17,6 +17,7 @@ const PropertyCard = ({
   renderActions,
   isWishlisted,
   onToggleWishlist,
+  showWishlistButton = true,
 }) => {
   const navigate = useNavigate();
   const { user } = useAuthContext();
@@ -70,7 +71,7 @@ const PropertyCard = ({
               </span>
             </div>
 
-            {(!user || user.role === "buyer") && (
+            {showWishlistButton && (!user || user.role === "buyer") && (
               <button
                 className={styles.wishlistButton(isWishlisted)}
                 onClick={handleWishlistClick}
@@ -82,6 +83,19 @@ const PropertyCard = ({
                 )}
               </button>
             )}
+
+            {/* {(!user || user.role === "buyer") && (
+              <button
+                className={styles.wishlistButton(isWishlisted)}
+                onClick={handleWishlistClick}
+              >
+                {isWishlisted ? (
+                  <HiHeart size={20} />
+                ) : (
+                  <HiOutlineHeart size={20} />
+                )}
+              </button>
+            )} */}
           </div>
 
           <div className={styles.priceOverlay}>

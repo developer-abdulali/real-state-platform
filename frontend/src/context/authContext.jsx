@@ -45,7 +45,7 @@ export const AuthProvider = ({ children }) => {
   const registerUser = async (userData) => {
     try {
       const res = await axios.post(
-        `${BACKEND_API_URL}/api/auth/register`,
+        `${BACKEND_API_URL}/auth/register`,
         userData,
       );
 
@@ -61,7 +61,7 @@ export const AuthProvider = ({ children }) => {
   // User login functionality
   const loginUser = async (email, password) => {
     try {
-      const res = await axios.post(`${BACKEND_API_URL}/api/auth/login`, {
+      const res = await axios.post(`${BACKEND_API_URL}/auth/login`, {
         email,
         password,
       });
@@ -97,7 +97,7 @@ export const AuthProvider = ({ children }) => {
     if (!token) return;
 
     try {
-      const res = await axios.get(`${BACKEND_API_URL}/api/auth/me`, {
+      const res = await axios.get(`${BACKEND_API_URL}/auth/me`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       if (res.data.success) {

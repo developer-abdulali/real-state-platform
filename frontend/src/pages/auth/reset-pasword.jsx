@@ -32,7 +32,7 @@ const ResetPassword = () => {
 
     try {
       const res = await axios.post(
-        `${BACKEND_API_URL}/api/auth/reset-password/${token}`,
+        `${BACKEND_API_URL}/auth/reset-password/${token}`,
         { password },
       );
       if (res.data.success) {

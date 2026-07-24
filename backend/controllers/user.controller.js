@@ -6,9 +6,7 @@ export const getProfile = async (req, res) => {
   try {
     const user = await User.findById(req.user.id).select("-password");
 
-    if (!user) {
-      return res.status(404).json({ message: "User not found" });
-    }
+    if (!user) return res.status(404).json({ message: "User not found" });
 
     res.status(200).json({ success: true, user });
   } catch (error) {
@@ -23,9 +21,7 @@ export const getPublicProfile = async (req, res) => {
       "name email role profilePic createdAt updatedAt",
     );
 
-    if (!user) {
-      return res.status(404).json({ message: "User not found" });
-    }
+    if (!user) return res.status(404).json({ message: "User not found" });
 
     res.status(200).json({ success: true, user });
   } catch (error) {
@@ -40,9 +36,7 @@ export const updateProfile = async (req, res) => {
 
     const user = await User.findById(req.user.id);
 
-    if (!user) {
-      return res.status(404).json({ message: "User not found" });
-    }
+    if (!user) return res.status(404).json({ message: "User not found" });
 
     if (name !== undefined) user.name = name;
     if (phone !== undefined) user.phone = phone;

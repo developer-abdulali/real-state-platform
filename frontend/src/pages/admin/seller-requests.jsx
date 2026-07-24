@@ -19,7 +19,7 @@ const SellerRequests = () => {
   const approveSellerRequest = async (id) => {
     try {
       const res = await axios.patch(
-        `${BACKEND_API_URL}/api/admin/approve-seller/${id}`,
+        `${BACKEND_API_URL}/admin/approve-seller/${id}`,
         {},
         { headers: { Authorization: `Bearer ${token}` } },
       );
@@ -36,7 +36,7 @@ const SellerRequests = () => {
     const fetchSellerRequests = async () => {
       try {
         const res = await axios.get(
-          `${BACKEND_API_URL}/api/admin/pending-sellers`,
+          `${BACKEND_API_URL}/admin/pending-sellers`,
           {
             headers: { Authorization: `Bearer ${token}` },
           },

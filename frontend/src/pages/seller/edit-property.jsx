@@ -102,7 +102,7 @@ const EditProperty = () => {
     newImages.forEach((img) => data.append("images", img));
 
     try {
-      await axios.put(`${BACKEND_API_URL}/api/property/${id}`, data, {
+      await axios.put(`${BACKEND_API_URL}/property/${id}`, data, {
         headers: { Authorization: `Bearer ${token}` },
       });
       navigate("/dashboard");
@@ -116,7 +116,7 @@ const EditProperty = () => {
   useEffect(() => {
     const fetchProperties = async (id) => {
       try {
-        const res = await axios.get(`${BACKEND_API_URL}/api/property/${id}`, {
+        const res = await axios.get(`${BACKEND_API_URL}/property/${id}`, {
           headers: { Authorization: `Bearer ${token}` },
         });
         const p = res.data.property;

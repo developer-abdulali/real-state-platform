@@ -73,7 +73,7 @@ io.on("connection", (socket) => {
   });
 
   socket.on("sendMessage", (data) => {
-    io.to(data.chatId).emit("receiveMessage", data);
+    socket.broadcast.to(data.chatId).emit("receiveMessage", data);
   });
 
   socket.on("disconnect", () => {});

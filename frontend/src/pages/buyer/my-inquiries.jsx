@@ -29,7 +29,7 @@ const MyInquiries = () => {
   const markAsRead = async (id) => {
     try {
       await axios.patch(
-        `${BACKEND_API_URL}/api/inquiry/${id}/read`,
+        `${BACKEND_API_URL}/inquiry/${id}/read`,
         {},
         { headers: { Authorization: `Bearer ${token}` } },
       );
@@ -51,8 +51,8 @@ const MyInquiries = () => {
   const handleStartChat = async (inq) => {
     try {
       const res = await axios.post(
-        `${BACKEND_API_URL}/api/chat/start`,
-        { propertyId: inq.property?._id, buyerId: inq.property?._id },
+        `${BACKEND_API_URL}/chat/start`,
+        { propertyId: inq.property?._id, buyerId: inq.buyer?._id },
         { headers: { Authorization: `Bearer ${token}` } },
       );
 
@@ -69,10 +69,9 @@ const MyInquiries = () => {
 
       try {
         const endPoint = user?.role === "seller" ? "seller" : "my";
-        const res = await axios.get(
-          `${BACKEND_API_URL}/api/inquiry/${endPoint}`,
-          { headers: { Authorization: `Bearer ${token}` } },
-        );
+        const res = await axios.get(`${BACKEND_API_URL}/inquiry/${endPoint}`, {
+          headers: { Authorization: `Bearer ${token}` },
+        });
 
         setInquiries(res.data.inquiries || []);
       } catch (err) {

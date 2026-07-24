@@ -30,13 +30,14 @@ const HeroSection = () => {
       <div className={styles.heroContent}>
         <span className={styles.badge}>Trusted by 20,000+ homeowners</span>
         <h1 className={styles.heroTitle}>
-          Find Your <span className={styles.textGradient}>Perfect</span> Next
-          Chapter.
+          Explore{" "}
+          <span className={styles.textGradient}>Premium Properties</span> Across
+          Pakistan.
         </h1>
         <p className={styles.heroSubtitle}>
-          Experience the most advanced real estate search platform. Discover
-          verified listings, connect with top agents, and find a place you'll
-          love.
+          Browse verified homes, apartments, villas, and commercial properties
+          across Pakistan. Compare listings, connect with trusted sellers, and
+          find the perfect property that fits your lifestyle and budget.
         </p>
 
         <form onSubmit={handleSubmit} className={styles.searchForm}>

@@ -98,7 +98,7 @@ const AddProperty = () => {
     images.forEach((img) => data.append("images", img));
 
     try {
-      const res = await axios.post(`${BACKEND_API_URL}/api/property`, data, {
+      const res = await axios.post(`${BACKEND_API_URL}/property`, data, {
         headers: {
           "Content-Type": "multipart/form-data",
           Authorization: `Bearer ${token}`,

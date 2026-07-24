@@ -50,7 +50,7 @@ const PropertyDetails = () => {
 
     try {
       if (isInWishlist) {
-        await axios.delete(`${BACKEND_API_URL}/api/wishlist/${id}`, {
+        await axios.delete(`${BACKEND_API_URL}/wishlist/${id}`, {
           headers: {
             Authorization: `Bearer ${token}`,
           },
@@ -59,7 +59,7 @@ const PropertyDetails = () => {
         setIsInWishlist(false);
       } else {
         await axios.post(
-          `${BACKEND_API_URL}/api/wishlist/${id}`,
+          `${BACKEND_API_URL}/wishlist/${id}`,
           {},
           { headers: { Authorization: `Bearer ${token}` } },
         );
@@ -81,7 +81,7 @@ const PropertyDetails = () => {
 
     try {
       await axios.post(
-        `${BACKEND_API_URL}/api/inquiry`,
+        `${BACKEND_API_URL}/inquiry`,
         {
           propertyId: id,
           message: inquiry.message,
@@ -107,7 +107,7 @@ const PropertyDetails = () => {
 
     try {
       const res = await axios.post(
-        `${BACKEND_API_URL}/api/chat/start`,
+        `${BACKEND_API_URL}/chat/start`,
         { propertyId: id, sellerId: property.seller._id },
         { headers: { Authorization: `Bearer ${token}` } },
       );
@@ -115,7 +115,7 @@ const PropertyDetails = () => {
       const chat = res.data;
 
       await axios.post(
-        `${BACKEND_API_URL}/api/chat/send`,
+        `${BACKEND_API_URL}/chat/send`,
         {
           chatId: chat._id,
           text: `(Context: Interested in property "${property.title}")`,
@@ -150,7 +150,7 @@ const PropertyDetails = () => {
       try {
         setLoading(true);
 
-        const res = await axios.get(`${BACKEND_API_URL}/api/property/${id}`, {
+        const res = await axios.get(`${BACKEND_API_URL}/property/${id}`, {
           headers: token ? { Authorization: `Bearer ${token}` } : {},
         });
 
@@ -158,7 +158,7 @@ const PropertyDetails = () => {
         setSimilarProperties(res.data.similarProperties || []);
 
         if (user && user.role === "buyer") {
-          const wishRes = await axios.get(`${BACKEND_API_URL}/api/wishlist`, {
+          const wishRes = await axios.get(`${BACKEND_API_URL}/wishlist`, {
             headers: { Authorization: `Bearer ${token}` },
           });
 

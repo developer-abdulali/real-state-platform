@@ -68,10 +68,7 @@ export const getMyProperties = async (req, res) => {
 
     res.json({ success: true, properties });
   } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: error.message,
-    });
+    res.status(500).json({ success: false, message: error.message });
   }
 };
 
@@ -87,10 +84,9 @@ export const updateProperty = async (req, res) => {
     }
 
     if (property.seller.toString() !== req.user._id.toString()) {
-      return res.status(403).json({
-        success: false,
-        message: "Not authorized",
-      });
+      return res
+        .status(403)
+        .json({ success: false, message: "Not authorized" });
     }
 
     const fields = [
@@ -142,16 +138,9 @@ export const updateProperty = async (req, res) => {
 
     await property.save();
 
-    res.json({
-      success: true,
-      message: "Property updated",
-      property,
-    });
+    res.json({ success: true, message: "Property updated", property });
   } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: error.message,
-    });
+    res.status(500).json({ success: false, message: error.message });
   }
 };
 
@@ -173,9 +162,7 @@ export const getAllProperties = async (req, res) => {
       seller,
     } = req.query;
 
-    let query = {
-      status: "sale",
-    };
+    let query = { status: "sale" };
 
     if (seller) query.seller = seller;
     if (city) query.city = new RegExp(city, "i");
@@ -228,10 +215,7 @@ export const getAllProperties = async (req, res) => {
       properties,
     });
   } catch (error) {
-    res.status(500).json({
-      success: false,
-      error: error.message,
-    });
+    res.status(500).json({ success: false, error: error.message });
   }
 };
 
@@ -264,10 +248,7 @@ export const deleteProperty = async (req, res) => {
 
     res.json({ success: true, message: "Property Deleted Successfully" });
   } catch (error) {
-    res.status(500).json({
-      success: false,
-      error: error.message,
-    });
+    res.status(500).json({ success: false, error: error.message });
   }
 };
 
@@ -298,10 +279,7 @@ export const updatePropertyStatus = async (req, res) => {
       message: "Property status updated successfully",
     });
   } catch (error) {
-    res.status(500).json({
-      success: false,
-      error: error.message,
-    });
+    res.status(500).json({ success: false, error: error.message });
   }
 };
 
@@ -314,10 +292,9 @@ export const getPropertyDetails = async (req, res) => {
     );
 
     if (!property) {
-      return res.status(404).json({
-        success: false,
-        message: "Property not found",
-      });
+      return res
+        .status(404)
+        .json({ success: false, message: "Property not found" });
     }
 
     // Unique view
@@ -355,10 +332,7 @@ export const getPropertyDetails = async (req, res) => {
 
     res.json({ success: true, property, simillarProperties });
   } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: error.message,
-    });
+    res.status(500).json({ success: false, message: error.message });
   }
 };
 
@@ -400,10 +374,7 @@ export const getSellerDashboard = async (req, res) => {
       },
     });
   } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: error.message,
-    });
+    res.status(500).json({ success: false, message: error.message });
   }
 };
 
@@ -422,9 +393,6 @@ export const getPropertyCounts = async (req, res) => {
 
     res.json({ success: true, counts: formattedCounts });
   } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: error.message,
-    });
+    res.status(500).json({ success: false, message: error.message });
   }
 };

@@ -14,11 +14,13 @@ const AllContact = () => {
   useEffect(() => {
     const fetchContacts = async () => {
       try {
-        const res = await axios.get(`${BACKEND_API_URL}/api/contact`, {
+        const res = await axios.get(`${BACKEND_API_URL}/contact`, {
           headers: { Authorization: `Bearer ${token}` },
         });
 
-        if (res.data.success) setContacts(res.data.contacts);
+        console.log("ADMIN Contact", res.data);
+
+        if (res.data.success) setContacts(res.data.messages);
       } catch (err) {
         console.error("Failed to fetch contacts:", err);
       } finally {
@@ -85,7 +87,7 @@ const AllContact = () => {
 
                         <div className={styles.detailItem}>
                           <HiOutlineClock size={16} />{" "}
-                          {new Date(cnt.createAt).toLocaleString([], {
+                          {new Date(cnt.createdAt).toLocaleString([], {
                             dateStyle: "medium",
                             timeStyle: "short",
                           })}

@@ -1,13 +1,13 @@
 import express from "express";
 import {
-  authMiddleware,
-  authorizeRoles,
-} from "../middlewares/auth.middleware.js";
-import {
   getInquires,
   markAsRead,
   sendIquiry,
 } from "../controllers/inquiry.controller.js";
+import {
+  authMiddleware,
+  authorizeRoles,
+} from "../middlewares/auth.middleware.js";
 
 const inquiryRouter = express.Router();
 

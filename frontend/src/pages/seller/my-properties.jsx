@@ -24,7 +24,7 @@ const MyProperties = () => {
       return;
 
     try {
-      const res = await axios.delete(`${BACKEND_API_URL}/api/property/${id}`, {
+      const res = await axios.delete(`${BACKEND_API_URL}/property/${id}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
 
@@ -42,7 +42,7 @@ const MyProperties = () => {
   const updatePropertyStatus = async (id, newStatus) => {
     try {
       const res = await axios.patch(
-        `${BACKEND_API_URL}/api/property/${id}/status`,
+        `${BACKEND_API_URL}/property/${id}/status`,
         { status: newStatus },
         {
           headers: {
@@ -71,7 +71,7 @@ const MyProperties = () => {
   useEffect(() => {
     const fetchMyProperties = async () => {
       try {
-        const res = await axios.get(`${BACKEND_API_URL}/api/property/my`, {
+        const res = await axios.get(`${BACKEND_API_URL}/property/my`, {
           headers: { Authorization: `Bearer ${token}` },
         });
 

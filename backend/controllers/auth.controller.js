@@ -111,9 +111,7 @@ export const loginUser = async (req, res) => {
     const token = await jwt.sign(
       { id: user._id, role: user.role },
       process.env.JWT_SECRET,
-      {
-        expiresIn: "1d",
-      },
+      { expiresIn: "1d" },
     );
 
     res.status(200).json({
@@ -131,9 +129,7 @@ export const getUserProfile = async (req, res) => {
   try {
     const user = await User.findById(req.user.id).select("-password");
 
-    if (!user) {
-      return res.status(404).json({ message: "User not found" });
-    }
+    if (!user) return res.status(404).json({ message: "User not found" });
 
     res.status(200).json({ success: true, user });
   } catch (error) {
@@ -193,9 +189,7 @@ export const verifyUserEmail = async (req, res) => {
 export const logoutUser = async (req, res) => {
   try {
     // Invalidate the token on the client side by removing it from local storage or cookies
-    res.status(200).json({
-      message: "Logout successful",
-    });
+    res.status(200).json({ message: "Logout successful" });
   } catch (error) {
     res.status(500).json({ message: error.message });
   }
@@ -238,6 +232,7 @@ export const forgotUserPassword = async (req, res) => {
         subject: "Password Reset - Real Estate Platform",
         message,
       });
+
       res
         .status(200)
         .json({ message: "Password reset email sent", success: true });

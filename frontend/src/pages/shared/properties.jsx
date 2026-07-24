@@ -48,7 +48,7 @@ const Properties = () => {
 
   const fetchWishlist = async () => {
     try {
-      const res = await axios.get(`${BACKEND_API_URL}/api/wishlist`, {
+      const res = await axios.get(`${BACKEND_API_URL}/wishlist`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -69,7 +69,7 @@ const Properties = () => {
       const isWishlisted = wishlistedIds.includes(propertyId);
 
       if (isWishlisted) {
-        await axios.delete(`${BACKEND_API_URL}/api/wishlist/${propertyId}`, {
+        await axios.delete(`${BACKEND_API_URL}/wishlist/${propertyId}`, {
           headers: {
             Authorization: `Bearer ${token}`,
           },
@@ -77,7 +77,7 @@ const Properties = () => {
         setWishlistedIds((prev) => prev.filter((id) => id !== propertyId));
       } else {
         await axios.post(
-          `${BACKEND_API_URL}/api/wishlist/${propertyId}`,
+          `${BACKEND_API_URL}/wishlist/${propertyId}`,
           {},
           { headers: { Authorization: `Bearer ${token}` } },
         );
@@ -104,7 +104,7 @@ const Properties = () => {
       if (currentFilters.sort) params.append("sort", currentFilters.sort);
 
       const res = await axios.get(
-        `${BACKEND_API_URL}/api/property?${params.toString()}`,
+        `${BACKEND_API_URL}/property?${params.toString()}`,
       );
       setProperties(res.data.properties);
       setError(null);

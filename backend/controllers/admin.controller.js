@@ -66,16 +66,16 @@ export const deleteProperty = async (req, res) => {
 };
 
 // Get all inquiries
-export const getAllInquires = async (req, res) => {
+export const getAllInquiries = async (req, res) => {
   try {
-    const inquires = await Inquiry.find()
-      .pupulate("buyer", "name email")
-      .pupulate("seller", "name email")
-      .pupulate("property", "title price")
+    const inquiries = await Inquiry.find()
+      .populate("buyer", "name email")
+      .populate("seller", "name email")
+      .populate("property", "title price")
       .sort({ createdAt: -1 });
 
-    res.json({ success: true, count: inquires.length, inquires });
-  } catch (error) {
+    res.json({ success: true, count: inquiries.length, inquiries });
+  } catch (err) {
     res.status(500).json({ success: false, message: err.message });
   }
 };

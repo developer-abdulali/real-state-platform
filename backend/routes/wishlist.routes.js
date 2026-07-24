@@ -1,10 +1,10 @@
 import express from "express";
-import { authMiddleware } from "../middlewares/auth.middleware.js";
 import {
   addPropertyToWishlist,
   getWishlist,
   removeWishlist,
 } from "../controllers/wishlist.controller.js";
+import { authMiddleware } from "../middlewares/auth.middleware.js";
 
 const wishlistRouter = express.Router();
 

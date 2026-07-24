@@ -67,7 +67,7 @@ const SellerDashboard = () => {
       return;
 
     try {
-      const res = await axios.delete(`${BACKEND_API_URL}/api/property/${id}`, {
+      const res = await axios.delete(`${BACKEND_API_URL}/property/${id}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
 
@@ -87,7 +87,7 @@ const SellerDashboard = () => {
     const newStatus = currentStatus === "sold" ? "sale" : "sold";
     try {
       await axios.patch(
-        `${BACKEND_API_URL}/api/property/${id}/status`,
+        `${BACKEND_API_URL}/property/${id}/status`,
         { status: newStatus },
         { headers: { Authorization: `Bearer ${token}` } },
       );
@@ -142,15 +142,15 @@ const SellerDashboard = () => {
     const fetchDashboardData = async () => {
       try {
         const [statsRes, propRes, inqRes] = await Promise.all([
-          axios.get(`${BACKEND_API_URL}/api/property/seller/dashboard`, {
+          axios.get(`${BACKEND_API_URL}/property/seller/dashboard`, {
             headers: { Authorization: `Bearer ${token}` },
           }),
 
-          axios.get(`${BACKEND_API_URL}/api/property/my`, {
+          axios.get(`${BACKEND_API_URL}/property/my`, {
             headers: { Authorization: `Bearer ${token}` },
           }),
 
-          axios.get(`${BACKEND_API_URL}/api/inquiry/seller`, {
+          axios.get(`${BACKEND_API_URL}/inquiry/seller`, {
             headers: { Authorization: `Bearer ${token}` },
           }),
         ]);

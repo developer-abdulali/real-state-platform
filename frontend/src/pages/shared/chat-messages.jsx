@@ -33,6 +33,7 @@ const ChatMessages = () => {
 
   // Get the partner
   const getChatPartner = (chat) => {
+    if (!chat?.buyer?._id || !chat?.seller?._id) return null;
     return user._id === chat.buyer._id ? chat.seller : chat.buyer;
   };
 
@@ -47,25 +48,33 @@ const ChatMessages = () => {
 
     try {
       const res = await axios.post(
-        `${BACKEND_API_URL}/api/chat/send`,
+        `${BACKEND_API_URL}/chat/send`,
         { chatId: activeChat._id, text: textToSend },
         { headers: { Authorization: `Bearer ${token}` } },
       );
 
-      if (res.data.newMessage) {
-        setMessages((prev) => [...prev, res.data.newMessage]);
-        sendMsg(
-          activeChat._id,
-          textToSend,
-          res.data.newMessage._id,
-          res.data.newMessage.createdAt,
+      const { chat: updatedChat, newMessage: newMsg } = res.data;
+      if (newMsg) {
+        setMessages((prev) => [...prev, newMsg]);
+        setConversation((prev) =>
+          prev.map((c) =>
+            c._id === updatedChat._id
+              ? { ...c, messages: updatedChat.messages }
+              : c,
+          ),
         );
+        sendMsg(activeChat._id, textToSend, newMsg._id, newMsg.createdAt);
       }
 
       scrollToBottom();
     } catch (err) {
       console.error("Error sending message", err);
-      alert("Error sending message");
+      if (err.response?.status === 404) {
+        setActiveChat(null);
+        setConversation((prev) => prev.filter((c) => c._id !== activeChat._id));
+      } else {
+        alert("Error sending message");
+      }
     }
   };
 
@@ -76,7 +85,7 @@ const ChatMessages = () => {
     }
     try {
       const res = await axios.delete(
-        `${BACKEND_API_URL}/api/chat/${chatId}/message/${messageId}`,
+        `${BACKEND_API_URL}/chat/${chatId}/message/${messageId}`,
         { headers: { Authorization: `Bearer ${token}` } },
       );
       setMessages(res.data.messages);
@@ -94,7 +103,7 @@ const ChatMessages = () => {
       return;
     }
     try {
-      await axios.delete(`${BACKEND_API_URL}/api/chat/${chatId}`, {
+      await axios.delete(`${BACKEND_API_URL}/chat/${chatId}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       setConversation((prev) => prev.filter((c) => c._id !== chatId));
@@ -109,7 +118,7 @@ const ChatMessages = () => {
     // Fetch conversation between buyer and seller
     const fetchConversation = async () => {
       try {
-        const res = await axios.get(`${BACKEND_API_URL}/api/chat/user`, {
+        const res = await axios.get(`${BACKEND_API_URL}/chat/user`, {
           headers: { Authorization: `Bearer ${token}` },
         });
 
@@ -121,11 +130,7 @@ const ChatMessages = () => {
             (c) => c._id === location.state.chat._id,
           );
 
-          if (existingChat) {
-            setActiveChat(existingChat);
-          } else {
-            setActiveChat(location.state.chat);
-          }
+          setActiveChat(existingChat || location.state.chat);
         }
       } catch (err) {
         console.error("Error fetching conversation", err);
@@ -142,7 +147,7 @@ const ChatMessages = () => {
       const fetchMessages = async () => {
         try {
           const res = await axios.get(
-            `${BACKEND_API_URL}/api/chat/${activeChat._id}`,
+            `${BACKEND_API_URL}/chat/${activeChat._id}`,
             {
               headers: { Authorization: `Bearer ${token}` },
             },
@@ -164,8 +169,19 @@ const ChatMessages = () => {
     if (socket) {
       socket.on("receiveMessage", (data) => {
         if (activeChat && data.chatId === activeChat._id) {
-          setMessages((prev) => [...prev, data]);
+          setMessages((prev) => {
+            if (prev.some((m) => m._id === data._id)) return prev;
+            return [...prev, data];
+          });
         }
+
+        setConversation((prev) =>
+          prev.map((c) =>
+            c._id === data.chatId
+              ? { ...c, messages: [...c.messages, data] }
+              : c,
+          ),
+        );
       });
     }
 
@@ -211,42 +227,44 @@ const ChatMessages = () => {
                 <p>No conversaion yet.</p>
               </div>
             ) : (
-              conversation.map((chat, i) => (
-                <div
-                  key={i}
-                  className={`${styles.conversationItem} ${activeChat?._id === chat._id ? styles.conversationItemActive : ""}`}
-                  onClick={() => setActiveChat(chat)}
-                >
-                  <div className={styles.avatar}>
-                    {getChatPartner(chat)?.profilePic ? (
-                      <img
-                        src={getChatPartner(chat)?.profilePic}
-                        alt="img"
-                        className={styles.avatar}
-                      />
-                    ) : (
-                      getChatPartner(chat)?.name?.charAt(0)
-                    )}
-                  </div>
-
-                  <div className={styles.conversationInfo}>
-                    <div className={styles.conversationName}>
-                      {getChatPartner(chat)?.name}
-                    </div>
-                    <div className={styles.conversationPreview}>
-                      {chat.messages.at(-1)?.text || "Started a conversation"}
-                    </div>
-                  </div>
-
-                  <button
-                    onClick={(e) => deleteChatConversaion(e, chat._id)}
-                    className={styles.deleteChatButton}
-                    title="Delete Conversation"
+              conversation?.map((chat, i) => {
+                return (
+                  <div
+                    key={i}
+                    className={`${styles.conversationItem} ${activeChat?._id === chat._id ? styles.conversationItemActive : ""}`}
+                    onClick={() => setActiveChat(chat)}
                   >
-                    <HiOutlineTrash />
-                  </button>
-                </div>
-              ))
+                    <div className={styles.avatar}>
+                      {getChatPartner(chat)?.profilePic ? (
+                        <img
+                          src={getChatPartner(chat)?.profilePic}
+                          alt="img"
+                          className={styles.avatar}
+                        />
+                      ) : (
+                        getChatPartner(chat)?.name?.charAt(0)
+                      )}
+                    </div>
+
+                    <div className={styles.conversationInfo}>
+                      <div className={styles.conversationName}>
+                        {getChatPartner(chat)?.name}
+                      </div>
+                      <div className={styles.conversationPreview}>
+                        {chat.messages.at(-1)?.text || "Started a conversation"}
+                      </div>
+                    </div>
+
+                    <button
+                      onClick={(e) => deleteChatConversaion(e, chat._id)}
+                      className={styles.deleteChatButton}
+                      title="Delete Conversation"
+                    >
+                      <HiOutlineTrash />
+                    </button>
+                  </div>
+                );
+              })
             )}
           </div>
         </div>

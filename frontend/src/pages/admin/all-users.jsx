@@ -49,7 +49,7 @@ const AllUsers = () => {
   useEffect(() => {
     const fetchUsers = async () => {
       try {
-        const res = await axios.get(`${BACKEND_API_URL}/api/admin/users`, {
+        const res = await axios.get(`${BACKEND_API_URL}/admin/users`, {
           headers: { Authorization: `Bearer ${token}` },
         });
 
@@ -68,7 +68,7 @@ const AllUsers = () => {
   const blockAUser = async (id) => {
     try {
       const res = await axios.patch(
-        `${BACKEND_API_URL}/api/admin/users/${id}/block`,
+        `${BACKEND_API_URL}/admin/users/${id}/block`,
         {},
         { headers: { Authorization: `Bearer ${token}` } },
       );
@@ -93,10 +93,9 @@ const AllUsers = () => {
     if (!window.confirm("Are your sure you want to delete this user?")) return;
 
     try {
-      const res = await axios.delete(
-        `${BACKEND_API_URL}/api/admin/users/${id}`,
-        { headers: { Authorization: `Bearer ${token}` } },
-      );
+      const res = await axios.delete(`${BACKEND_API_URL}/admin/users/${id}`, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
 
       if (res.data.success) {
         setUsers((prev) => prev.filter((usr) => usr._id !== id));

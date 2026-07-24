@@ -20,14 +20,14 @@ const AllInquiries = () => {
     const fetchInquiries = async () => {
       if (!token) return;
       try {
-        const res = await axios.get(`${BACKEND_API_URL}/api/admin/inquiries`, {
+        const res = await axios.get(`${BACKEND_API_URL}/admin/inquiries`, {
           headers: { Authorization: `Bearer ${token}` },
         });
 
         if (res.data.success) setInquiries(res.data.inquiries);
       } catch (err) {
         console.error("Failed to fetch inquiries:", err);
-        setError(err.response?.data?.message || err?.message);
+        setError(err?.response?.data?.message || err?.message);
       } finally {
         setLoading(false);
       }
@@ -64,7 +64,7 @@ const AllInquiries = () => {
       </div>
 
       <div className={styles.listContainer}>
-        {inquiries.map((inq) => (
+        {inquiries?.map((inq) => (
           <div key={inq._id}>
             <div className={styles.inquiryCard}>
               <div className={styles.cardTopSection}>
@@ -78,7 +78,7 @@ const AllInquiries = () => {
                       {inq.property?.title || "Unknown Property"}
                     </div>
                     <div className={styles.propertyId}>
-                      Property ID: {inq.property._id}
+                      Property ID: {inq.property?._id || "N/A"}
                     </div>
                   </div>
                 </div>
@@ -114,8 +114,7 @@ const AllInquiries = () => {
           </div>
         ))}
 
-        {inquiries.length ===
-        (
+        {inquiries?.length === 0 && (
           <div className={styles.emptyState}>
             <div className={styles.emptyIconWrapper}>
               <HiOutlineAnnotation size={48} className="mx-auto" />

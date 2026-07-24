@@ -19,7 +19,7 @@ const AllProperties = () => {
 
     try {
       const res = await axios.delete(
-        `${BACKEND_API_URL}/api/admin/properties/${id}`,
+        `${BACKEND_API_URL}/admin/properties/${id}`,
         { headers: { Authorization: `Bearer ${token}` } },
       );
 
@@ -36,7 +36,7 @@ const AllProperties = () => {
   useEffect(() => {
     const fetchProperties = async () => {
       try {
-        const res = await axios.get(`${BACKEND_API_URL}/api/admin/properties`, {
+        const res = await axios.get(`${BACKEND_API_URL}/admin/properties`, {
           headers: { Authorization: `Bearer ${token}` },
         });
 
@@ -85,9 +85,11 @@ const AllProperties = () => {
                   <div className={styles.actionWrapper}>
                     <div className={styles.sellerInfo}>
                       <div className={styles.sellerName}>
-                        Seller : {p.seller.name || "Unknown"}
+                        Seller : {p.seller?.name || "Unknown"}
                       </div>
-                      <div className={styles.sellerEmail}>{p.seller.email}</div>
+                      <div className={styles.sellerEmail}>
+                        {p.seller?.email || "N/A"}
+                      </div>
                     </div>
 
                     <div className={styles.buttonGroup}>

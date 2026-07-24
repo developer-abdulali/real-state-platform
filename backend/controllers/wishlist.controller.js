@@ -11,10 +11,9 @@ export const addPropertyToWishlist = async (req, res) => {
     });
 
     if (existingProperty) {
-      return res.status(200).json({
-        success: true,
-        message: "Already in wishlist",
-      });
+      return res
+        .status(200)
+        .json({ success: true, message: "Already in wishlist" });
     }
 
     const propertyInWishlist = await Wishlist.create({
@@ -40,10 +39,9 @@ export const getWishlist = async (req, res) => {
     }).populate("property");
 
     if (!data) {
-      return res.status(404).json({
-        success: false,
-        message: "Wishlist is empty",
-      });
+      return res
+        .status(404)
+        .json({ success: false, message: "Wishlist is empty" });
     }
 
     res.status(200).json(data);
@@ -63,10 +61,9 @@ export const removeWishlist = async (req, res) => {
     });
 
     if (!result) {
-      return res.status(404).json({
-        success: false,
-        message: "Wishlist is empty",
-      });
+      return res
+        .status(404)
+        .json({ success: false, message: "Wishlist is empty" });
     }
 
     res.status(200).json({ success: true, message: "Removed from wishlist" });

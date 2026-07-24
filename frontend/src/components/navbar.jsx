@@ -1,8 +1,8 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { navbarStyles as styles } from "../assets/dummyStyles";
 import Logo from "./logo";
 import { useAuthContext } from "../context/authContext";
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import { HiMenuAlt3, HiX } from "react-icons/hi";
 
 const Navbar = () => {
@@ -11,105 +11,110 @@ const Navbar = () => {
 
   const toggleMenu = () => setIsOpen(!isOpen);
 
+  const navLinkClass = ({ isActive }) =>
+    `px-4 py-2 rounded-full font-medium transition-all duration-200 ${
+      isActive
+        ? "bg-primary text-white shadow-md"
+        : "text-gray-700 hover:bg-emerald-50 hover:text-emerald-600"
+    }`;
+
   const navLinks = (
     <>
+      {/* If user not authenticated */}
       {!user && (
-        <Link
-          to="/properties"
-          className={styles.navLink}
-          onClick={() => setIsOpen(false)}
-        >
-          Browse Properties
-        </Link>
-      )}
-
-      {/* {user && user.role !== "buyer" && ( */}
-      {user && user.role === "buyer" && (
         <>
-          <Link
-            to="/"
-            className={styles.navLink}
-            onClick={() => setIsOpen(false)}
-          >
-            Home
-          </Link>
-
-          <Link
+          <NavLink
             to="/properties"
-            className={styles.navLink}
+            className={navLinkClass}
             onClick={() => setIsOpen(false)}
           >
-            Property
-          </Link>
+            Browse Properties
+          </NavLink>
 
-          <Link
-            to="/wishlist"
-            className={styles.navLink}
-            onClick={() => setIsOpen(false)}
-          >
-            Wishlist
-          </Link>
-
-          <Link
-            to="/chat-messages"
-            className={styles.navLink}
-            onClick={() => setIsOpen(false)}
-          >
-            Messages
-          </Link>
-
-          <Link
-            to="/contact"
-            className={styles.navLink}
-            onClick={() => setIsOpen(false)}
-          >
-            Contact Us
-          </Link>
-        </>
-      )}
-
-      {!user && (
-        <>
-          <Link
+          <NavLink
             to="/login"
-            className={styles.navLink}
+            className={navLinkClass}
             onClick={() => setIsOpen(false)}
           >
             Login
-          </Link>
+          </NavLink>
 
-          <Link
+          <NavLink
             to="/register"
-            className={styles.navLink}
+            className={navLinkClass}
             onClick={() => setIsOpen(false)}
           >
             Register
-          </Link>
+          </NavLink>
         </>
       )}
 
-      {user && user.role === "seller" && (
+      {/* If user role is buyer */}
+      {user?.role === "buyer" && (
         <>
-          <Link
-            to="/dashboard"
-            className={styles.navLink}
+          <NavLink
+            to="/"
+            end
+            className={navLinkClass}
             onClick={() => setIsOpen(false)}
           >
-            Dashboard
-          </Link>
+            Home
+          </NavLink>
+
+          <NavLink
+            to="/properties"
+            className={navLinkClass}
+            onClick={() => setIsOpen(false)}
+          >
+            Property
+          </NavLink>
+
+          <NavLink
+            to="/wishlist"
+            className={navLinkClass}
+            onClick={() => setIsOpen(false)}
+          >
+            Wishlist
+          </NavLink>
+
+          <NavLink
+            to="/chat-messages"
+            className={navLinkClass}
+            onClick={() => setIsOpen(false)}
+          >
+            Messages
+          </NavLink>
+
+          <NavLink
+            to="/contact"
+            className={navLinkClass}
+            onClick={() => setIsOpen(false)}
+          >
+            Contact Us
+          </NavLink>
         </>
       )}
 
-      {user && user.role === "admin" && (
-        <>
-          <Link
-            to="/admin-dashboard"
-            className={styles.navLink}
-            onClick={() => setIsOpen(false)}
-          >
-            Admin Pannel
-          </Link>
-        </>
+      {/* If user role is seller */}
+      {user?.role === "seller" && (
+        <NavLink
+          to="/dashboard"
+          className={navLinkClass}
+          onClick={() => setIsOpen(false)}
+        >
+          Dashboard
+        </NavLink>
+      )}
+
+      {/* If user role is admin */}
+      {user?.role === "admin" && (
+        <NavLink
+          to="/admin-dashboard"
+          className={navLinkClass}
+          onClick={() => setIsOpen(false)}
+        >
+          Admin Panel
+        </NavLink>
       )}
     </>
   );

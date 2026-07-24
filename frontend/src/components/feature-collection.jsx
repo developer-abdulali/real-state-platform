@@ -22,10 +22,8 @@ const FeatureCollection = () => {
     if (!token) return;
 
     try {
-      const res = await axios.get(`${BACKEND_API_URL}/api/wishlist`, {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
+      const res = await axios.get(`${BACKEND_API_URL}/wishlist`, {
+        headers: { Authorization: `Bearer ${token}` },
       });
 
       setWishlistedIds(
@@ -47,7 +45,7 @@ const FeatureCollection = () => {
         const isWishlisted = wishlistedIds.includes(propertyId);
 
         if (isWishlisted) {
-          await axios.delete(`${BACKEND_API_URL}/api/wishlist/${propertyId}`, {
+          await axios.delete(`${BACKEND_API_URL}/wishlist/${propertyId}`, {
             headers: {
               Authorization: `Bearer ${token}`,
             },
@@ -56,7 +54,7 @@ const FeatureCollection = () => {
           setWishlistedIds((prev) => prev.filter((id) => id !== propertyId));
         } else {
           await axios.post(
-            `${BACKEND_API_URL}/api/wishlist/${propertyId}`,
+            `${BACKEND_API_URL}/wishlist/${propertyId}`,
             {},
             {
               headers: {
@@ -77,7 +75,7 @@ const FeatureCollection = () => {
   // Fetch property counts
   const fetchCounts = useCallback(async () => {
     try {
-      const res = await axios.get(`${BACKEND_API_URL}/api/property/counts`);
+      const res = await axios.get(`${BACKEND_API_URL}/property/counts`);
 
       if (res.data.success) {
         setPropertyCounts(res.data.counts);
@@ -92,9 +90,7 @@ const FeatureCollection = () => {
     try {
       setLoading(true);
 
-      const res = await axios.get(
-        `${BACKEND_API_URL}/api/property?city=${search}`,
-      );
+      const res = await axios.get(`${BACKEND_API_URL}/property?city=${search}`);
 
       setProperties(res.data.properties || res.data || []);
 

@@ -37,8 +37,8 @@ const Contact = () => {
     setError("");
 
     try {
-      const res = await axios.post(`${BACKEND_API_URL}/api/contact`, formData);
-      if (res.data.succes) {
+      const res = await axios.post(`${BACKEND_API_URL}/contact`, formData);
+      if (res.data.success) {
         setSuccess(true);
         setFormData({ ...formData, message: "" });
       }
@@ -51,7 +51,7 @@ const Contact = () => {
   };
 
   return (
-    <div className={styles.container}>
+    <div>
       {user.role !== "seller" && <Navbar />}
 
       <div className={styles.mainContainer}>

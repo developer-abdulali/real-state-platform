@@ -83,8 +83,14 @@ export const sendMessage = async (req, res) => {
     chat.messages.push(newMessage);
     await chat.save();
 
-    const savedMessage = chat.messages[chat.messages.length - 1];
-    res.json({ chat, newMessage: savedMessage });
+    const populatedChat = await Chat.findById(chat._id)
+      .populate("buyer", "name email phone profilePic")
+      .populate("seller", "name email phone profilePic")
+      .populate("property", "title price images");
+
+    const savedMessage =
+      populatedChat.messages[populatedChat.messages.length - 1];
+    res.json({ chat: populatedChat, newMessage: savedMessage });
   } catch (err) {
     return res.status(500).json({
       message: "Error sending message",
@@ -134,13 +140,18 @@ export const deleteMessage = async (req, res) => {
     if (!message) return res.status(404).json({ message: "Message not found" });
 
     if (message.sender.toString() !== userId.toString()) {
-      return res.status(403).json({ message: "Not authorized to delete this message" });
+      return res
+        .status(403)
+        .json({ message: "Not authorized to delete this message" });
     }
 
     chat.messages.pull(messageId);
     await chat.save();
 
-    res.json({ message: "Message deleted successfully", messages: chat.messages });
+    res.json({
+      message: "Message deleted successfully",
+      messages: chat.messages,
+    });
   } catch (error) {
     return res.status(500).json({
       message: "Error deleting message",

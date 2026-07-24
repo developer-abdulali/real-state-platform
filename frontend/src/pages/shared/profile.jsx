@@ -62,7 +62,7 @@ const Profile = () => {
       if (imageFile) data.append("profilePic", imageFile);
       if (removeProfilePic) data.append("removeProfilePic", true);
 
-      const res = await axios.put(`${BACKEND_API_URL}/api/user/profile`, data, {
+      const res = await axios.put(`${BACKEND_API_URL}/user/profile`, data, {
         headers: {
           Authorization: `Bearer ${token}`,
         },

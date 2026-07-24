@@ -1,19 +1,19 @@
 import express from "express";
 import {
-  authMiddleware,
-  authorizeRoles,
-} from "../middlewares/auth.middleware.js";
-import {
   approveSellerAccount,
   blockUser,
   deleteProperty,
   deleteUser,
-  getAllInquires,
+  getAllInquiries,
   getAllProperties,
   getAllUsers,
   getDashboardStats,
   getPendingSellerAccount,
 } from "../controllers/admin.controller.js";
+import {
+  authMiddleware,
+  authorizeRoles,
+} from "../middlewares/auth.middleware.js";
 
 const adminRouter = express.Router();
 
@@ -26,7 +26,7 @@ adminRouter.delete("/users/:id", deleteUser);
 adminRouter.get("/properties", getAllProperties);
 
 adminRouter.delete("/properties/:id", deleteProperty);
-adminRouter.get("/inquires", getAllInquires);
+adminRouter.get("/inquiries", getAllInquiries);
 
 adminRouter.get("/stats", getDashboardStats);
 
