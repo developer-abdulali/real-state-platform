@@ -7,7 +7,7 @@ import PendingApproval from "../../pages/seller/pending-approval";
 import DashboardNavbar from "../navigation/dashboard-navbar";
 
 const SellerLayout = () => {
-  const { token, user } = useAuthContext();
+  const { user } = useAuthContext();
   const location = useLocation();
 
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);

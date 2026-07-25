@@ -56,11 +56,7 @@ const FeatureCollection = () => {
           await axios.post(
             `${BACKEND_API_URL}/wishlist/${propertyId}`,
             {},
-            {
-              headers: {
-                Authorization: `Bearer ${token}`,
-              },
-            },
+            { headers: { Authorization: `Bearer ${token}` } },
           );
 
           setWishlistedIds((prev) => [...prev, propertyId]);

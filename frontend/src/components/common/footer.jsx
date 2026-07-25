@@ -10,6 +10,19 @@ import { HiLocationMarker, HiMail, HiPhone } from "react-icons/hi";
 import { Link } from "react-router-dom";
 
 const Footer = () => {
+  const quickLinks = [
+    { label: "Home", path: "/" },
+    { label: "Properties", path: "/properties" },
+    { label: "Wishlist", path: "/wishlist" },
+    { label: "Contact", path: "/contact" },
+  ];
+
+  const bottomBarLinks = [
+    { path: "#", label: "Privacy Policy" },
+    { path: "#", label: "Terms of Service" },
+    { path: "#", label: "Cookie Settings" },
+  ];
+
   return (
     <footer className={styles.footer}>
       <div className={styles.container}>
@@ -39,26 +52,13 @@ const Footer = () => {
           <div>
             <h4 className={styles.footerHeading}>Company</h4>
             <ul className={styles.footerLinks}>
-              <li>
-                <a href="/" className={styles.footerLink}>
-                  Home
-                </a>
-              </li>
-              <li>
-                <a href="/properties" className={styles.footerLink}>
-                  Properties
-                </a>
-              </li>
-              <li>
-                <a href="/wishlist" className={styles.footerLink}>
-                  Wishlist
-                </a>
-              </li>
-              <li>
-                <a href="/contact" className={styles.footerLink}>
-                  Contact
-                </a>
-              </li>
+              {quickLinks.map((item, i) => (
+                <li key={i}>
+                  <Link to={item.path} className={styles.footerLink}>
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -106,15 +106,11 @@ const Footer = () => {
               &copy; {new Date().getFullYear()} RealEstate. All rights reserved.
             </p>
             <div className={styles.footerLegalLinks}>
-              <a href="#" className={styles.footerLink}>
-                Privacy Policy
-              </a>
-              <a href="#" className={styles.footerLink}>
-                Terms of Service
-              </a>
-              <a href="#" className={styles.footerLink}>
-                Cookie Settings
-              </a>
+              {bottomBarLinks.map((item, i) => (
+                <Link key={i} to={item.path} className={styles.footerLink}>
+                  {item.label}
+                </Link>
+              ))}
             </div>
           </div>
 

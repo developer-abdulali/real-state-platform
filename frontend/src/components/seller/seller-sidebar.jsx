@@ -12,7 +12,7 @@ import Logo from "../common/logo";
 import { NavLink } from "react-router-dom";
 
 const SellerSidebar = ({ isOpen, onClose }) => {
-  const { user, logoutUser } = useAuthContext();
+  const { logoutUser } = useAuthContext();
 
   const navItems = [
     { name: "Dashboard", icon: HiOutlineViewGrid, path: "/dashboard" },

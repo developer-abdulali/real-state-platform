@@ -29,6 +29,14 @@ const FeaturesSection = () => {
       icon: <HiVideoCamera size={24} />,
     },
   ];
+
+  const featuresListItems = [
+    "Direct connection with certified agents",
+    "Real-time market valuation data",
+    "Secure document management system",
+    "24/7 Premium customer support",
+  ];
+
   return (
     <div className={styles.featuredSection}>
       <div className={styles.featuresContainer}>
@@ -58,12 +66,7 @@ const FeaturesSection = () => {
           </p>
 
           <ul className={styles.featuresListItems}>
-            {[
-              "Direct connection with certified agents",
-              "Real-time market valuation data",
-              "Secure document management system",
-              "24/7 Premium customer support",
-            ].map((item, idx) => (
+            {featuresListItems?.map((item, idx) => (
               <li key={idx} className={styles.listItem}>
                 <HiLightningBolt className="text-primary" /> {item}
               </li>

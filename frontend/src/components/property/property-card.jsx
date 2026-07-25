@@ -33,9 +33,7 @@ const PropertyCard = ({
       return;
     }
 
-    if (onToggleWishlist) {
-      onToggleWishlist(property._id);
-    }
+    if (onToggleWishlist) onToggleWishlist(property._id);
   };
 
   const formattedPrice = new Intl.NumberFormat("en-PK", {
@@ -83,19 +81,6 @@ const PropertyCard = ({
                 )}
               </button>
             )}
-
-            {/* {(!user || user.role === "buyer") && (
-              <button
-                className={styles.wishlistButton(isWishlisted)}
-                onClick={handleWishlistClick}
-              >
-                {isWishlisted ? (
-                  <HiHeart size={20} />
-                ) : (
-                  <HiOutlineHeart size={20} />
-                )}
-              </button>
-            )} */}
           </div>
 
           <div className={styles.priceOverlay}>

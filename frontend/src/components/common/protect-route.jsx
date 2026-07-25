@@ -43,8 +43,9 @@ const PublicRoute = () => {
   }
 
   if (user) {
-    if (user.role === "admin")
+    if (user.role === "admin") {
       return <Navigate to="/admin-dashboard" replace />;
+    }
 
     if (user.role === "seller") return <Navigate to="/dashboard" replace />;
 
