@@ -7,13 +7,13 @@ import {
   HiX,
 } from "react-icons/hi";
 import { propertiesStyles as styles } from "../../assets/dummyStyles";
-import Navbar from "../../components/navbar";
+import Navbar from "../../components/navigation/navbar";
 import { useAuthContext } from "../../context/authContext";
 import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import axios from "axios";
 import { BACKEND_API_URL } from "../../config";
-import PropertyCard from "../../components/property-card";
+import PropertyCard from "../../components/property/property-card";
 
 const Properties = () => {
   const { user, token } = useAuthContext();
@@ -232,6 +232,8 @@ const Properties = () => {
                 <HiFilter className={styles.sidebarTitleIcon} />
                 <h2 className={styles.sidebarTitle}>Filters</h2>
               </div>
+              
+              {/* Reset button */}
               <div className={styles.sidebarHeaderActions}>
                 <button className={styles.resetButton} onClick={resetFilters}>
                   Reset

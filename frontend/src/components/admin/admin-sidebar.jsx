@@ -8,9 +8,9 @@ import {
   HiOutlineViewGrid,
 } from "react-icons/hi";
 import { NavLink } from "react-router-dom";
-import { adminSidebarStyles as styles } from "../assets/dummyStyles";
-import { useAuthContext } from "../context/authContext";
-import Logo from "./logo";
+import { adminSidebarStyles as styles } from "../../assets/dummyStyles";
+import { useAuthContext } from "../../context/authContext";
+import Logo from "../common/logo";
 
 const AdminSidebar = ({ isOpen, onClose }) => {
   const { logoutUser } = useAuthContext();

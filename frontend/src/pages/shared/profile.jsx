@@ -3,7 +3,7 @@ import {
   HiOutlinePhone,
   HiOutlineLocationMarker,
 } from "react-icons/hi";
-import Navbar from "../../components/navbar";
+import Navbar from "../../components/navigation/navbar";
 import axios from "axios";
 import { BACKEND_API_URL } from "../../config";
 import { useAuthContext } from "../../context/authContext";

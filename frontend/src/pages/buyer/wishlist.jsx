@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
 import { wishlistStyles as styles } from "../../assets/dummyStyles";
-import Navbar from "../../components/navbar";
+import Navbar from "../../components/navigation/navbar";
 import { useAuthContext } from "../../context/authContext";
 import axios from "axios";
 import { BACKEND_API_URL } from "../../config";
 import { HiHeart, HiTrash } from "react-icons/hi";
 import { Link } from "react-router-dom";
-import PropertyCard from "../../components/property-card";
+import PropertyCard from "../../components/property/property-card";
 
 const Wishlist = () => {
   const { token } = useAuthContext();

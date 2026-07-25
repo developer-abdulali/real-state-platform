@@ -3,7 +3,7 @@ import { contactStyles as styles } from "../../assets/dummyStyles";
 import { useAuthContext } from "../../context/authContext";
 import axios from "axios";
 import { BACKEND_API_URL } from "../../config";
-import Navbar from "../../components/navbar";
+import Navbar from "../../components/navigation/navbar";
 import {
   HiOutlineAnnotation,
   HiOutlineCheckCircle,

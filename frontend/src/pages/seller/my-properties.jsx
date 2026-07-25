@@ -10,7 +10,7 @@ import {
   HiOutlinePencilAlt,
   HiOutlineTrash,
 } from "react-icons/hi";
-import PropertyCard from "../../components/property-card";
+import PropertyCard from "../../components/property/property-card";
 
 const MyProperties = () => {
   const { token } = useAuthContext();

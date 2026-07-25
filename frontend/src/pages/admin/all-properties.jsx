@@ -3,7 +3,7 @@ import { adminPropertiesStyles as styles } from "../../assets/dummyStyles";
 import { useAuthContext } from "../../context/authContext";
 import axios from "axios";
 import { BACKEND_API_URL } from "../../config";
-import PropertyCard from "../../components/property-card";
+import PropertyCard from "../../components/property/property-card";
 import { Link } from "react-router-dom";
 import { HiOutlineExternalLink, HiOutlineTrash } from "react-icons/hi";
 

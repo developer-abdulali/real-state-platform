@@ -1,6 +1,6 @@
 import { HiMenuAlt2 } from "react-icons/hi";
-import { dashboardNavbarStyles as styles } from "../assets/dummyStyles";
-import Logo from "./logo";
+import { dashboardNavbarStyles as styles } from "../../assets/dummyStyles";
+import Logo from "../common/logo";
 
 const DashboardNavbar = ({ onMenuClick }) => {
   return (

@@ -1,10 +1,10 @@
 import { useState } from "react";
-import { sellerLayoutStyles as styles } from "../assets/dummyStyles";
-import { useAuthContext } from "../context/authContext";
+import { sellerLayoutStyles as styles } from "../../assets/dummyStyles";
+import { useAuthContext } from "../../context/authContext";
 import { Outlet, useLocation } from "react-router-dom";
 import SellerSidebar from "./seller-sidebar";
-import PendingApproval from "../pages/seller/pending-approval";
-import DashboardNavbar from "./dashboard-navbar";
+import PendingApproval from "../../pages/seller/pending-approval";
+import DashboardNavbar from "../navigation/dashboard-navbar";
 
 const SellerLayout = () => {
   const { token, user } = useAuthContext();

@@ -1,6 +1,6 @@
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { propertyDetailsStyles as styles } from "../../assets/dummyStyles";
-import Navbar from "../../components/navbar";
+import Navbar from "../../components/navigation/navbar";
 import { useAuthContext } from "../../context/authContext";
 import { useEffect, useState } from "react";
 import axios from "axios";
@@ -20,7 +20,7 @@ import {
   HiOutlineViewGrid,
   HiX,
 } from "react-icons/hi";
-import PropertyCard from "../../components/property-card";
+import PropertyCard from "../../components/property/property-card";
 
 const PropertyDetails = () => {
   const { id } = useParams();

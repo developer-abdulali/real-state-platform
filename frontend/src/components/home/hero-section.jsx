@@ -5,8 +5,8 @@ import {
   HiSearch,
   HiShieldCheck,
 } from "react-icons/hi";
-import banner from "../assets/bannerimage.png";
-import { landingPageStyles as styles } from "../assets/dummyStyles";
+import banner from "../../assets/bannerimage.png";
+import { landingPageStyles as styles } from "../../assets/dummyStyles";
 
 import { useNavigate } from "react-router-dom";
 

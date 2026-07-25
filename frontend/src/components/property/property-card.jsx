@@ -9,8 +9,8 @@ import {
   HiShieldCheck,
 } from "react-icons/hi";
 import { Link, useNavigate } from "react-router-dom";
-import { propertyCardStyles as styles } from "../assets/dummyStyles";
-import { useAuthContext } from "../context/authContext";
+import { propertyCardStyles as styles } from "../../assets/dummyStyles";
+import { useAuthContext } from "../../context/authContext";
 
 const PropertyCard = ({
   property,

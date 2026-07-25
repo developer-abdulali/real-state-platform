@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { resetPasswordStyles as styles } from "../../assets/dummyStyles";
-import Navbar from "../../components/navbar";
+import Navbar from "../../components/navigation/navbar";
 import axios from "axios";
 import { BACKEND_API_URL } from "../../config";
 import { Link, useNavigate, useParams } from "react-router-dom";

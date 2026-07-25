@@ -1,0 +1,83 @@
+# Real Estate Platform — Frontend Overview
+
+## Description
+A full-stack real estate web application where buyers can browse and wishlist properties, sellers can list and manage properties, and admins oversee the entire platform. Built with React + Vite, Tailwind CSS, React Router, and Axios.
+
+---
+
+## Roles
+- **Buyer** — browse properties, wishlist, send inquiries, chat with sellers
+- **Seller** — list/edit/delete properties, view leads/inquiries, requires admin approval
+- **Admin** — manage users, approve sellers, moderate properties, view contact inbox
+
+---
+
+## Authentication (`/pages/auth/`)
+- **Register** (`/register`) — create account with name, email, password, role selection (buyer/seller)
+- **Login** (`/login`) — email + password login, returns JWT token stored in context
+- **Forgot Password** (`/forgot-password`) — sends reset link to email
+- **Reset Password** (`/reset-password`) — accepts token from email link, sets new password
+- **Verify Email** (`/verify-email`) — email verification after registration
+- Auth state managed via `context/authContext.jsx` (user, token, logoutUser, loading)
+- Protected routes via `components/common/protect-route.jsx` (ProtectRoute, PublicRoute)
+- Role-based redirects: admin → `/admin-dashboard`, seller → `/dashboard`, buyer → `/`
+
+---
+
+## Shared Pages (`/pages/shared/`)
+- **Home** (`/`) — hero section, category filter, featured properties, how it works, features, footer
+- **Properties** (`/properties`) — browse all listings with search/filter, property cards
+- **Property Details** (`/properties/:id`) — full property info, image gallery, inquiry form
+- **Profile** (`/profile`) — view/edit user profile, upload profile picture
+- **Contact** (`/contact`) — contact form submission
+- **Chat Messages** (`/chat-messages`) — real-time messaging between buyer and seller
+
+---
+
+## Buyer Pages (`/pages/buyer/`)
+- **Wishlist** (`/wishlist`) — saved/wishlisted properties, toggle remove
+- **My Inquiries** (`/my-inquiries`) — list of inquiries sent to sellers
+
+---
+
+## Seller Pages (`/pages/seller/`)
+- **Dashboard** (`/dashboard`) — overview stats, recent listings
+- **My Properties** (`/my-properties`) — list of seller's own properties with edit/delete
+- **Add Property** (`/add-property`) — form to create new listing (title, price, location, images, type)
+- **Edit Property** (`/edit-property/:id`) — edit existing listing
+- **Pending Approval** — shown when seller account is not yet approved by admin
+
+---
+
+## Admin Pages (`/pages/admin/`)
+- **Admin Dashboard** (`/admin-dashboard`) — platform stats overview
+- **All Users** (`/admin/users`) — list all users, change roles, delete
+- **Seller Requests** (`/admin/seller-requests`) — approve or reject seller applications
+- **All Properties** (`/admin/properties`) — view and moderate all listings
+- **All Inquiries** (`/admin/inquiries`) — view all buyer-seller inquiries
+- **Contact Inbox** (`/admin/contacts`) — view contact form submissions
+
+---
+
+## Component Structure (`/src/components/`)
+- `admin/` — AdminLayout, AdminSidebar
+- `seller/` — SellerLayout, SellerSidebar
+- `navigation/` — Navbar (public), DashboardNavbar (dashboard header)
+- `home/` — HeroSection, HowItWorks, FeaturesSection, FeatureCollection, CategorySection
+- `property/` — PropertyCard (reused across buyer, seller, admin, shared pages)
+- `common/` — Logo, Footer, ScrollToTop, ProtectRoute
+
+---
+
+## Key Libraries
+- React Router v6 — routing and nested layouts
+- Axios — API calls to backend (`BACKEND_API_URL` from `config.js`)
+- React Icons (HeroIcons, FontAwesome) — icons throughout UI
+- Tailwind CSS — utility-first styling via `dummyStyles.js` style objects
+
+---
+
+## API Integration
+- All requests go to `BACKEND_API_URL` defined in `src/config.js`
+- JWT token sent as `Authorization: Bearer <token>` header
+- Key endpoints used: `/auth/*`, `/property`, `/wishlist`, `/inquiries`, `/admin/*`, `/chat`

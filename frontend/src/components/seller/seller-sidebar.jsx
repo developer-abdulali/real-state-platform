@@ -6,9 +6,9 @@ import {
   HiOutlineUser,
   HiOutlineViewGrid,
 } from "react-icons/hi";
-import { sellerSidebarStyles as styles } from "../assets/dummyStyles";
-import { useAuthContext } from "../context/authContext";
-import Logo from "./logo";
+import { sellerSidebarStyles as styles } from "../../assets/dummyStyles";
+import { useAuthContext } from "../../context/authContext";
+import Logo from "../common/logo";
 import { NavLink } from "react-router-dom";
 
 const SellerSidebar = ({ isOpen, onClose }) => {

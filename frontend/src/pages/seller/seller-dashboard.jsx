@@ -16,7 +16,7 @@ import {
   HiPlus,
 } from "react-icons/hi";
 import { Link } from "react-router-dom";
-import PropertyCard from "../../components/property-card";
+import PropertyCard from "../../components/property/property-card";
 
 const SellerDashboard = () => {
   const { token } = useAuthContext();

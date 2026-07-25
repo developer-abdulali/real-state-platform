@@ -1,10 +1,10 @@
 import { useEffect } from "react";
 import { Navigate, Outlet, Route, Routes } from "react-router-dom";
 
-import AdminLayout from "./components/admin-layout";
-import { ProtectRoute, PublicRoute } from "./components/protect-route";
-import { ScrollToTop, ScrollToTopButton } from "./components/scroll-to-top";
-import SellerLayout from "./components/seller-layout";
+import AdminLayout from "./components/admin/admin-layout";
+import { ProtectRoute, PublicRoute } from "./components/common/protect-route";
+import { ScrollToTop, ScrollToTopButton } from "./components/common/scroll-to-top";
+import SellerLayout from "./components/seller/seller-layout";
 
 import { useAuthContext } from "./context/authContext";
 

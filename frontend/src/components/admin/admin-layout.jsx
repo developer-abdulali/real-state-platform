@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Outlet } from "react-router-dom";
-import { adminLayoutStyles as styles } from "../assets/dummyStyles";
+import { adminLayoutStyles as styles } from "../../assets/dummyStyles";
 import AdminSidebar from "./admin-sidebar";
-import DashboardNavbar from "./dashboard-navbar";
+import DashboardNavbar from "../navigation/dashboard-navbar";
 
 const AdminLayout = () => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);

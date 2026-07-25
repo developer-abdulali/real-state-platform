@@ -1,9 +1,9 @@
 import { useEffect, useState, useCallback } from "react";
 import axios from "axios";
-import { landingPageStyles as styles } from "../assets/dummyStyles";
-import PropertyCard from "./property-card";
-import { useAuthContext } from "../context/authContext";
-import { BACKEND_API_URL } from "../config";
+import { landingPageStyles as styles } from "../../assets/dummyStyles";
+import PropertyCard from "../property/property-card";
+import { useAuthContext } from "../../context/authContext";
+import { BACKEND_API_URL } from "../../config";
 import { useNavigate } from "react-router-dom";
 
 const FeatureCollection = () => {

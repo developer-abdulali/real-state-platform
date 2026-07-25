@@ -1,5 +1,5 @@
 import { HiLightningBolt, HiShieldCheck, HiVideoCamera } from "react-icons/hi";
-import { landingPageStyles as styles } from "../assets/dummyStyles";
+import { landingPageStyles as styles } from "../../assets/dummyStyles";
 
 const HowItWorks = () => {
   return (

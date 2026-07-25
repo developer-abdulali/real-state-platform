@@ -4,7 +4,7 @@ import {
   HiShieldCheck,
   HiVideoCamera,
 } from "react-icons/hi";
-import { landingPageStyles as styles } from "../assets/dummyStyles";
+import { landingPageStyles as styles } from "../../assets/dummyStyles";
 
 const FeaturesSection = () => {
   const features = [

@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { navbarStyles as styles } from "../assets/dummyStyles";
-import Logo from "./logo";
-import { useAuthContext } from "../context/authContext";
+import { navbarStyles as styles } from "../../assets/dummyStyles";
+import Logo from "../common/logo";
+import { useAuthContext } from "../../context/authContext";
 import { Link, NavLink } from "react-router-dom";
 import { HiMenuAlt3, HiX } from "react-icons/hi";
 

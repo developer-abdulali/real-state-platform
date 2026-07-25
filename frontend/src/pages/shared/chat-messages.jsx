@@ -5,7 +5,7 @@ import { useChatContext } from "../../context/chatContext";
 import { useEffect, useRef, useState } from "react";
 import axios from "axios";
 import { BACKEND_API_URL } from "../../config";
-import Navbar from "../../components/navbar";
+import Navbar from "../../components/navigation/navbar";
 import {
   HiChevronLeft,
   HiOutlineChatAlt2,

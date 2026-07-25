@@ -4,7 +4,7 @@ import { useAuthContext } from "../../context/authContext";
 import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
 import { BACKEND_API_URL } from "../../config";
-import Navbar from "../../components/navbar";
+import Navbar from "../../components/navigation/navbar";
 import {
   HiCalendar,
   HiChatAlt2,

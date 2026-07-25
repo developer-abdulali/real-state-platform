@@ -4,7 +4,7 @@ import {
   HiOutlineOfficeBuilding,
 } from "react-icons/hi";
 import { useNavigate } from "react-router-dom";
-import { landingPageStyles as styles } from "../assets/dummyStyles";
+import { landingPageStyles as styles } from "../../assets/dummyStyles";
 
 const CategorySection = () => {
   const navigate = useNavigate();

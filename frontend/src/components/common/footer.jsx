@@ -1,4 +1,4 @@
-import { landingPageStyles as styles } from "../assets/dummyStyles";
+import { landingPageStyles as styles } from "../../assets/dummyStyles";
 
 import {
   FaFacebookF,

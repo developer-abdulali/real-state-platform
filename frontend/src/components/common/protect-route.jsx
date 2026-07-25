@@ -1,4 +1,4 @@
-import { useAuthContext } from "../context/authContext";
+import { useAuthContext } from "../../context/authContext";
 import { Navigate, Outlet } from "react-router-dom";
 
 const ProtectRoute = ({ allowedRoles }) => {
