@@ -2,6 +2,7 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { propertyDetailsStyles as styles } from "../../assets/dummyStyles";
 import Navbar from "../../components/navigation/navbar";
 import { useAuthContext } from "../../context/authContext";
+import { useChatContext } from "../../context/chatContext";
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { BACKEND_API_URL } from "../../config";
@@ -25,6 +26,7 @@ import PropertyCard from "../../components/property/property-card";
 const PropertyDetails = () => {
   const { id } = useParams();
   const { user, token } = useAuthContext();
+  const { sendMsg } = useChatContext();
   const navigate = useNavigate();
   const [property, setProperty] = useState(null);
   const [similarProperties, setSimilarProperties] = useState([]);
@@ -113,16 +115,29 @@ const PropertyDetails = () => {
       );
 
       const chat = res.data;
+      const initialText = `Interested in property "${property.title}"`;
 
-      await axios.post(
+      const sendRes = await axios.post(
         `${BACKEND_API_URL}/chat/send`,
         {
           chatId: chat._id,
-          text: `(Context: Interested in property "${property.title}")`,
+          text: initialText,
           image: property.images[0],
         },
         { headers: { Authorization: `Bearer ${token}` } },
       );
+
+      if (sendRes.data?.newMessage) {
+        sendMsg(
+          chat._id,
+          initialText,
+          sendRes.data.newMessage._id,
+          sendRes.data.newMessage.createdAt,
+          property.images[0],
+          property.seller._id,
+        );
+      }
+
       navigate("/chat-messages", { state: { chat } });
     } catch (err) {
       console.error("Error starting chat", err);

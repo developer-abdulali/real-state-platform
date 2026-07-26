@@ -35,11 +35,15 @@ const VerifyEmail = () => {
         setSuccess("Email verified successfully! Redirect to login");
         setTimeout(() => navigate("/login"), 2000);
       }
+
+      // Reset form inputs
+      setCode("");
+      setEmail(emailFromState ? emailFromState : "");
     } catch (err) {
       console.error("Verification failed, Please try again", err);
       setError(err.response?.data?.message);
     } finally {
-      isLoading(false);
+      setIsLoading(false);
     }
   };
 
@@ -65,7 +69,7 @@ const VerifyEmail = () => {
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="name@xyz.com"
+                  placeholder="john@example.com"
                   required
                   className={styles.input}
                 />
@@ -77,7 +81,7 @@ const VerifyEmail = () => {
               <input
                 type="text"
                 maxLength="6"
-                placeholder="123123"
+                placeholder="XXXXXX"
                 value={code}
                 onChange={(e) => setCode(e.target.value)}
                 required

@@ -184,9 +184,11 @@ const EditProperty = () => {
           )}
 
           <div className={styles.section}>
-            <div className={styles.sectionHeader}></div>
-            <div className={styles.sectionIndicator}></div>
-            <h3 className={styles.sectionTitle}>Content & Description</h3>
+
+            <div className={styles.sectionHeader}>
+              <div className={styles.sectionIndicator}></div>
+              <h3 className={styles.sectionTitle}>Content & Description</h3>
+            </div>
 
             <div className={styles.sectionContent}>
               <div>

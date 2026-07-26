@@ -62,18 +62,34 @@ const server = http.createServer(app);
 // Socket io setup
 const io = new Server(server, {
   cors: {
-    origin: allowedOrigins,
+    origin: "*",
     methods: ["GET", "POST"],
   },
 });
 
 io.on("connection", (socket) => {
+  socket.on("joinUser", (userId) => {
+    if (userId) {
+      socket.join(String(userId));
+    }
+  });
+
   socket.on("joinChat", (chatId) => {
-    socket.join(chatId);
+    if (chatId) {
+      socket.join(String(chatId));
+    }
   });
 
   socket.on("sendMessage", (data) => {
-    socket.broadcast.to(data.chatId).emit("receiveMessage", data);
+    if (data && data.chatId) {
+      // Emit to everyone in the chat room
+      io.to(String(data.chatId)).emit("receiveMessage", data);
+
+      // Also emit to the recipient's user room if provided
+      if (data.recipientId) {
+        io.to(String(data.recipientId)).emit("receiveMessage", data);
+      }
+    }
   });
 
   socket.on("disconnect", () => {});

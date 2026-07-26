@@ -67,16 +67,16 @@ const Footer = () => {
             <h4 className={styles.footerHeading}>Support</h4>
             <ul className={styles.footerLinks}>
               <li className={styles.contactInfo}>
-                <HiMail className="text-primary text-xl" /> contact@reestate.com
+                <HiMail className="text-primary text-xl" /> contact@realestate.com
               </li>
               <li className={styles.contactInfo}>
-                <HiPhone className="text-primary text-xl" /> +91 1234567890
+                <HiPhone className="text-primary text-xl" /> +92 333 XXXXXXX
               </li>
               <li className={styles.contactInfoStart}>
                 <HiLocationMarker
                   className={`text-primary ${styles.contactIcon}`}
                 />
-                123 Business Hub, India
+                G11 Islamabad, Pakistan
               </li>
             </ul>
           </div>

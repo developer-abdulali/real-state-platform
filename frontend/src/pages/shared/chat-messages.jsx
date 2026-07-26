@@ -28,13 +28,13 @@ const ChatMessages = () => {
 
   // Scroll to bottom
   const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behaviour: "smooth" });
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   };
 
   // Get the partner
   const getChatPartner = (chat) => {
     if (!chat?.buyer?._id || !chat?.seller?._id) return null;
-    return user._id === chat.buyer._id ? chat.seller : chat.buyer;
+    return String(user._id) === String(chat.buyer._id) ? chat.seller : chat.buyer;
   };
 
   // Send message
@@ -63,7 +63,15 @@ const ChatMessages = () => {
               : c,
           ),
         );
-        sendMsg(activeChat._id, textToSend, newMsg._id, newMsg.createdAt);
+        const partner = getChatPartner(activeChat);
+        sendMsg(
+          activeChat._id,
+          textToSend,
+          newMsg._id,
+          newMsg.createdAt,
+          newMsg.image,
+          partner?._id,
+        );
       }
 
       scrollToBottom();
@@ -96,7 +104,7 @@ const ChatMessages = () => {
   };
 
   // Delete chat conversation
-  const deleteChatConversaion = async (e, chatId) => {
+  const deleteChatConversation = async (e, chatId) => {
     e.stopPropagation();
 
     if (!window.confirm("Are you sure you want to delete this conversation?")) {
@@ -143,7 +151,7 @@ const ChatMessages = () => {
   }, [user, location.state]);
 
   useEffect(() => {
-    if (activeChat) {
+    if (activeChat?._id) {
       const fetchMessages = async () => {
         try {
           const res = await axios.get(
@@ -157,17 +165,24 @@ const ChatMessages = () => {
           scrollToBottom();
         } catch (err) {
           console.error("Error fetching messages:", err);
-          alert("Error fetching messages");
+          if (err.response?.status === 404) {
+            setActiveChat(null);
+            setConversation((prev) =>
+              prev.filter((c) => c._id !== activeChat._id),
+            );
+          } else {
+            alert("Error fetching messages");
+          }
         }
       };
       fetchMessages();
     }
-  }, [activeChat]);
+  }, [activeChat?._id]);
 
   // Updating the chat when new message is received
   useEffect(() => {
     if (socket) {
-      socket.on("receiveMessage", (data) => {
+      const handleReceiveMessage = (data) => {
         if (activeChat && data.chatId === activeChat._id) {
           setMessages((prev) => {
             if (prev.some((m) => m._id === data._id)) return prev;
@@ -175,18 +190,33 @@ const ChatMessages = () => {
           });
         }
 
-        setConversation((prev) =>
-          prev.map((c) =>
-            c._id === data.chatId
-              ? { ...c, messages: [...c.messages, data] }
-              : c,
-          ),
-        );
-      });
-    }
+        setConversation((prev) => {
+          const exists = prev.some((c) => c._id === data.chatId);
+          if (exists) {
+            return prev.map((c) =>
+              c._id === data.chatId
+                ? { ...c, messages: [...(c.messages || []), data] }
+                : c,
+            );
+          } else {
+            axios
+              .get(`${BACKEND_API_URL}/chat/user`, {
+                headers: { Authorization: `Bearer ${token}` },
+              })
+              .then((res) => setConversation(res.data))
+              .catch((err) => console.error("Error updating conversations", err));
+            return prev;
+          }
+        });
+      };
 
-    return () => socket?.off("receiveMessage");
-  }, [socket, activeChat]);
+      socket.on("receiveMessage", handleReceiveMessage);
+
+      return () => {
+        socket.off("receiveMessage", handleReceiveMessage);
+      };
+    }
+  }, [socket, activeChat, token]);
 
   useEffect(() => {
     scrollToBottom();
@@ -212,7 +242,7 @@ const ChatMessages = () => {
     >
       {user.role !== "seller" && <Navbar />}
 
-      <div className={styles.chatWrapper}>
+      <div className={`lg:${styles.chatWrapper}`}>
         <div
           className={`${styles.sidebar} ${activeChat ? styles.sidebarHidden : ""}`}
         >
@@ -224,7 +254,7 @@ const ChatMessages = () => {
             {conversation.length === 0 ? (
               <div className={styles.emptyConversations}>
                 <HiOutlineChatAlt2 className={styles.emptyIcon} />
-                <p>No conversaion yet.</p>
+                <p>No conversation yet.</p>
               </div>
             ) : (
               conversation?.map((chat, i) => {
@@ -256,7 +286,7 @@ const ChatMessages = () => {
                     </div>
 
                     <button
-                      onClick={(e) => deleteChatConversaion(e, chat._id)}
+                      onClick={(e) => deleteChatConversation(e, chat._id)}
                       className={styles.deleteChatButton}
                       title="Delete Conversation"
                     >
@@ -303,7 +333,7 @@ const ChatMessages = () => {
                 {messages.map((msg, idx) => (
                   <div
                     key={idx}
-                    className={`${styles.messageBubble} ${(msg.sender?._id || msg.sender) === user._id ? styles.messageOwn : styles.messageOther}`}
+                    className={`${styles.messageBubble} ${String(msg.sender?._id || msg.sender) === String(user._id) ? styles.messageOwn : styles.messageOther}`}
                   >
                     <div className={styles.messageContent}>
                       {msg.image && (
@@ -316,7 +346,7 @@ const ChatMessages = () => {
                         </div>
                       )}
                       <div className={styles.messageText}>{msg.text}</div>
-                      {(msg.sender?._id || msg.sender) === user._id && (
+                      {String(msg.sender?._id || msg.sender) === String(user._id) && (
                         <button
                           className={styles.deleteMessageButton}
                           onClick={() =>
@@ -355,8 +385,8 @@ const ChatMessages = () => {
           ) : (
             <div className={styles.noChatSelected}>
               <HiOutlineChatAlt2 className={styles.noChatIcon} />
-              <h3 className={styles.noChatTitle}>Your Messages</h3>
-              <p>Select a conversation to start chatting</p>
+              <h3 className={styles.noChatTitle}>No Property Chats Yet</h3>
+
             </div>
           )}
         </div>

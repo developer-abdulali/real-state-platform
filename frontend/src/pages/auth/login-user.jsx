@@ -38,6 +38,15 @@ const LoginUser = () => {
     const res = await loginUser(formData.email, formData.password);
 
     if (res.success) {
+      setFormData({
+        name: "",
+        email: "",
+        password: "",
+        role: "buyer",
+      });
+
+      setShowPassword(false);
+
       const storedUser = JSON.parse(
         localStorage.getItem("user") || sessionStorage.getItem("user"),
       );
@@ -74,7 +83,7 @@ const LoginUser = () => {
               <input
                 type="email"
                 name="email"
-                placeholder="name@xyz.com"
+                placeholder="john@example.com"
                 value={formData.email}
                 onChange={handleChange}
                 required

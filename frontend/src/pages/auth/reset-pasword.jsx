@@ -1,10 +1,11 @@
 import { useState } from "react";
-import { resetPasswordStyles as styles } from "../../assets/dummyStyles";
-import Navbar from "../../components/navigation/navbar";
-import axios from "axios";
-import { BACKEND_API_URL } from "../../config";
 import { Link, useNavigate, useParams } from "react-router-dom";
+import axios from "axios";
 import { HiEye, HiEyeOff } from "react-icons/hi";
+
+import Navbar from "../../components/navigation/navbar";
+import { resetPasswordStyles as styles } from "../../assets/dummyStyles";
+import { BACKEND_API_URL } from "../../config";
 
 const ResetPassword = () => {
   const { token } = useParams();
@@ -12,40 +13,55 @@ const ResetPassword = () => {
 
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
-  const [showPassword, setShowPassword] = useState("");
-  const [showConfirmPassword, setShowConfirmPassword] = useState("");
+
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   const [error, setError] = useState("");
-  const [isLoading, setIsLoading] = useState(false);
   const [success, setSuccess] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+
+  const resetForm = () => {
+    setPassword("");
+    setConfirmPassword("");
+    setShowPassword(false);
+    setShowConfirmPassword(false);
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
 
+    setError("");
+    setSuccess("");
+
     if (password !== confirmPassword) {
-      return setError("Passwords not matched");
+      setError("Passwords do not match.");
+      return;
     }
 
     setIsLoading(true);
-    setError("");
-    setSuccess("");
 
     try {
       const res = await axios.post(
         `${BACKEND_API_URL}/auth/reset-password/${token}`,
         { password },
       );
+
       if (res.data.success) {
         setSuccess(
           "Password has been reset successfully! Redirecting to login...",
         );
-        setTimeout(() => navigate("/login"), 2000);
+
+        resetForm();
+
+        setTimeout(() => {
+          navigate("/login");
+        }, 2000);
       }
-      setPassword("");
-      setConfirmPassword("");
     } catch (err) {
       setError(
-        err.response?.data?.message || "Password reset failed. Invalid token",
+        err.response?.data?.message ||
+          "Password reset failed. Invalid or expired token.",
       );
     } finally {
       setIsLoading(false);
@@ -59,45 +75,50 @@ const ResetPassword = () => {
       <div className={styles.centerWrapper}>
         <div className={styles.formCard}>
           <h2 className={styles.title}>Reset Password</h2>
+
           <p className={styles.subtitle}>
-            Create a new password for your account
+            Create a new password for your account.
           </p>
 
           {error && <div className={styles.errorMessage}>{error}</div>}
           {success && <div className={styles.successMessage}>{success}</div>}
 
-          <form className={styles.form} onSubmit={handleSubmit}>
-            {/* Password */}
+          <form
+            className={styles.form}
+            onSubmit={handleSubmit}
+            autoComplete="off"
+          >
+            {/* New Password */}
             <div>
               <label className={styles.label}>New Password</label>
+
               <div style={{ position: "relative" }}>
                 <input
                   type={showPassword ? "text" : "password"}
-                  name="email"
-                  placeholder="********"
-                  maxLength={8}
+                  placeholder="Enter new password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  required
                   className={styles.input}
-                  style={{ paddingRight: "40px" }}
+                  style={{ paddingRight: "45px" }}
+                  autoComplete="new-password"
+                  minLength={8}
+                  required
                 />
 
                 <button
                   type="button"
-                  onClick={() => setShowPassword(!showPassword)}
+                  onClick={() => setShowPassword((prev) => !prev)}
                   style={{
                     position: "absolute",
                     right: "12px",
                     top: "50%",
                     transform: "translateY(-50%)",
-                    background: "none",
                     border: "none",
+                    background: "transparent",
                     cursor: "pointer",
                     color: "#6b7280",
                     display: "flex",
                     alignItems: "center",
-                    padding: 0,
                   }}
                 >
                   {showPassword ? <HiEyeOff size={20} /> : <HiEye size={20} />}
@@ -105,58 +126,61 @@ const ResetPassword = () => {
               </div>
             </div>
 
-            {/* Confirm password */}
+            {/* Confirm Password */}
             <div>
-              <label className={styles.label}>Confirm New Password</label>
+              <label className={styles.label}>Confirm Password</label>
+
               <div style={{ position: "relative" }}>
                 <input
                   type={showConfirmPassword ? "text" : "password"}
-                  name="email"
-                  placeholder="********"
-                  maxLength={8}
+                  placeholder="Confirm new password"
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
-                  required
                   className={styles.input}
-                  style={{ paddingRight: "40px" }}
+                  style={{ paddingRight: "45px" }}
+                  autoComplete="new-password"
+                  minLength={8}
+                  required
                 />
 
                 <button
                   type="button"
-                  onClick={() => setShowPassword(!showPassword)}
+                  onClick={() => setShowConfirmPassword((prev) => !prev)}
                   style={{
                     position: "absolute",
                     right: "12px",
                     top: "50%",
                     transform: "translateY(-50%)",
-                    background: "none",
                     border: "none",
+                    background: "transparent",
                     cursor: "pointer",
                     color: "#6b7280",
                     display: "flex",
                     alignItems: "center",
-                    padding: 0,
                   }}
                 >
-                  {showPassword ? <HiEyeOff size={20} /> : <HiEye size={20} />}
+                  {showConfirmPassword ? (
+                    <HiEyeOff size={20} />
+                  ) : (
+                    <HiEye size={20} />
+                  )}
                 </button>
               </div>
             </div>
 
-            {/* Submit button */}
             <button
               type="submit"
               disabled={isLoading}
               className={styles.submitButton}
             >
-              {isLoading ? "Reseting..." : "Reset"}
+              {isLoading ? "Resetting..." : "Reset Password"}
             </button>
           </form>
 
           <p className={styles.footerText}>
-            Remembered your password?{" "}
+            Remember your password?{" "}
             <Link to="/login" className={styles.loginLink}>
-              Back to login
+              Back to Login
             </Link>
           </p>
         </div>

@@ -9,7 +9,7 @@ import {
 import { propertiesStyles as styles } from "../../assets/dummyStyles";
 import Navbar from "../../components/navigation/navbar";
 import { useAuthContext } from "../../context/authContext";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import axios from "axios";
 import { BACKEND_API_URL } from "../../config";
@@ -29,15 +29,45 @@ const Properties = () => {
 
   const [showMobileFilters, setShowMobileFilters] = useState(false);
 
-  const [filters, setFilters] = useState({
-    city: "",
-    propertyType: [],
-    bhk: "",
-    maxPrice: 100000000,
-    amenities: [],
-    furnishing: [],
-    sort: "latest",
-  });
+  const getFiltersFromParams = (search) => {
+    const params = new URLSearchParams(search);
+    const typeParam = params.get("propertyType") || params.get("type");
+    let propertyType = [];
+    if (typeParam) {
+      propertyType = typeParam
+        .split(",")
+        .map((t) => t.trim())
+        .filter(Boolean)
+        .map((t) => {
+          if (t === "apartment") return "flat";
+          if (t === "house") return "villa";
+          return t;
+        });
+    }
+
+    return {
+      city: params.get("city") || "",
+      propertyType: Array.from(new Set(propertyType)),
+      bhk: params.get("bhk") || "",
+      maxPrice: params.get("maxPrice") ? Number(params.get("maxPrice")) : 100000000,
+      amenities: params.get("amenities") ? params.get("amenities").split(",").filter(Boolean) : [],
+      furnishing: params.get("furnishing") ? params.get("furnishing").split(",").filter(Boolean) : [],
+      sort: params.get("sort") || "latest",
+    };
+  };
+
+  const [filters, setFilters] = useState(() =>
+    getFiltersFromParams(location.search),
+  );
+
+  const hasActiveFilters =
+    filters.city !== "" ||
+    filters.propertyType.length > 0 ||
+    filters.bhk !== "" ||
+    filters.maxPrice < 100000000 ||
+    filters.amenities.length > 0 ||
+    filters.furnishing.length > 0 ||
+    filters.sort !== "latest";
 
   const propertyTypes = [
     { label: "Flat/Apartment", value: "flat" },
@@ -46,7 +76,7 @@ const Properties = () => {
     { label: "Commercial", value: "commercial" },
   ];
 
-  const fetchWishlist = async () => {
+  const fetchWishlist = useCallback(async () => {
     try {
       const res = await axios.get(`${BACKEND_API_URL}/wishlist`, {
         headers: {
@@ -62,7 +92,7 @@ const Properties = () => {
     } catch (err) {
       console.error("Failed to fetch wishlist:", err);
     }
-  };
+  }, [token]);
 
   const handleToggleWishlist = async (propertyId) => {
     try {
@@ -94,7 +124,7 @@ const Properties = () => {
       setLoading(true);
       const params = new URLSearchParams();
       if (currentFilters.city) params.append("city", currentFilters.city);
-      if (currentFilters.propertyType.length > 0)
+      if (currentFilters.propertyType && currentFilters.propertyType.length > 0)
         params.append("propertyType", currentFilters.propertyType.join(","));
       if (currentFilters.bhk) params.append("bhk", currentFilters.bhk);
       if (currentFilters.maxPrice)
@@ -117,11 +147,30 @@ const Properties = () => {
 
   const fetchTimer = useRef(null);
 
+  const updateUrlAndFetch = (updatedFilters) => {
+    const params = new URLSearchParams();
+    if (updatedFilters.city) params.append("city", updatedFilters.city);
+    if (updatedFilters.propertyType && updatedFilters.propertyType.length > 0)
+      params.append("propertyType", updatedFilters.propertyType.join(","));
+    if (updatedFilters.bhk) params.append("bhk", updatedFilters.bhk);
+    if (updatedFilters.maxPrice && updatedFilters.maxPrice < 100000000)
+      params.append("maxPrice", updatedFilters.maxPrice);
+    if (updatedFilters.furnishing && updatedFilters.furnishing.length > 0)
+      params.append("furnishing", updatedFilters.furnishing.join(","));
+    if (updatedFilters.sort && updatedFilters.sort !== "latest")
+      params.append("sort", updatedFilters.sort);
+
+    const queryString = params.toString();
+    navigate(queryString ? `/properties?${queryString}` : "/properties", {
+      replace: true,
+    });
+  };
+
   // For filter fetching timer
   const debouncedFetch = (updatedFilters) => {
     if (fetchTimer.current) clearTimeout(fetchTimer.current);
     fetchTimer.current = setTimeout(() => {
-      fetchProperties(updatedFilters);
+      updateUrlAndFetch(updatedFilters);
     }, 500);
   };
 
@@ -135,7 +184,7 @@ const Properties = () => {
     }
     const updatedFilters = { ...filters, [category]: current };
     setFilters(updatedFilters);
-    fetchProperties(updatedFilters);
+    updateUrlAndFetch(updatedFilters);
   };
 
   const handlePriceChange = (e) => {
@@ -151,20 +200,15 @@ const Properties = () => {
       bhk: filters.bhk === value ? "" : value,
     };
     setFilters(updatedFilters);
-    fetchProperties(updatedFilters);
+    updateUrlAndFetch(updatedFilters);
   };
 
   const handleSortChange = (e) => {
     const newSort = e.target.value;
     const updatedFilters = { ...filters, sort: newSort };
     setFilters(updatedFilters);
-    fetchProperties(updatedFilters);
+    updateUrlAndFetch(updatedFilters);
   };
-
-  // const applyFilters = () => {
-  //   if (fetchTimer.current) clearTimeout(fetchTimer.current);
-  //   fetchProperties(filters);
-  // };
 
   const resetFilters = () => {
     if (fetchTimer.current) clearTimeout(fetchTimer.current);
@@ -178,7 +222,7 @@ const Properties = () => {
       sort: "latest",
     };
     setFilters(reset);
-    navigate("/properties");
+    navigate("/properties", { replace: true });
     fetchProperties(reset);
   };
 
@@ -191,20 +235,9 @@ const Properties = () => {
   ];
 
   useEffect(() => {
-    const queryParams = new URLSearchParams(location.search);
-    const city = queryParams.get("city") || "";
-    const type = queryParams.get("type") || "";
-    const bhk = queryParams.get("bhk") || "";
-
-    const initialFilters = {
-      ...filters,
-      city,
-      propertyType: type ? [type] : [],
-      bhk,
-    };
-
-    setFilters(initialFilters);
-    fetchProperties(initialFilters);
+    const paramsFilters = getFiltersFromParams(location.search);
+    setFilters(paramsFilters);
+    fetchProperties(paramsFilters);
 
     if (user) fetchWishlist();
   }, [user, location.search]);
@@ -232,12 +265,13 @@ const Properties = () => {
                 <HiFilter className={styles.sidebarTitleIcon} />
                 <h2 className={styles.sidebarTitle}>Filters</h2>
               </div>
-              
-              {/* Reset button */}
-              <div className={styles.sidebarHeaderActions}>
+
+              {hasActiveFilters && (
                 <button className={styles.resetButton} onClick={resetFilters}>
                   Reset
                 </button>
+              )}
+              <div className={styles.sidebarHeaderActions}>
                 <button
                   className={styles.resetButton}
                   onClick={() => setShowMobileFilters(false)}
@@ -358,7 +392,14 @@ const Properties = () => {
                 <span className={styles.resultCount}>
                   Showing{" "}
                   <strong className={styles.resultCountStrong}>
-                    {loading ? "..." : properties.length} properties
+                    {loading ? (
+                      <span className="inline-flex items-center gap-1.5 text-primary">
+                        <span className="loader w-3.5 h-3.5 border-2 border-primary-light border-b-primary rounded-full animate-spin inline-block"></span>
+                        Loading...
+                      </span>
+                    ) : (
+                      `${properties.length} properties`
+                    )}
                   </strong>
                 </span>
               </div>
@@ -399,7 +440,26 @@ const Properties = () => {
             {loading ? (
               <div className={styles.skeletonGrid}>
                 {[1, 2, 3, 4, 5, 6].map((i) => (
-                  <div key={i} className={styles.skeletonCard}></div>
+                  <div key={i} className={styles.skeletonCard}>
+                    <div className="h-[220px] bg-slate-200 w-full relative">
+                      <div className="absolute top-4 left-4 h-6 w-20 bg-slate-300 rounded-full"></div>
+                      <div className="absolute bottom-3 left-4 h-7 w-32 bg-slate-300 rounded-lg"></div>
+                    </div>
+                    <div className="p-5 flex flex-col flex-1 justify-between gap-3">
+                      <div className="flex justify-between items-center">
+                        <div className="h-4 w-24 bg-slate-200 rounded"></div>
+                        <div className="h-4 w-12 bg-slate-200 rounded"></div>
+                      </div>
+                      <div className="h-5 w-3/4 bg-slate-200 rounded"></div>
+                      <div className="h-4 w-1/2 bg-slate-200 rounded"></div>
+                      <div className="grid grid-cols-3 gap-2 py-3 border-t border-slate-100 mt-auto">
+                        <div className="h-8 bg-slate-100 rounded"></div>
+                        <div className="h-8 bg-slate-100 rounded"></div>
+                        <div className="h-8 bg-slate-100 rounded"></div>
+                      </div>
+                      <div className="h-10 bg-slate-200 rounded-xl w-full mt-2"></div>
+                    </div>
+                  </div>
                 ))}
               </div>
             ) : error ? (

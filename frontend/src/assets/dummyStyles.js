@@ -933,7 +933,7 @@ export const propertiesStyles = {
   sidebarTitleWrapper: "flex items-center gap-2",
   sidebarTitleIcon: "text-primary",
   sidebarTitle: "text-xl font-bold m-0",
-  sidebarHeaderActions: "flex gap-4 items-center",
+  sidebarHeaderActions: "flex gap-4 items-center lg:hidden",
   resetButton:
     "bg-transparent border-none text-primary text-sm font-semibold cursor-pointer",
   closeMobileFilters:
@@ -980,8 +980,9 @@ export const propertiesStyles = {
     "py-2 px-4 bg-white border border-[#e2e8f0] rounded-xl text-sm font-semibold cursor-pointer outline-none text-text-main appearance-auto",
 
   // Skeleton loading
-  skeletonGrid: "grid grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-6",
-  skeletonCard: "skeleton h-[400px] rounded-[1.25rem]",
+  skeletonGrid: "grid grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-6 w-full",
+  skeletonCard:
+    "bg-white rounded-[1.25rem] border border-[#e2e8f0] overflow-hidden shadow-sm animate-pulse flex flex-col h-[420px]",
 
   // Error state
   errorContainer: "p-16 text-center bg-white rounded-[1.5rem]",

@@ -32,7 +32,7 @@ const HeroSection = () => {
         <h1 className={styles.heroTitle}>
           Explore{" "}
           <span className={styles.textGradient}>Premium Properties</span> Across
-          Pakistan.
+          Pakistan
         </h1>
         <p className={styles.heroSubtitle}>
           Browse verified homes, apartments, villas, and commercial properties

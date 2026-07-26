@@ -23,11 +23,13 @@ const ForgotPassword = () => {
       });
       if (res.data.success) {
         setSuccess("Password reset link has been sent to your email");
+        setEmail(""); // Reset input
       }
       setEmail("");
     } catch (err) {
       setError(
-        err.data.message || "Could not sent reset link. Please try again",
+        err.response?.data?.message ||
+          "Could not send reset link. Please try again.",
       );
     } finally {
       setIsLoading(false);
@@ -54,7 +56,7 @@ const ForgotPassword = () => {
               <input
                 type="email"
                 name="email"
-                placeholder="name@xyz.com"
+                placeholder="john@example.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required

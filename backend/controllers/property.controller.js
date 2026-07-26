@@ -170,7 +170,16 @@ export const getAllProperties = async (req, res) => {
     if (pincode) query.pincode = pincode;
 
     if (propertyType) {
-      query.propertyType = { $in: propertyType.toLowerCase().split(",") };
+      const typeArray = propertyType.toLowerCase().split(",").map((t) => t.trim());
+      const expandedTypes = new Set();
+      typeArray.forEach((t) => {
+        expandedTypes.add(t);
+        if (t === "flat") expandedTypes.add("apartment");
+        if (t === "apartment") expandedTypes.add("flat");
+        if (t === "villa") expandedTypes.add("house");
+        if (t === "house") expandedTypes.add("villa");
+      });
+      query.propertyType = { $in: Array.from(expandedTypes) };
     }
     if (bhk) {
       if (bhk === "5+") {

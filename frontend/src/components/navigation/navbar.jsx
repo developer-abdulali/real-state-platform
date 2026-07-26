@@ -12,10 +12,9 @@ const Navbar = () => {
   const toggleMenu = () => setIsOpen(!isOpen);
 
   const navLinkClass = ({ isActive }) =>
-    `px-4 py-2 rounded-full font-medium transition-all duration-200 ${
-      isActive
-        ? "bg-primary text-white shadow-md"
-        : "text-gray-700 hover:bg-emerald-50 hover:text-emerald-600"
+    `px-4 py-2 rounded-full font-medium transition-all duration-200 ${isActive
+      ? "bg-primary text-white shadow-md"
+      : "text-gray-700 hover:bg-emerald-50 hover:text-emerald-600"
     }`;
 
   const navLinks = (
@@ -28,7 +27,7 @@ const Navbar = () => {
             className={navLinkClass}
             onClick={() => setIsOpen(false)}
           >
-            Browse Properties
+            Properties
           </NavLink>
 
           <NavLink
@@ -66,7 +65,7 @@ const Navbar = () => {
             className={navLinkClass}
             onClick={() => setIsOpen(false)}
           >
-            Property
+            Properties
           </NavLink>
 
           <NavLink

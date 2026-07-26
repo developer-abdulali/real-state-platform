@@ -3,7 +3,10 @@ import { Navigate, Outlet, Route, Routes } from "react-router-dom";
 
 import AdminLayout from "./components/admin/admin-layout";
 import { ProtectRoute, PublicRoute } from "./components/common/protect-route";
-import { ScrollToTop, ScrollToTopButton } from "./components/common/scroll-to-top";
+import {
+  ScrollToTop,
+  ScrollToTopButton,
+} from "./components/common/scroll-to-top";
 import SellerLayout from "./components/seller/seller-layout";
 
 import { useAuthContext } from "./context/authContext";
@@ -39,9 +42,7 @@ import Wishlist from "./pages/buyer/wishlist";
 const SellerLayoutWrapper = () => {
   const { user } = useAuthContext();
 
-  if (user?.role === "seller") {
-    return <SellerLayout />;
-  }
+  if (user?.role === "seller") return <SellerLayout />;
 
   return <Outlet />;
 };
@@ -116,7 +117,6 @@ const App = () => {
         </Route>
 
         <Route path="*" element={<Navigate to="/" replace />} />
-        {/* <Router path="*" element={<Navigate to="/" replace />} /> */}
       </Routes>
     </div>
   );

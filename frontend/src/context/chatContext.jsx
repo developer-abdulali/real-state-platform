@@ -24,9 +24,12 @@ export const ChatProvider = ({ children }) => {
 
   useEffect(() => {
     if (user) {
-      const newSocket = io(BACKEND_API_URL);
+      const socketUrl = BACKEND_API_URL.replace(/\/api\/?$/, "");
+      const newSocket = io(socketUrl);
 
       setSocket(newSocket);
+
+      newSocket.emit("joinUser", user._id);
 
       newSocket.on("receiveMessage", (data) => {
         if (activeChatRef.current?._id !== data.chatId) {
@@ -40,7 +43,7 @@ export const ChatProvider = ({ children }) => {
 
   // Join a chat
   const joinChat = (chatId) => {
-    if (socket) socket.emit("joinChat", chatId);
+    if (socket && chatId) socket.emit("joinChat", chatId);
   };
 
   const sendMsg = (
@@ -49,6 +52,7 @@ export const ChatProvider = ({ children }) => {
     messageId = null,
     createdAt = new Date(),
     image = null,
+    recipientId = null,
   ) => {
     if (socket && user) {
       const messageData = {
@@ -58,6 +62,7 @@ export const ChatProvider = ({ children }) => {
         image,
         createdAt,
         _id: messageId,
+        recipientId,
       };
       socket.emit("sendMessage", messageData);
       return messageData;

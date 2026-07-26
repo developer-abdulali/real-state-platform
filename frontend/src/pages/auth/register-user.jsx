@@ -51,6 +51,16 @@ const RegisterUser = () => {
           "Registration successful! Redirecting to email verification...",
         );
 
+        // Reset form
+        setFormData({
+          name: "",
+          email: "",
+          password: "",
+          role: "buyer",
+        });
+
+        setShowPassword(false);
+
         setTimeout(() => {
           navigate("/verify-email", {
             state: { email: formData.email },
