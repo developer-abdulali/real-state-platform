@@ -2,6 +2,7 @@ import { useEffect, useState, useCallback } from "react";
 import axios from "axios";
 import { landingPageStyles as styles } from "../../assets/dummyStyles";
 import PropertyCard from "../property/property-card";
+import PropertyCardSkeleton from "../property/property-card-skeleton";
 import { useAuthContext } from "../../context/authContext";
 import { BACKEND_API_URL } from "../../config";
 import { useNavigate } from "react-router-dom";
@@ -126,8 +127,10 @@ const FeatureCollection = () => {
         </div>
 
         {loading ? (
-          <div className={styles.loadingContainer}>
-            <div className={styles.loader}></div>
+          <div className={styles.propertiesGrid}>
+            {[1, 2, 3, 4, 5, 6].map((i) => (
+              <PropertyCardSkeleton key={i} />
+            ))}
           </div>
         ) : error ? (
           <div className={styles.errorContainer}>
