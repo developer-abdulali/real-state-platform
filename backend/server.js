@@ -25,7 +25,10 @@ connectDB();
 
 // Middlewares
 
-const allowedOrigins = ["http://localhost:5173"].filter(Boolean);
+const allowedOrigins = [
+  "http://localhost:5173",
+  "https://real-state-platform.vercel.app/",
+].filter(Boolean);
 
 app.use(
   cors({
