@@ -27,8 +27,8 @@ connectDB();
 
 const allowedOrigins = [
   "http://localhost:5173",
-  "https://real-state-platform.vercel.app/",
-].filter(Boolean);
+  "https://real-state-platform.vercel.app",
+];
 
 app.use(
   cors({
@@ -42,8 +42,6 @@ app.use(
     credentials: true,
   }),
 );
-
-app.use(cors());
 app.use(express.json());
 
 // Routes
