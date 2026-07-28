@@ -15,6 +15,7 @@ import {
   HiOutlineUserGroup,
   HiPlus,
 } from "react-icons/hi";
+import { LuRefreshCcw } from "react-icons/lu";
 import { Link } from "react-router-dom";
 import PropertyCard from "../../components/property/property-card";
 
@@ -32,6 +33,7 @@ const SellerDashboard = () => {
   const [properties, setProperties] = useState([]);
   const [inquiries, setInquiries] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
 
   const statCards = [
@@ -138,8 +140,7 @@ const SellerDashboard = () => {
         .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
     : [];
 
-  useEffect(() => {
-    const fetchDashboardData = async () => {
+  const fetchDashboardData = async () => {
       try {
         const [statsRes, propRes, inqRes] = await Promise.all([
           axios.get(`${BACKEND_API_URL}/property/seller/dashboard`, {
@@ -172,9 +173,11 @@ const SellerDashboard = () => {
         console.error("Failed to load seller dashboard stats:", err);
       } finally {
         setLoading(false);
+        setRefreshing(false);
       }
     };
 
+  useEffect(() => {
     fetchDashboardData();
   }, [token]);
 
@@ -196,6 +199,15 @@ const SellerDashboard = () => {
         </div>
 
         <div className={styles.headerActions}>
+          <button
+            onClick={() => {
+              setRefreshing(true);
+              fetchDashboardData();
+            }}
+            className={styles.exportButton}
+          >
+            <LuRefreshCcw size={20} className={refreshing ? "animate-spin" : ""} />
+          </button>
           <button onClick={handleExport} className={styles.exportButton}>
             <HiOutlineDownload size={20} /> Export
           </button>

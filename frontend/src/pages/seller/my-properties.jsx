@@ -10,6 +10,7 @@ import {
   HiOutlinePencilAlt,
   HiOutlineTrash,
 } from "react-icons/hi";
+import { LuRefreshCcw } from "react-icons/lu";
 import PropertyCard from "../../components/property/property-card";
 
 const MyProperties = () => {
@@ -17,6 +18,7 @@ const MyProperties = () => {
 
   const [properties, setProperties] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState(null);
 
   const deleteProperty = async (id) => {
@@ -68,8 +70,7 @@ const MyProperties = () => {
     return "sale";
   };
 
-  useEffect(() => {
-    const fetchMyProperties = async () => {
+  const fetchMyProperties = async () => {
       try {
         const res = await axios.get(`${BACKEND_API_URL}/property/my`, {
           headers: { Authorization: `Bearer ${token}` },
@@ -84,9 +85,11 @@ const MyProperties = () => {
         setError("Failed to load your properties.");
       } finally {
         setLoading(false);
+        setRefreshing(false);
       }
     };
 
+  useEffect(() => {
     fetchMyProperties();
   }, [token]);
 
@@ -108,9 +111,20 @@ const MyProperties = () => {
             </p>
           </div>
 
-          <Link to="/add-property" className={styles.addButton}>
-            Add New Listing
-          </Link>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => {
+                setRefreshing(true);
+                fetchMyProperties();
+              }}
+              className="p-2 rounded-lg hover:bg-gray-100 transition-colors"
+            >
+              <LuRefreshCcw size={20} className={refreshing ? "animate-spin" : ""} />
+            </button>
+            <Link to="/add-property" className={styles.addButton}>
+              Add New Listing
+            </Link>
+          </div>
         </div>
 
         <div className={styles.content}>

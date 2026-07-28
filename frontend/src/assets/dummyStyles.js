@@ -586,7 +586,8 @@ export const chatMessagesStyles = {
   // Main container
   chatContainer: "flex flex-col overflow-hidden",
   chatContainerSeller: "h-[calc(100vh-120px)]",
-  chatContainerNonSeller: "h-screen md:h-screen pt-32 max-lg:pt-28",
+  chatContainerNonSeller: "h-screen md:h-screen",
+  // chatContainerNonSeller: "h-screen md:h-screen pt-32 max-lg:pt-28",
 
   // Chat wrapper
   chatWrapper:
@@ -980,7 +981,8 @@ export const propertiesStyles = {
     "py-2 px-4 bg-white border border-[#e2e8f0] rounded-xl text-sm font-semibold cursor-pointer outline-none text-text-main appearance-auto",
 
   // Skeleton loading
-  skeletonGrid: "grid grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-6 w-full",
+  skeletonGrid:
+    "grid grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-6 w-full",
   skeletonCard:
     "bg-white rounded-[1.25rem] border border-[#e2e8f0] overflow-hidden shadow-sm animate-pulse flex flex-col h-[420px]",
 

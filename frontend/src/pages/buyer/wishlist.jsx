@@ -5,6 +5,7 @@ import { useAuthContext } from "../../context/authContext";
 import axios from "axios";
 import { BACKEND_API_URL } from "../../config";
 import { HiHeart, HiTrash } from "react-icons/hi";
+import { LuRefreshCcw } from "react-icons/lu";
 import { Link } from "react-router-dom";
 import PropertyCard from "../../components/property/property-card";
 
@@ -13,6 +14,7 @@ const Wishlist = () => {
 
   const [wishlistItems, setWishlistItems] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState("");
 
   const removeFromWishlist = async (propertyId) => {
@@ -42,8 +44,7 @@ const Wishlist = () => {
     }
   };
 
-  useEffect(() => {
-    const fetchWishlist = async () => {
+  const fetchWishlist = async () => {
       try {
         const res = await axios.get(`${BACKEND_API_URL}/wishlist`, {
           headers: { Authorization: `Bearer ${token}` },
@@ -55,9 +56,11 @@ const Wishlist = () => {
         setError("Failed to fetch wishlist items");
       } finally {
         setLoading(false);
+        setRefreshing(false);
       }
     };
 
+  useEffect(() => {
     fetchWishlist();
   }, [token]);
 
@@ -74,10 +77,23 @@ const Wishlist = () => {
 
       <main className={styles.mainContainer}>
         <div className={styles.headingWrapper}>
-          <h1 className={styles.heading}>Your Wishlist</h1>
-          <p className={styles.subheading}>
-            Properties you've saved for leter.
-          </p>
+          <div className="flex items-start justify-between">
+            <div>
+              <h1 className={styles.heading}>Your Wishlist</h1>
+              <p className={styles.subheading}>
+                Properties you've saved for leter.
+              </p>
+            </div>
+            <button
+              onClick={() => {
+                setRefreshing(true);
+                fetchWishlist();
+              }}
+              className="p-2 rounded-lg hover:bg-gray-100 transition-colors"
+            >
+              <LuRefreshCcw size={20} className={refreshing ? "animate-spin" : ""} />
+            </button>
+          </div>
         </div>
 
         {wishlistItems?.length === 0 ? (

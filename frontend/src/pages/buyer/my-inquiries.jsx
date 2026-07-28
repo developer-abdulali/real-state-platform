@@ -15,6 +15,7 @@ import {
   HiOutlineChatAlt2,
   HiUser,
 } from "react-icons/hi";
+import { LuRefreshCcw } from "react-icons/lu";
 
 const MyInquiries = () => {
   const { token, user } = useAuthContext();
@@ -24,6 +25,7 @@ const MyInquiries = () => {
 
   const [inquiries, setInquiries] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState("null");
 
   const markAsRead = async (id) => {
@@ -63,8 +65,7 @@ const MyInquiries = () => {
     }
   };
 
-  useEffect(() => {
-    const fetchInquiries = async () => {
+  const fetchInquiries = async () => {
       if (!user) return;
 
       try {
@@ -79,9 +80,11 @@ const MyInquiries = () => {
         setError(err.response?.data?.message || "Error fetching inquiries");
       } finally {
         setLoading(false);
+        setRefreshing(false);
       }
     };
 
+  useEffect(() => {
     fetchInquiries();
   }, [token, user]);
 
@@ -130,14 +133,27 @@ const MyInquiries = () => {
         className={`${styles.containerFadeIn} ${user?.roler !== "seller" ? styles.py12Pt12 : styles.pt0}`}
       >
         <div className={styles.mb12}>
-          <h1 className={styles.heading}>
-            {isSeller ? "Customer Inquiries" : "My Inquiries"}
-          </h1>
-          <p className={styles.textMuted}>
-            {isSeller
-              ? "Review and respond to interest in your properties"
-              : "Track the status of your property inquiries."}
-          </p>
+          <div className="flex items-start justify-between">
+            <div>
+              <h1 className={styles.heading}>
+                {isSeller ? "Customer Inquiries" : "My Inquiries"}
+              </h1>
+              <p className={styles.textMuted}>
+                {isSeller
+                  ? "Review and respond to interest in your properties"
+                  : "Track the status of your property inquiries."}
+              </p>
+            </div>
+            <button
+              onClick={() => {
+                setRefreshing(true);
+                fetchInquiries();
+              }}
+              className="p-2 rounded-lg hover:bg-gray-100 transition-colors"
+            >
+              <LuRefreshCcw size={20} className={refreshing ? "animate-spin" : ""} />
+            </button>
+          </div>
         </div>
 
         {inquiries?.length === 0 ? (
