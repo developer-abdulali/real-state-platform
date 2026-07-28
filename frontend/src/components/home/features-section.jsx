@@ -56,7 +56,7 @@ const FeaturesSection = () => {
 
         <div className={styles.featuresContent}>
           <h2 className={styles.featuresHeading}>
-            Why RealEstate <br />
+            Why Nestora <br />
             is the <span className={styles.textGradient}>Preferred Choice</span>
           </h2>
           <p className={styles.featuresSubtext}>

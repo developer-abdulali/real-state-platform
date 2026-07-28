@@ -76,7 +76,7 @@ const Contact = () => {
                 <div>
                   <div className={styles.contactTitle}>Email Us</div>
                   <div className={styles.contactDetail}>
-                    support@realestate.com
+                    support@nestora.com
                   </div>
                 </div>
               </div>
