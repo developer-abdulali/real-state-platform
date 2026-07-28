@@ -12,9 +12,10 @@ const Navbar = () => {
   const toggleMenu = () => setIsOpen(!isOpen);
 
   const navLinkClass = ({ isActive }) =>
-    `px-4 py-2 rounded-full font-medium transition-all duration-200 ${isActive
-      ? "bg-primary text-white shadow-md"
-      : "text-gray-700 hover:bg-emerald-50 hover:text-emerald-600"
+    `px-4 py-2 rounded-full font-medium transition-all duration-200 ${
+      isActive
+        ? "bg-primary text-white shadow-md"
+        : "text-gray-700 hover:bg-emerald-50 hover:text-emerald-600"
     }`;
 
   const navLinks = (
@@ -91,18 +92,34 @@ const Navbar = () => {
           >
             Contact Us
           </NavLink>
+          <NavLink
+            to="/profile"
+            className={navLinkClass}
+            onClick={() => setIsOpen(false)}
+          >
+            Profile
+          </NavLink>
         </>
       )}
 
       {/* If user role is seller */}
       {user?.role === "seller" && (
-        <NavLink
-          to="/dashboard"
-          className={navLinkClass}
-          onClick={() => setIsOpen(false)}
-        >
-          Dashboard
-        </NavLink>
+        <>
+          <NavLink
+            to="/dashboard"
+            className={navLinkClass}
+            onClick={() => setIsOpen(false)}
+          >
+            Dashboard
+          </NavLink>
+          <NavLink
+            to="/profile"
+            className={navLinkClass}
+            onClick={() => setIsOpen(false)}
+          >
+            Profile
+          </NavLink>
+        </>
       )}
 
       {/* If user role is admin */}
@@ -162,7 +179,7 @@ const Navbar = () => {
       <div
         className={styles.backdrop(isOpen)}
         onClick={() => setIsOpen(false)}
-      ></div>
+      />
 
       <div className={styles.drawer(isOpen)}>
         <div className={styles.drawerHeader}>

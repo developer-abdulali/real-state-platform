@@ -143,9 +143,9 @@ const LoginUser = () => {
             </button>
 
             <p className={styles.footerText}>
-              Don't have an account?{" "}
+              Already have an account?{" "}
               <Link to="/register" className={styles.loginLink}>
-                Sign in here
+                Sign up here
               </Link>
             </p>
           </form>

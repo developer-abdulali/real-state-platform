@@ -18,7 +18,7 @@ const Logo = ({
       <div className={styles.iconWrapper}>
         <HiOutlineLibrary size={iconSize} />
       </div>
-      {showText && <span className={styles.text}>RealEstate</span>}
+      {showText && <span className={styles.text}>Nestora</span>}
     </Link>
   );
 };

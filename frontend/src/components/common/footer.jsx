@@ -6,7 +6,12 @@ import {
   FaLinkedinIn,
   FaTwitter,
 } from "react-icons/fa";
-import { HiLocationMarker, HiMail, HiPhone } from "react-icons/hi";
+import {
+  HiLocationMarker,
+  HiMail,
+  HiOutlineLibrary,
+  HiPhone,
+} from "react-icons/hi";
 import { Link } from "react-router-dom";
 
 const Footer = () => {
@@ -29,8 +34,11 @@ const Footer = () => {
         <div className={styles.footerMainGrid}>
           <div className={styles.footerBrand}>
             <div className={styles.brandLogo}>
-              <div className={styles.brandIcon}>RE</div>
-              RealEstate
+              <div className={styles.brandIcon}>
+                {" "}
+                <HiOutlineLibrary size={20} />
+              </div>
+              Nestora
             </div>
             <p className={styles.brandDesc}>
               The most trusted platform for buying, selling, and renting premium
@@ -40,9 +48,9 @@ const Footer = () => {
             <div className={styles.socialIcons}>
               {[FaFacebookF, FaTwitter, FaInstagram, FaLinkedinIn].map(
                 (Icon, idx) => (
-                  <a href="#" key={idx} className={styles.socialIcon}>
+                  <Link to="#" key={idx} className={styles.socialIcon}>
                     <Icon size={16} />
-                  </a>
+                  </Link>
                 ),
               )}
             </div>
@@ -67,7 +75,8 @@ const Footer = () => {
             <h4 className={styles.footerHeading}>Support</h4>
             <ul className={styles.footerLinks}>
               <li className={styles.contactInfo}>
-                <HiMail className="text-primary text-xl" /> contact@realestate.com
+                <HiMail className="text-primary text-xl" />{" "}
+                contact@realestate.com
               </li>
               <li className={styles.contactInfo}>
                 <HiPhone className="text-primary text-xl" /> +92 333 XXXXXXX
@@ -103,7 +112,7 @@ const Footer = () => {
         <div className={styles.bottomBar}>
           <div className={styles.bottomBarFlex}>
             <p>
-              &copy; {new Date().getFullYear()} RealEstate. All rights reserved.
+              &copy; {new Date().getFullYear()} Nestora. All rights reserved.
             </p>
             <div className={styles.footerLegalLinks}>
               {bottomBarLinks.map((item, i) => (

@@ -757,7 +757,7 @@ export const landingPageStyles = {
 
   // Hero section
   heroSection:
-    "fade-in items-center justify-center  hero-section pt-32 pb-16 xl:px-40 md:px-20 flex items-center gap-16 overflow-hidden md:flex-col lg:flex-col xl:flex-row max-lg:flex-col max-lg:text-center max-lg:pt-28 max-lg:pb-8 max-lg:px-4 max-lg:gap-8",
+    "fade-in items-center justify-center hero-section pt-32 pb-16 xl:px-40 md:px-20 flex items-center gap-16 overflow-hidden md:flex-col lg:flex-col xl:flex-row max-lg:flex-col max-lg:text-center max-lg:pt-28 max-lg:pb-8 max-lg:px-4 max-lg:gap-8",
   heroContent:
     "hero-content flex-1 max-lg:flex max-lg:flex-col max-lg:items-center",
   badge: "badge bg-primary-light text-primary-dark mb-6 inline-block",
@@ -1436,7 +1436,11 @@ export const logoStyles = {
 
 export const navbarStyles = {
   nav: "glass fixed top-0 w-full left-0 z-[1000] py-2 lg:py-4",
-  container: "container px-6 max-w-[1400px] mx-auto",
+
+  // max-w-[1280px] mx-auto px-8
+
+  container: "container px-6 mx-auto",
+  // container: "container px-6 max-w-[1400px] mx-auto",
   grid: "grid grid-cols-[auto_1fr_auto] items-center gap-4",
   desktopMenu:
     "hidden lg:flex justify-self-center items-center bg-white/50 px-3 py-1.5 rounded-full border border-white/30 gap-2 shadow-[0_4px_15px_rgba(0,0,0,0.05)]",
