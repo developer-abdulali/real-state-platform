@@ -4,15 +4,16 @@ import { useAuthContext } from "../../context/authContext";
 import axios from "axios";
 import { BACKEND_API_URL } from "../../config";
 import { HiOutlineClock, HiOutlineMail, HiOutlinePhone } from "react-icons/hi";
+import { LuRefreshCcw } from "react-icons/lu";
 
 const AllContact = () => {
   const { token } = useAuthContext();
 
   const [contacts, setContacts] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
 
-  useEffect(() => {
-    const fetchContacts = async () => {
+  const fetchContacts = async () => {
       try {
         const res = await axios.get(`${BACKEND_API_URL}/contact`, {
           headers: { Authorization: `Bearer ${token}` },
@@ -25,9 +26,11 @@ const AllContact = () => {
         console.error("Failed to fetch contacts:", err);
       } finally {
         setLoading(false);
+        setRefreshing(false);
       }
     };
 
+  useEffect(() => {
     fetchContacts();
   }, [token]);
 
@@ -41,10 +44,23 @@ const AllContact = () => {
   return (
     <>
       <div className={styles.container}>
-        <h1 className={styles.heading}>Contact Requests</h1>
-        <p className={styles.subheading}>
-          Read and manage inquiries from platform users.
-        </p>
+        <div className="flex items-start justify-between">
+          <div>
+            <h1 className={styles.heading}>Contact Requests</h1>
+            <p className={styles.subheading}>
+              Read and manage inquiries from platform users.
+            </p>
+          </div>
+          <button
+            onClick={() => {
+              setRefreshing(true);
+              fetchContacts();
+            }}
+            className="p-2 rounded-lg hover:bg-gray-100 transition-colors"
+          >
+            <LuRefreshCcw size={20} className={refreshing ? "animate-spin" : ""} />
+          </button>
+        </div>
       </div>
 
       <div className={styles.card}>

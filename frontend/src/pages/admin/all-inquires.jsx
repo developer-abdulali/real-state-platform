@@ -8,6 +8,7 @@ import {
   HiOutlineCalendar,
   HiOutlineHome,
 } from "react-icons/hi";
+import { LuRefreshCcw } from "react-icons/lu";
 
 const AllInquiries = () => {
   const { token } = useAuthContext();
@@ -15,9 +16,9 @@ const AllInquiries = () => {
   const [inquiries, setInquiries] = useState([]);
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
 
-  useEffect(() => {
-    const fetchInquiries = async () => {
+  const fetchInquiries = async () => {
       if (!token) return;
       try {
         const res = await axios.get(`${BACKEND_API_URL}/admin/inquiries`, {
@@ -30,9 +31,11 @@ const AllInquiries = () => {
         setError(err?.response?.data?.message || err?.message);
       } finally {
         setLoading(false);
+        setRefreshing(false);
       }
     };
 
+  useEffect(() => {
     fetchInquiries();
   }, [token]);
 
@@ -57,10 +60,23 @@ const AllInquiries = () => {
   return (
     <>
       <div className={styles.headerContainer}>
-        <h1 className={styles.headerTitle}>Platform Inquires</h1>
-        <p className={styles.headerSubtitle}>
-          Review communication between buyers and sellers.
-        </p>
+        <div className="flex items-start justify-between">
+          <div>
+            <h1 className={styles.headerTitle}>Platform Inquires</h1>
+            <p className={styles.headerSubtitle}>
+              Review communication between buyers and sellers.
+            </p>
+          </div>
+          <button
+            onClick={() => {
+              setRefreshing(true);
+              fetchInquiries();
+            }}
+            className="p-2 rounded-lg hover:bg-gray-100 transition-colors"
+          >
+            <LuRefreshCcw size={20} className={refreshing ? "animate-spin" : ""} />
+          </button>
+        </div>
       </div>
 
       <div className={styles.listContainer}>

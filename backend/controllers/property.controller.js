@@ -214,13 +214,25 @@ export const getAllProperties = async (req, res) => {
     if (sort === "priceHigh") sortOption = { price: -1 };
     if (sort === "latest") sortOption = { createdAt: -1 };
 
-    const properties = await Property.find(query)
-      .populate("seller", "name phone profilePic")
-      .sort(sortOption);
+    const page = Math.max(1, parseInt(req.query.page) || 1);
+    const limit = Math.min(100, Math.max(1, parseInt(req.query.limit) || 20));
+    const skip = (page - 1) * limit;
+
+    const [properties, total] = await Promise.all([
+      Property.find(query)
+        .populate("seller", "name phone profilePic")
+        .sort(sortOption)
+        .skip(skip)
+        .limit(limit),
+      Property.countDocuments(query),
+    ]);
 
     res.json({
       success: true,
       count: properties.length,
+      total,
+      page,
+      totalPages: Math.ceil(total / limit),
       properties,
     });
   } catch (error) {

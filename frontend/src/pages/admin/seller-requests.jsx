@@ -8,12 +8,14 @@ import {
   HiOutlineClock,
   HiOutlineMail,
 } from "react-icons/hi";
+import { LuRefreshCcw } from "react-icons/lu";
 
 const SellerRequests = () => {
   const { token } = useAuthContext();
 
   const [requests, setRequests] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
 
   // Approve seller account function
   const approveSellerRequest = async (id) => {
@@ -32,8 +34,7 @@ const SellerRequests = () => {
     }
   };
 
-  useEffect(() => {
-    const fetchSellerRequests = async () => {
+  const fetchSellerRequests = async () => {
       try {
         const res = await axios.get(
           `${BACKEND_API_URL}/admin/pending-sellers`,
@@ -47,9 +48,11 @@ const SellerRequests = () => {
         console.error("Failed to fetch seller requests:", err);
       } finally {
         setLoading(false);
+        setRefreshing(false);
       }
     };
 
+  useEffect(() => {
     fetchSellerRequests();
   }, [token]);
 
@@ -63,10 +66,23 @@ const SellerRequests = () => {
   return (
     <div className={styles.container}>
       <div className={styles.headerContainer}>
-        <h1 className={styles.pageTitle}>Seller Verification</h1>
-        <p className={styles.pageSubtitle}>
-          Review and approve new seller registration requests.
-        </p>
+        <div className="flex items-start justify-between">
+          <div>
+            <h1 className={styles.pageTitle}>Seller Verification</h1>
+            <p className={styles.pageSubtitle}>
+              Review and approve new seller registration requests.
+            </p>
+          </div>
+          <button
+            onClick={() => {
+              setRefreshing(true);
+              fetchSellerRequests();
+            }}
+            className="p-2 rounded-lg hover:bg-gray-100 transition-colors"
+          >
+            <LuRefreshCcw size={20} className={refreshing ? "animate-spin" : ""} />
+          </button>
+        </div>
       </div>
 
       <div className={styles.card}>

@@ -9,6 +9,7 @@ import {
   HiOutlineTicket,
   HiOutlineUserGroup,
 } from "react-icons/hi";
+import { LuRefreshCcw } from "react-icons/lu";
 
 const AdminDashboard = () => {
   const { token } = useAuthContext();
@@ -21,22 +22,24 @@ const AdminDashboard = () => {
   });
 
   const [loading, setLoading] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
+
+  const fetchDashboardData = async () => {
+    try {
+      const res = await axios.get(`${BACKEND_API_URL}/admin/stats`, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+
+      if (res.data.success) setStats(res.data.stats);
+    } catch (err) {
+      console.error("Failed to load admin dashboard stats:", err);
+    } finally {
+      setLoading(false);
+      setRefreshing(false);
+    }
+  };
 
   useEffect(() => {
-    const fetchDashboardData = async () => {
-      try {
-        const res = await axios.get(`${BACKEND_API_URL}/admin/stats`, {
-          headers: { Authorization: `Bearer ${token}` },
-        });
-
-        if (res.data.success) setStats(res.data.stats);
-      } catch (err) {
-        console.error("Failed to load admin dashboard stats:", err);
-      } finally {
-        setLoading(false);
-      }
-    };
-
     fetchDashboardData();
   }, [token]);
 
@@ -98,12 +101,12 @@ const AdminDashboard = () => {
 
         <button
           onClick={() => {
-            setLoading(true);
-            window.location.reload();
+            setRefreshing(true);
+            fetchDashboardData();
           }}
           className={styles.refreshButton}
         >
-          Refresh Data
+          <LuRefreshCcw size={20} className={refreshing ? "animate-spin" : ""} />
         </button>
       </div>
 

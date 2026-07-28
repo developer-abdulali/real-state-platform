@@ -26,6 +26,7 @@ const AllUsers = () => {
 
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
   const [roleFilter, setRoleFilter] = useState("all");
   const [openFilter, setOpenFilter] = useState(false);
 
@@ -46,21 +47,22 @@ const AllUsers = () => {
     return users.filter((user) => user.role === roleFilter);
   }, [users, roleFilter]);
 
+  const fetchUsers = async () => {
+    try {
+      const res = await axios.get(`${BACKEND_API_URL}/admin/users`, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+
+      if (res.data.success) setUsers(res.data.users);
+    } catch (err) {
+      console.error("Failed to fetch users:", err);
+    } finally {
+      setLoading(false);
+      setRefreshing(false);
+    }
+  };
+
   useEffect(() => {
-    const fetchUsers = async () => {
-      try {
-        const res = await axios.get(`${BACKEND_API_URL}/admin/users`, {
-          headers: { Authorization: `Bearer ${token}` },
-        });
-
-        if (res.data.success) setUsers(res.data.users);
-      } catch (err) {
-        console.error("Failed to fetch users:", err);
-      } finally {
-        setLoading(false);
-      }
-    };
-
     fetchUsers();
   }, [token]);
 
@@ -108,6 +110,8 @@ const AllUsers = () => {
     }
   };
 
+  const isAdmin = users[0]?.email;
+
   // Show loading if loading === true
   if (loading)
     return (
@@ -140,12 +144,15 @@ const AllUsers = () => {
               title="Refresh data"
               className={styles.filterButton}
               onClick={() => {
-                setLoading(true);
-                window.location.reload();
+                setRefreshing(true);
+                fetchUsers();
               }}
               style={{ padding: "13px" }}
             >
-              <LuRefreshCcw size={20} />
+              <LuRefreshCcw
+                size={20}
+                className={refreshing ? "animate-spin" : ""}
+              />
             </button>
           </div>
 

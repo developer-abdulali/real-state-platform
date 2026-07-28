@@ -6,12 +6,14 @@ import { BACKEND_API_URL } from "../../config";
 import PropertyCard from "../../components/property/property-card";
 import { Link } from "react-router-dom";
 import { HiOutlineExternalLink, HiOutlineTrash } from "react-icons/hi";
+import { LuRefreshCcw } from "react-icons/lu";
 
 const AllProperties = () => {
   const { token } = useAuthContext();
 
   const [properties, setProperties] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
 
   const deleteProperty = async (id) => {
     if (!window.confirm("Are your sure you want to delete this property?"))
@@ -33,8 +35,7 @@ const AllProperties = () => {
     }
   };
 
-  useEffect(() => {
-    const fetchProperties = async () => {
+  const fetchProperties = async () => {
       try {
         const res = await axios.get(`${BACKEND_API_URL}/admin/properties`, {
           headers: { Authorization: `Bearer ${token}` },
@@ -48,9 +49,11 @@ const AllProperties = () => {
         console.error("Failed to fetch properties:", err);
       } finally {
         setLoading(false);
+        setRefreshing(false);
       }
     };
 
+  useEffect(() => {
     fetchProperties();
   }, [token]);
 
@@ -64,10 +67,23 @@ const AllProperties = () => {
   return (
     <>
       <div className={styles.headerContainer}>
-        <h1 className={styles.pageTitle}>Property Moderation</h1>
-        <p className={styles.pageSubtitle}>
-          Review and manage all property listing across the platform.
-        </p>
+        <div className="flex items-start justify-between">
+          <div>
+            <h1 className={styles.pageTitle}>Property Moderation</h1>
+            <p className={styles.pageSubtitle}>
+              Review and manage all property listing across the platform.
+            </p>
+          </div>
+          <button
+            onClick={() => {
+              setRefreshing(true);
+              fetchProperties();
+            }}
+            className="p-2 rounded-lg hover:bg-gray-100 transition-colors"
+          >
+            <LuRefreshCcw size={20} className={refreshing ? "animate-spin" : ""} />
+          </button>
+        </div>
       </div>
 
       <div className={styles.headerContainer}>

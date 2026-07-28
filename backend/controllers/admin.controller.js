@@ -5,8 +5,23 @@ import User from "../models/user.model.js";
 // Get all users
 export const getAllUsers = async (req, res) => {
   try {
-    const users = await User.find().select("-password");
-    res.json({ success: true, count: users.length, users });
+    const page = Math.max(1, parseInt(req.query.page) || 1);
+    const limit = Math.min(100, Math.max(1, parseInt(req.query.limit) || 50));
+    const skip = (page - 1) * limit;
+
+    const [users, total] = await Promise.all([
+      User.find().select("-password").skip(skip).limit(limit).sort({ createdAt: -1 }),
+      User.countDocuments(),
+    ]);
+
+    res.json({
+      success: true,
+      count: users.length,
+      total,
+      page,
+      totalPages: Math.ceil(total / limit),
+      users,
+    });
   } catch (err) {
     res.status(500).json({ success: false, message: err.message });
   }
@@ -42,13 +57,31 @@ export const deleteUser = async (req, res) => {
 // Get all user properties
 export const getAllProperties = async (req, res) => {
   try {
-    const properties = await Property.find().populate("seller", "name email");
+    const page = Math.max(1, parseInt(req.query.page) || 1);
+    const limit = Math.min(100, Math.max(1, parseInt(req.query.limit) || 50));
+    const skip = (page - 1) * limit;
+
+    const [properties, total] = await Promise.all([
+      Property.find()
+        .populate("seller", "name email")
+        .skip(skip)
+        .limit(limit)
+        .sort({ createdAt: -1 }),
+      Property.countDocuments(),
+    ]);
 
     if (!properties) {
       return res.status(404).json({ message: "Properties not found" });
     }
 
-    res.json({ success: true, count: properties.length, properties });
+    res.json({
+      success: true,
+      count: properties.length,
+      total,
+      page,
+      totalPages: Math.ceil(total / limit),
+      properties,
+    });
   } catch (error) {
     res.status(500).json({ success: false, message: err.message });
   }
@@ -68,13 +101,29 @@ export const deleteProperty = async (req, res) => {
 // Get all inquiries
 export const getAllInquiries = async (req, res) => {
   try {
-    const inquiries = await Inquiry.find()
-      .populate("buyer", "name email")
-      .populate("seller", "name email")
-      .populate("property", "title price")
-      .sort({ createdAt: -1 });
+    const page = Math.max(1, parseInt(req.query.page) || 1);
+    const limit = Math.min(100, Math.max(1, parseInt(req.query.limit) || 50));
+    const skip = (page - 1) * limit;
 
-    res.json({ success: true, count: inquiries.length, inquiries });
+    const [inquiries, total] = await Promise.all([
+      Inquiry.find()
+        .populate("buyer", "name email")
+        .populate("seller", "name email")
+        .populate("property", "title price")
+        .skip(skip)
+        .limit(limit)
+        .sort({ createdAt: -1 }),
+      Inquiry.countDocuments(),
+    ]);
+
+    res.json({
+      success: true,
+      count: inquiries.length,
+      total,
+      page,
+      totalPages: Math.ceil(total / limit),
+      inquiries,
+    });
   } catch (err) {
     res.status(500).json({ success: false, message: err.message });
   }
@@ -101,12 +150,25 @@ export const getDashboardStats = async (req, res) => {
 // Get pending seller accounts
 export const getPendingSellerAccount = async (req, res) => {
   try {
-    const pendingSellers = await User.find({
-      role: "seller",
-      isApproved: false,
-    }).select("-password");
+    const page = Math.max(1, parseInt(req.query.page) || 1);
+    const limit = Math.min(100, Math.max(1, parseInt(req.query.limit) || 50));
+    const skip = (page - 1) * limit;
 
-    res.json({ success: true, count: pendingSellers.length, pendingSellers });
+    const query = { role: "seller", isApproved: false };
+
+    const [pendingSellers, total] = await Promise.all([
+      User.find(query).select("-password").skip(skip).limit(limit).sort({ createdAt: -1 }),
+      User.countDocuments(query),
+    ]);
+
+    res.json({
+      success: true,
+      count: pendingSellers.length,
+      total,
+      page,
+      totalPages: Math.ceil(total / limit),
+      pendingSellers,
+    });
   } catch (error) {
     res.status(500).json({ success: false, message: err.message });
   }
